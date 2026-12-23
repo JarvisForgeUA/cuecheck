@@ -2,23 +2,27 @@ name: Windows Studio smoke test
 on:
   push:
     branches: [main]
-    paths: ['CueCheck-2.0-beta.6-Windows.zip']
+    paths: ['CueCheck-2.0-beta.7-Windows.zip']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   smoke:
-    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-2022, windows-2025]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Check SHA-256 and run the packaged Windows executable
         shell: pwsh
         run: |
-          $zip = 'CueCheck-2.0-beta.6-Windows.zip'
-          $sum = (Get-Content SHA256SUMS-beta.6.txt | Where-Object { $_.EndsWith($zip) }).Split(' ')[0]
+          $zip = 'CueCheck-2.0-beta.7-Windows.zip'
+          $sum = (Get-Content SHA256SUMS-beta.7.txt | Where-Object { $_.EndsWith($zip) }).Split(' ')[0]
           if ((Get-FileHash $zip).Hash -ne $sum) { throw 'Invalid ZIP checksum' }
           $dir = Join-Path $env:RUNNER_TEMP 'Тест CueCheck'
           Expand-Archive $zip -DestinationPath $dir
@@ -34,9 +38,18 @@ jobs:
             }
             if ($url -notmatch '^http://127[.]0[.]0[.]1:[0-9]+/[A-Za-z0-9]+/$') { throw 'Local service unavailable' }
             $r = Invoke-WebRequest -Uri $url -TimeoutSec 8
-            if (-not $r.Content.Contains('CueCheck Studio 2.0 beta.6')) { throw 'Version mismatch' }
+            if (-not $r.Content.Contains('CueCheck Studio 2.0 beta.7')) { throw 'Version mismatch' }
             $origin = ([uri]$url).GetLeftPart([System.UriPartial]::Authority)
             $info = Invoke-RestMethod -Uri ($url + 'info') -Headers @{Origin=$origin; 'X-Cue'='2'} -Method Post
             if ($info.Count -ne 3 -or $info[2]) { throw 'Unexpected preview config' }
+            $edge = 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+            if (!(Test-Path $edge)) { throw 'Edge missing on runner' }
+            $view = Join-Path $env:RUNNER_TEMP 'cc-view.html'
+            $profile = Join-Path $env:RUNNER_TEMP 'cc-edge'
+            $proc = Start-Process $edge -ArgumentList @('--headless','--disable-gpu','--no-first-run',"--user-data-dir=$profile",'--virtual-time-budget=4000','--dump-dom',$url) -PassThru -RedirectStandardOutput $view
+            if (!$proc.WaitForExit(45000)) { Stop-Process -Id $proc.Id; throw 'Edge timeout' }
+            $html = Get-Content $view -Raw
+            if ($html -notmatch 'id="intro6">[^<]+' -or !$html.Contains('id="studio7"')) { throw 'No rendered UI' }
+            Write-Host 'PASS Edge rendered the Studio interface'
             Write-Host 'PASS Windows x64 startup, page, local API and closed checkout'
           } finally { if (-not $app.HasExited) { Stop-Process -Id $app.Id } }
