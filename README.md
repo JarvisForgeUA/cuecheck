@@ -1,3 +1,13 @@
+## CueCheck Studio 2.0 · Windows beta
+
+Did $15 turn into $50 in translation? Compare SRT tracks locally and review mismatched prices before exporting.
+
+[Download Windows x64 ZIP](./CueCheck-Windows-beta.zip?raw=true) · [Watch the 16-second demo](./CueCheck.mp4?raw=true) · [Quick start in 7 languages](./STUDIO.md) · [Studio source](./CueCheck-Studio-source.zip?raw=true)
+
+Unsigned preview. One distinct video per day. No Python required for Studio. Windows testing is pending. Optional AI tools require separate setup. Sales are closed.
+
+---
+
 # CueCheck
 
 Catch timing mistakes in UTF-8 SubRip subtitles before exporting a video. Runs offline with Python 3.10+ and the standard library. Files stay unchanged.
