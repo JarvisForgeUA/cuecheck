@@ -1,14 +1,16 @@
-# CueCheck Studio 2.0 · Beta 4
+# CueCheck Studio 2.0 · Beta 5
 
 **The ticket costs $15. Why do the subtitles say $50?** Compare the original SRT and its translations on your computer. Review differences in prices, signs and timing, then save corrected copies.
 
-[**Download for Windows x64**](./CueCheck-2.0-beta.4-Windows.zip?raw=true) · [Download the SRT-only HTML](./CueCheck-Offline.html?raw=true) · [16-second demo](./CueCheck.mp4?raw=true)
+[**Download for Windows x64**](./CueCheck-2.0-beta.5-Windows.zip?raw=true) · [Download the SRT-only HTML](./CueCheck-Offline-beta.5.html?raw=true) · [16-second demo](./CueCheck.mp4?raw=true)
 
 1. Extract the ZIP and run `CueCheck.exe`, or open the downloaded HTML locally for SRT-only work. Studio requires no Python.
 2. Select **Try demo**. At 00:02 change the German price from $50 to $15. Check the discount separately.
 3. For your own files, select a reference track. Review uncertain matches manually. Use **Summary without filenames or text** for issue counts. The full ZIP includes subtitle text.
 
-[Quick start in 7 languages](./GUIDE-2.0-beta.4.md) · [Source and tests](./CueCheck-2.0-beta.4-source.zip?raw=true) · [SHA-256](./SHA256SUMS-beta.4.txt)
+4. In Studio, use **Save project** to resume later. Project JSON contains filenames and text. Optional full-track review uses local Ollama. Check the skipped windows.
+
+[Quick start in 7 languages](./GUIDE-2.0-beta.5.md) · [Source and tests](./CueCheck-2.0-beta.5-source.zip?raw=true) · [SHA-256](./SHA256SUMS-beta.5.txt)
 
 Free preview. One distinct video per day, no daily quota on SRT checks. Sales are closed. The Windows build is unsigned. Tested in Linux Chromium, native Windows testing pending. Optional local AI requires separate tools and models. Automated checks can miss mistakes.
 
