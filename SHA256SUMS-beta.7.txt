@@ -1,0 +1,3 @@
+1902aae4fe179aa5ae3256187ed5c55dbdbe5a3cd85baba6022675c0ef0c5eaf  CueCheck-2.0-beta.7-Windows.zip
+c26e659657b0d013e0975e5452240a1b095275637e232a76c531be13bf193c42  CueCheck-2.0-beta.7-source.zip
+0833b5d7866328ad2980ff230847f0b9241aa1d577921864552dbf809e3219df  CueCheck-Offline-beta.7.html

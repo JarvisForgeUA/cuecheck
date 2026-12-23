@@ -1,0 +1,1423 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src 'self';media-src blob:;script-src 'unsafe-inline';style-src 'unsafe-inline';object-src 'none';base-uri 'none';form-action 'none'">
+<title>CueCheck Studio 2.0 beta.7</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5fa;color:#172540;font:15px/1.45 system-ui,sans-serif}header{background:#12223b;color:#fff}header>div,main{width:min(1360px,94%);margin:auto;padding:19px 0}
+.flex,nav,header>div{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.spread{justify-content:space-between}header b{font-size:24px;letter-spacing:-1px}header b span{color:#66e8c1}header small{color:#8bedd3}header select{margin-left:auto}h1{font-size:clamp(30px,4vw,48px);letter-spacing:-.045em;line-height:1.1;margin:14px 0 10px}p,small{color:#52637c;margin:6px 0}small{font-size:13px}button,select,input,textarea{font:inherit;color:#192942;border:1px solid #c6cfdd;background:white;border-radius:8px;padding:9px 13px;max-width:100%}button,summary,select{cursor:pointer}button:hover:not(:disabled){border-color:#07866f;background:#def7ef;color:#114635}button:disabled{opacity:.48;cursor:default}.primary{background:#096d60;color:#fff;border-color:#096d60;font-weight:650}.dark{background:#172943;color:white}nav{margin:17px 0 6px}summary{font-weight:650}details,section,aside{background:white;padding:17px;border:1px solid #dce2ed;border-radius:14px;min-width:0}details{margin:16px 0}label{display:flex;flex-direction:column;font-size:14px;gap:4px}input[type=number]{width:102px}.grid{display:grid;grid-template-columns:22fr 41fr 37fr;gap:14px;margin-top:14px}h2{font-size:18px;margin:0 0 13px;overflow-wrap:anywhere}textarea{width:100%;height:354px;resize:vertical;font:15px/24px monospace;white-space:pre;background:#13243d;color:#f5f7fb;padding:14px;tab-size:2;overflow:auto}textarea::selection{color:#101f38;background:#8aedd3}.item{display:block;text-align:left;width:100%;margin-bottom:7px;overflow-wrap:anywhere}.item small{display:block}.active{background:#ddf6ee;border-color:#0e8576}#issues,#filelist,#changes{overflow:auto;max-height:394px}#issues button{border-left:4px solid #d28b32}#issues .fatal{border-color:#c54a51}#issues .gap{border-color:#7165ce}#status{color:#00695c;white-space:pre-line;overflow-wrap:anywhere}#errors{color:#ad233b;white-space:pre-line;overflow-wrap:anywhere}#pastebox textarea{height:136px}#changes{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 monospace}#report{display:none}body.drag{outline:5px dashed teal;outline-offset:-8px}#ref{width:100%}#hint{margin-top:10px}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #548cf4} [hidden]{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:1fr 1fr}aside{grid-column:1/-1}#filelist{max-height:140px}}@media(max-width:710px){.grid{grid-template-columns:1fr}textarea{height:250px}button{font-size:14px}header small{display:none}section,aside{padding:12px}}
+@media print{body{background:white}main,header{display:none}#report{display:block;white-space:pre-wrap;font:10pt/1.5 system-ui;overflow-wrap:anywhere}}
+#frame{max-width:720px;position:relative;margin:auto}#sub{position:absolute;bottom:17%;width:100%;pointer-events:none;text-align:center;white-space:pre-line;max-height:70%;overflow:hidden}#sub span{background:#000c;color:white;font-size:clamp(15px,2vw,23px);line-height:1.5}video{width:min(100%,720px);max-height:380px;background:black;display:block;margin:0 auto}#issues small{white-space:pre-line}#issues .watch{font-size:13px;margin-bottom:12px;border-color:#0e8576}#screen{background:#101d30;padding:12px;text-align:center}#screen button{margin-top:10px}dialog{border:none;border-radius:16px;max-width:min(550px,94%);color:#172540;padding:25px}dialog::backdrop{background:#10223abe}dialog textarea{height:110px;margin:12px 0}#sentence{white-space:pre-line;overflow-wrap:anywhere}#issues .insert{border-color:#096d60;font-size:14px;margin:0 8px 10px 0}#score{font-weight:650;color:#5b46a4;padding-top:6px}#terms{height:110px;background:#f5f8fe;color:#14233a}#sponsor{margin:15px 0 0}#matrix{overflow-x:auto;margin-top:12px}table{border-collapse:collapse;width:100%;text-align:left;font-variant-numeric:tabular-nums}td,th{padding:8px;border-bottom:1px solid #d7dfe9}td:first-child{overflow-wrap:anywhere}td button{padding:5px 10px}td.bad{background:#fff0da;color:#863920}td.good{color:#086252;background:#e2f7ee}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}@media(max-width:700px){.twocol{display:block}}#privacy,#auditStatus,#intro6{font-size:16px;max-width:77ch}#auditStatus{color:#724408}#service,.warn,#badRange{color:#a12031}.quote{padding:14px 0;border-top:1px solid #d3deea;overflow-wrap:anywhere}.tick{display:flex;gap:9px;flex-direction:row;align-items:center}.quote button{margin:6px 0}#quotes{max-height:360px;overflow:auto}#find{width:100%;min-width:0}#sTitle{font-size:16px}#tools6{position:sticky;bottom:0;z-index:3;padding:8px;background:#12223b;border-radius:12px;box-shadow:0 3px 15px #14304d30}#tools6 small{color:white}#summary{scroll-margin-top:12px}#privacy{display:block}small{font-size:14px}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0071d5;outline-offset:2px}button,select{min-height:40px;max-width:100%;white-space:normal;overflow-wrap:anywhere}button:disabled{opacity:.68}#mode{max-width:100%}#issues .item small{white-space:pre-line}#tools6[hidden],#privacy[hidden],[hidden]{display:none!important}body{scroll-padding-bottom:90px}html{scroll-padding-bottom:90px}@media(max-width:710px){#tools6{gap:6px}#tools6 button{flex:1;font-size:13px;padding:7px}#tools6 small{width:100%;font-size:12px}#editor{height:190px}#terms{height:110px}}@media print{#tools6{display:none}}
+.band{background:#12243c;color:white;padding:16px 19px;border-radius:14px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:15px 0}.band>div{flex:1 1 200px}.band strong{display:block;font-size:20px}.band small{color:#96e3d6}.band .primary{background:#a6f3d5;color:#103742}.job6{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #e1e7ef}.job6 button:first-child{flex:1;text-align:left}.job6 span{font-variant-numeric:tabular-nums}#progress6{width:100%;accent-color:#007564}#ban6{background:#fff8ef;color:#532d18;height:85px}#excerpt,#targetCard{white-space:pre-wrap;overflow-wrap:anywhere;max-height:33vh;overflow:auto}#excerpt{padding:12px;background:#edf3f8}#opinion input,#opinion select{width:100%}.action6{margin:0 0 14px 3px;color:#134782;font-size:14px;border-color:#b0c9e4}.job6 input{width:85px}.job6 button{overflow-wrap:anywhere}#jobs,#draftBox{margin:8px 0}#jobs summary{font-size:16px}#taskRows{max-height:345px;overflow:auto}#mode{max-width:100%}#timeline6{width:100%;height:80px;display:block}details>summary:focus-visible{outline:3px solid #1481d8}
+
+#reviewHistory{overflow-wrap:anywhere;max-height:320px;overflow:auto}#privacy{margin:14px 0}#sponsor summary{line-height:1.6}#mode{min-width:0}#batchMsg{display:block;margin-top:10px}#gate{overflow-wrap:anywhere}#tools6{bottom:4px;width:fit-content;margin:10px auto;padding:6px 12px;max-width:100%;background:#142c47}#tools6 small:empty{display:none}#tasks6{min-width:0}#intro6{max-width:80ch}#reviewHistory p{border-bottom:1px solid #dce2ee;padding:10px 0}#ban6,#terms{font:15px/1.5 system-ui}#gate{letter-spacing:-.02em}#recoverBox{padding:12px}#time6{padding:13px 17px}
+
+#links7 input,#unlock7{width:100%}#stats7,#replies7,#delta7{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;background:#eff5fa;border-radius:9px;font:15px/1.6 system-ui}#items7{max-height:360px;overflow:auto}#studio7 h2{margin-top:16px}#timeline6{cursor:crosshair;background:#edf1fc;border-radius:6px;margin-top:14px}#sync7,#studio7,#shelf7{margin:8px 0;padding:14px}#templates7{max-width:100%}#level7{overflow-wrap:anywhere}#links7 label{margin-top:12px}#pass7{background:#fff5dc;padding:10px}#studio7 button{white-space:normal}
+</style>
+<header><div><b>Cue<span>Check</span></b> Studio 2.0 β7 <small data-t="local"></small><select id="lang" aria-label="Language"></select></div></header>
+<dialog id="dialog"><h2 id="pair"></h2><b id="sentence"></b><p data-t="insertHint"></p><label><span data-t="supply"></span><textarea id="translation"></textarea></label><div class="flex"><button class="primary" id="commit" data-t="insert"></button><button id="cancel" data-t="cancel"></button></div></dialog><main>
+<h1 data-t="title"></h1><p id="intro6"></p><p id="service" role="alert"></p>
+<nav><button class="primary" id="open" data-t="open"></button><input type="file" id="files" accept=".srt" multiple hidden><button id="demo" data-t="demo"></button><button id="paste" data-t="paste"></button><button id="video" data-t="video"></button><input type="file" id="media" accept="video/*" hidden><button id="zip" class="dark" data-t="zip"></button></nav><nav><button id="readWork" data-t="readWork"></button><input type="file" accept=".json" id="projectInput" hidden><button id="saveWork" data-t="saveWork"></button><small data-t="contains"></small></nav><details id="recoverBox"><summary data-t="draft6"></summary><p data-t="local6"></p><nav><button id="restore6" data-t="restore6"></button><button id="forget6" data-t="forget6"></button><small id="draftNotice" role="status"></small></nav></details><details id="studioTools"  style="padding:12px;background:#eef7f7;color:#183442;border-radius:12px;margin:12px 0">
+<summary id="plans"></summary>
+<p data-t="toolsInfo"></p>
+<div class="flex"><button data-t="voiceBtn" id="voice">Речь → SRT</button><button data-t="meaningBtn" id="meaning">Сверить перевод</button><button data-t="activateBtn" id="license" hidden>Ввести лицензию</button><a data-t="buyBtn" id="buy" hidden target="_blank" rel="noreferrer">Купить на год</a></div>
+<nav><button class="primary" id="fullTrack" data-t="fullTrack"></button><button id="halt" hidden data-t="halt"></button><button id="exportAI" hidden data-t="exportAI"></button></nav><small data-t="aiHint"></small><p id="reviewStatus" role="status"></p><div id="reviewList" style="max-height:340px;overflow:auto;overflow-wrap:anywhere"></div><small id="tier"></small><pre style="white-space:pre-wrap" id="aiout" role="status"></pre>
+<button id="copyID" hidden data-t="copyID"></button></details>
+
+<small data-t="limit"></small> <small id="maxLines"></small>
+<div id="pastebox" hidden><textarea id="pasted" aria-label="SRT"></textarea><button data-t="load" id="load"></button></div>
+<details id="options"><summary data-t="settings"></summary><nav><select id="preset" aria-label="Preset"><option data-t="standard" value="standard"></option><option data-t="vertical" value="vertical"></option><option data-t="manual" value="manual"></option></select></nav><div class="flex" id="params"></div><p data-t="trimInfo"></p><nav><label class="flex" style="flex-direction:row"><input id="nums" type="checkbox" checked><span data-t="checkNum"></span></label><button id="remember" data-t="remember"></button><button id="recall" data-t="recall"></button><input hidden id="config" type="file" accept=".json"></nav><p data-t="compareInfo"></p><p data-t="speedNote"></p></details>
+<div id="screen" hidden><nav><select id="layers" aria-label="SRT"><option value="b" data-t="target"></option><option value="a" data-t="reference"></option><option value="both" data-t="all"></option></select></nav><div id="frame"><video id="player" controls playsinline></video><div id="sub"><span id="caption"></span></div></div><button data-t="close" id="close"></button></div><div id="status" role="status"></div><div id="errors" role="alert"></div>
+<div id="control6" hidden>
+<div class="band"><div><small data-t="welcome6"></small><strong id="gate" role="status"></strong><small id="todo6"></small></div><button id="queueBtn" data-t="runBatch" class="primary"></button><button id="stopQueue" data-t="stop6" hidden></button><button id="deliver" data-t="sendPack"></button></div>
+<details id="jobs"><summary id="batchTitle"></summary><progress id="progress6"></progress><div id="taskRows"></div><small id="batchMsg" role="status"></small></details>
+<div id="draftBox"><nav><label class="tick"><input type="checkbox" id="auto6"><span data-t="draft6"></span></label><small id="draftInfo" role="status"></small></nav></div>
+</div>
+<dialog id="opinion"><h2 data-t="decision"></h2><p id="why"></p><pre id="excerpt"></pre>
+<label><span data-t="who"></span><input id="reviewer" required maxlength="70"></label>
+<label><span data-t="decision"></span><select id="verdict"><option value="open6" data-t="open6"></option><option value="allow" data-t="allow"></option><option value="ask" data-t="ask"></option><option value="false6" data-t="false6"></option></select></label>
+<label><span data-t="note"></span><input id="comment" required maxlength="380"></label>
+<nav><button id="storeOpinion" class="primary" data-t="saveWork"></button><button id="dismiss6" data-t="cancel6"></button></nav></dialog>
+<dialog id="sendDialog"><h2 data-t="sendPack"></h2><p id="targetCard"></p><p data-t="caution"></p><label class="tick"><input type="checkbox" id="includeText"><span id="fileTitle"></span></label><p id="packMsg" role="alert"></p><nav><button class="primary" id="makePack" data-t="overview"></button><button id="dismissPack" data-t="cancel6"></button></nav></dialog>
+<div id="score"  role="status"></div><div id="auditStatus"></div><button id="pickRef" hidden data-t="chooseRef"></button><details id="sponsor"><summary id="sTitle"></summary><nav><label class="flex" style="flex-direction:row"><input type="checkbox" id="windowOn"><span id="windowLabel"></span></label><input id="startAt" aria-label="Start" type="number" value="0" min="0" step="0.001"> – <input id="endAt" aria-label="End" type="number" value="30" min="0.001" step="0.001"> <span>⏱</span></nav><div id="badRange" role="alert"></div><label><span data-t="langs"></span><input id="languages6" placeholder="de, uk, en" maxlength="150"></label><div id="matrix"></div><div class="twocol"><label><b id="required"></b><textarea id="terms" placeholder="SAVE20&#10;20%&#10;example.com"></textarea></label><div><label><span data-t="ban"></span><textarea id="ban6"></textarea></label><p data-t="termHelp"></p><small data-t="termsInfo"></small><nav><button id="copyTerms" data-t="addTerm"></button><button id="merge" data-t="merge"></button><button id="undoTerms" data-t="restoreTerms"></button><button id="briefSave" data-t="briefSave"></button><button id="briefLoad" data-t="briefLoad"></button><input type="file" id="briefFile" accept=".json" hidden></nav></div></div><div id="quotes"></div></details><details id="sync7"><summary>Sync Map · <span data-t="reference"></span> / <span data-t="target"></span></summary>
+<canvas id="timeline6" width="1000" height="80"></canvas><nav><button id="anchor7" data-t="map7"></button><button id="next7" data-t="next7"></button><label><span data-t="shift7"></span><input id="offset7" type="number" min="-600000" max="600000" value="0" required></label><button id="move7" data-t="applyShift7"></button></nav>
+<pre id="delta7"></pre><p id="compare7"></p><nav><button id="replay7" data-t="watch"></button><button id="export7" data-t="proof7"></button><button id="sound7" data-t="audio7"></button></nav><p id="level7" role="status"></p></details>
+<details id="shelf7"><summary data-t="library7"></summary><nav><input id="customer7" placeholder="Client · DE" maxlength="70" aria-label="Client"><button id="add7" data-t="store7"></button><select id="templates7" aria-label="Templates"></select><button id="use7" data-t="apply7"></button><button id="del7" data-t="erase7"></button></nav><p id="profile7"></p></details>
+<details id="studio7"><summary data-t="review7"></summary>
+<h2 data-t="queue7"></h2><nav><select id="filter7" aria-label="Status"><option value="pending" data-t="open6"></option><option value="ask" data-t="ask"></option><option value="all" data-t="all"></option></select><button id="back7">←</button><small id="total7"></small><button id="ahead7">→</button></nav><div id="items7"></div>
+<h2 data-t="repeat7"></h2><div id="stats7"></div><nav><button id="lock7" class="primary" data-t="secure7"></button><button id="history7" data-t="decision"></button></nav><div id="pass7" hidden><p data-t="key7"></p><input id="unlock7" readonly aria-label="Key"></div>
+<div id="access7"><p data-t="pc7"></p><nav><button id="share7" data-t="room7"></button><button id="revoke7" data-t="stop7"></button><button id="get7" data-t="inbox7"></button></nav><div id="links7"></div><div id="replies7"></div></div><p id="feedback7" role="status"></p>
+</details>
+<div class="grid">
+<aside><h2 id="count"></h2><div id="filelist"></div><label><b data-t="ref"></b><select id="ref"></select></label><small id="hint" data-t="hint"></small></aside>
+<section><h2 id="filename"></h2><textarea id="editor" aria-label="SRT" spellcheck="false" wrap="off"></textarea><div class="flex"><button data-t="save" class="primary" id="save"></button><button data-t="reset" id="reset"></button><button data-t="remove" id="remove"></button></div></section>
+<section><h2 id="summary"></h2><nav><input id="find" type="search"><select id="mode"><option value="" data-t="all"></option><option value="money" data-t="numbers"></option><option value="ads" data-t="campaign"></option><option value="gap" data-t="gap"></option><option value="ban" data-t="ban"></option><option value="added" data-t="added"></option><option value="link6" data-t="link6"></option><option value="cash6">€ $ £ ₴</option><option value="percent6">%</option><option value="ask" data-t="ask"></option><option value="open6" data-t="open6"></option></select><label class="tick"><input id="order" type="checkbox"><span data-t="byTime"></span></label></nav><div id="issues"></div><nav><button hidden id="prevPage" data-t="prevPage"></button><small id="more" role="status"></small><button hidden id="nextPage" data-t="nextPage"></button></nav></section>
+</div>
+<details><summary data-t="decision"></summary><div id="reviewHistory"></div></details><details id="preview"><summary id="planned"></summary><p data-t="changesHint"></p><div id="changes"></div></details>
+<nav><button class="primary" id="fix" data-t="fix"></button><button id="undo" data-t="undo"></button><b data-t="report"></b><button id="safe" data-t="safeExport"></button><button id="csv">CSV</button><button id="json">JSON</button><button id="print" data-t="print"></button></nav>
+<p id="privacy" data-t="privateData"></p><nav id="tools6" hidden><button id="jump" data-t="action"></button><button id="quickSave" data-t="saveWork"></button><small id="downloaded" role="status"></small></nav><p id="log"></p></main><pre id="report"></pre>
+<script>/* MIT License
+
+Copyright (c) 2023 Arjun Barrett
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE. */</script>
+<script>!function(f){typeof module!='undefined'&&typeof exports=='object'?module.exports=f():typeof define!='undefined'&&define.amd?define(f):(typeof self!='undefined'?self:this).fflate=f()}(function(){var _e={};"use strict";var t=(typeof module!='undefined'&&typeof exports=='object'?function(_f){"use strict";var e,t=";var __w=require('worker_threads');__w.parentPort.on('message',function(m){onmessage({data:m})}),postMessage=function(m,t){__w.parentPort.postMessage(m,t)},close=process.exit;self=global";try{e=require("worker_threads").Worker}catch(e){}exports.default=e?function(r,n,o,a,s){var u=!1,i=new e(r+t,{eval:!0}).on("error",(function(e){return s(e,null)})).on("message",(function(e){return s(null,e)})).on("exit",(function(e){e&&!u&&s(Error("exited with code "+e),null)}));return i.postMessage(o,a),i.terminate=function(){return u=!0,e.prototype.terminate.call(i)},i}:function(e,t,r,n,o){setImmediate((function(){return o(Error("async operations unsupported - update to Node 12+ (or Node 10-11 with the --experimental-worker CLI flag)"),null)}));var a=function(){};return{terminate:a,postMessage:a}};return _f}:function(_f){"use strict";var e={};_f.default=function(r,t,s,a,n){var o=new Worker(e[t]||(e[t]=URL.createObjectURL(new Blob([r+';addEventListener("error",function(e){e=e.error;postMessage({$e$:[e.message,e.code,e.stack]})})'],{type:"text/javascript"}))));return o.onmessage=function(e){var r=e.data,t=r.$e$;if(t){var s=Error(t[0]);s.code=t[1],s.stack=t[2],n(s,null)}else n(null,r)},o.postMessage(s,a),o};return _f})({}),n=Uint8Array,r=Uint16Array,e=Int32Array,i=new n([0,0,0,0,0,0,0,0,1,1,1,1,2,2,2,2,3,3,3,3,4,4,4,4,5,5,5,5,0,0,0,0]),o=new n([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13,0,0]),s=new n([16,17,18,0,8,7,9,6,10,5,11,4,12,3,13,2,14,1,15]),a=function(t,n){for(var i=new r(31),o=0;o<31;++o)i[o]=n+=1<<t[o-1];var s=new e(i[30]);for(o=1;o<30;++o)for(var a=i[o];a<i[o+1];++a)s[a]=a-i[o]<<5|o;return{b:i,r:s}},u=a(i,2),h=u.b,f=u.r;h[28]=258,f[258]=28;for(var l=a(o,0),c=l.b,p=l.r,v=new r(32768),d=0;d<32768;++d){var g=(43690&d)>>1|(21845&d)<<1;v[d]=((65280&(g=(61680&(g=(52428&g)>>2|(13107&g)<<2))>>4|(3855&g)<<4))>>8|(255&g)<<8)>>1}var y=function(t,n,e){for(var i=t.length,o=0,s=new r(n);o<i;++o)t[o]&&++s[t[o]-1];var a,u=new r(n);for(o=1;o<n;++o)u[o]=u[o-1]+s[o-1]<<1;if(e){a=new r(1<<n);var h=15-n;for(o=0;o<i;++o)if(t[o])for(var f=o<<4|t[o],l=n-t[o],c=u[t[o]-1]++<<l,p=c|(1<<l)-1;c<=p;++c)a[v[c]>>h]=f}else for(a=new r(i),o=0;o<i;++o)t[o]&&(a[o]=v[u[t[o]-1]++]>>15-t[o]);return a},m=new n(288);for(d=0;d<144;++d)m[d]=8;for(d=144;d<256;++d)m[d]=9;for(d=256;d<280;++d)m[d]=7;for(d=280;d<288;++d)m[d]=8;var b=new n(32);for(d=0;d<32;++d)b[d]=5;var w=y(m,9,0),x=y(m,9,1),z=y(b,5,0),k=y(b,5,1),M=function(t){for(var n=t[0],r=1;r<t.length;++r)t[r]>n&&(n=t[r]);return n},S=function(t,n,r){var e=n/8|0;return(t[e]|t[e+1]<<8)>>(7&n)&r},A=function(t,n){var r=n/8|0;return(t[r]|t[r+1]<<8|t[r+2]<<16)>>(7&n)},T=function(t){return(t+7)/8|0},D=function(t,r,e){return(null==r||r<0)&&(r=0),(null==e||e>t.length)&&(e=t.length),new n(t.subarray(r,e))};_e.FlateErrorCode={UnexpectedEOF:0,InvalidBlockType:1,InvalidLengthLiteral:2,InvalidDistance:3,StreamFinished:4,NoStreamHandler:5,InvalidHeader:6,NoCallback:7,InvalidUTF8:8,ExtraFieldTooLong:9,InvalidDate:10,FilenameTooLong:11,StreamFinishing:12,InvalidZipData:13,UnknownCompressionMethod:14};var C=["unexpected EOF","invalid block type","invalid length/literal","invalid distance","stream finished","no stream handler",,"no callback","invalid UTF-8 data","extra field too long","date not in range 1980-2099","filename too long","stream finishing","invalid zip data"],I=function(t,n,r){var e=Error(n||C[t]);if(e.code=t,Error.captureStackTrace&&Error.captureStackTrace(e,I),!r)throw e;return e},U=function(t,r,e,a){var u=t.length,f=a?a.length:0;if(!u||r.f&&!r.l)return e||new n(0);var l=!e,p=l||2!=r.i,v=r.i;l&&(e=new n(3*u));var d=function(t){var r=e.length;if(t>r){var i=new n(Math.max(2*r,t));i.set(e),e=i}},g=r.f||0,m=r.p||0,b=r.b||0,w=r.l,z=r.d,C=r.m,U=r.n,F=8*u;do{if(!w){g=S(t,m,1);var E=S(t,m+1,3);if(m+=3,!E){var Z=t[(J=T(m)+4)-4]|t[J-3]<<8,q=J+Z;if(q>u){v&&I(0);break}p&&d(b+Z),e.set(t.subarray(J,q),b),r.b=b+=Z,r.p=m=8*q,r.f=g;continue}if(1==E)w=x,z=k,C=9,U=5;else if(2==E){var O=S(t,m,31)+257,G=S(t,m+10,15)+4,L=O+S(t,m+5,31)+1;m+=14;for(var H=new n(L),j=new n(19),N=0;N<G;++N)j[s[N]]=S(t,m+3*N,7);m+=3*G;var P=M(j),B=(1<<P)-1,Y=y(j,P,1);for(N=0;N<L;){var J,K=Y[S(t,m,B)];if(m+=15&K,(J=K>>4)<16)H[N++]=J;else{var Q=0,R=0;for(16==J?(R=3+S(t,m,3),m+=2,Q=H[N-1]):17==J?(R=3+S(t,m,7),m+=3):18==J&&(R=11+S(t,m,127),m+=7);R--;)H[N++]=Q}}var V=H.subarray(0,O),W=H.subarray(O);C=M(V),U=M(W),w=y(V,C,1),z=y(W,U,1)}else I(1);if(m>F){v&&I(0);break}}p&&d(b+131072);for(var X=(1<<C)-1,$=(1<<U)-1,_=m;;_=m){var tt=(Q=w[A(t,m)&X])>>4;if((m+=15&Q)>F){v&&I(0);break}if(Q||I(2),tt<256)e[b++]=tt;else{if(256==tt){_=m,w=null;break}var nt=tt-254;tt>264&&(nt=S(t,m,(1<<(it=i[N=tt-257]))-1)+h[N],m+=it);var rt=z[A(t,m)&$],et=rt>>4;if(rt||I(3),m+=15&rt,W=c[et],et>3){var it=o[et];W+=A(t,m)&(1<<it)-1,m+=it}if(m>F){v&&I(0);break}p&&d(b+131072);var ot=b+nt;if(b<W){var st=f-W,at=Math.min(W,ot);for(st+b<0&&I(3);b<at;++b)e[b]=a[st+b]}for(;b<ot;++b)e[b]=e[b-W]}}r.l=w,r.p=_,r.b=b,r.f=g,w&&(g=1,r.m=C,r.d=z,r.n=U)}while(!g);return b!=e.length&&l?D(e,0,b):e.subarray(0,b)},F=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8},E=function(t,n,r){var e=n/8|0;t[e]|=r<<=7&n,t[e+1]|=r>>8,t[e+2]|=r>>16},Z=function(t,e){for(var i=[],o=0;o<t.length;++o)t[o]&&i.push({s:o,f:t[o]});var s=i.length,a=i.slice();if(!s)return{t:N,l:0};if(1==s){var u=new n(i[0].s+1);return u[i[0].s]=1,{t:u,l:1}}i.sort((function(t,n){return t.f-n.f})),i.push({s:-1,f:25001});var h=i[0],f=i[1],l=0,c=1,p=2;for(i[0]={s:-1,f:h.f+f.f,l:h,r:f};c!=s-1;)h=i[i[l].f<i[p].f?l++:p++],f=i[l!=c&&i[l].f<i[p].f?l++:p++],i[c++]={s:-1,f:h.f+f.f,l:h,r:f};var v=a[0].s;for(o=1;o<s;++o)a[o].s>v&&(v=a[o].s);var d=new r(v+1),g=q(i[c-1],d,0);if(g>e){o=0;var y=0,m=g-e,b=1<<m;for(a.sort((function(t,n){return d[n.s]-d[t.s]||t.f-n.f}));o<s;++o){var w=a[o].s;if(!(d[w]>e))break;y+=b-(1<<g-d[w]),d[w]=e}for(y>>=m;y>0;){var x=a[o].s;d[x]<e?y-=1<<e-d[x]++-1:++o}for(;o>=0&&y;--o){var z=a[o].s;d[z]==e&&(--d[z],++y)}g=e}return{t:new n(d),l:g}},q=function(t,n,r){return-1==t.s?Math.max(q(t.l,n,r+1),q(t.r,n,r+1)):n[t.s]=r},O=function(t){for(var n=t.length;n&&!t[--n];);for(var e=new r(++n),i=0,o=t[0],s=1,a=function(t){e[i++]=t},u=1;u<=n;++u)if(t[u]==o&&u!=n)++s;else{if(!o&&s>2){for(;s>138;s-=138)a(32754);s>2&&(a(s>10?s-11<<5|28690:s-3<<5|12305),s=0)}else if(s>3){for(a(o),--s;s>6;s-=6)a(8304);s>2&&(a(s-3<<5|8208),s=0)}for(;s--;)a(o);s=1,o=t[u]}return{c:e.subarray(0,i),n:n}},G=function(t,n){for(var r=0,e=0;e<n.length;++e)r+=t[e]*n[e];return r},L=function(t,n,r){var e=r.length,i=T(n+2);t[i]=255&e,t[i+1]=e>>8,t[i+2]=255^t[i],t[i+3]=255^t[i+1];for(var o=0;o<e;++o)t[i+o+4]=r[o];return 8*(i+4+e)},H=function(t,n,e,a,u,h,f,l,c,p,v){F(n,v++,e),++u[256];for(var d=Z(u,15),g=d.t,x=d.l,k=Z(h,15),M=k.t,S=k.l,A=O(g),T=A.c,D=A.n,C=O(M),I=C.c,U=C.n,q=new r(19),H=0;H<T.length;++H)++q[31&T[H]];for(H=0;H<I.length;++H)++q[31&I[H]];for(var j=Z(q,7),N=j.t,P=j.l,B=19;B>4&&!N[s[B-1]];--B);var Y,J,K,Q,R=p+5<<3,V=G(u,m)+G(h,b)+f,W=G(u,g)+G(h,M)+f+14+3*B+G(q,N)+2*q[16]+3*q[17]+7*q[18];if(c>=0&&R<=V&&R<=W)return L(n,v,t.subarray(c,c+p));if(F(n,v,1+(W<V)),v+=2,W<V){Y=y(g,x,0),J=g,K=y(M,S,0),Q=M;var X=y(N,P,0);for(F(n,v,D-257),F(n,v+5,U-1),F(n,v+10,B-4),v+=14,H=0;H<B;++H)F(n,v+3*H,N[s[H]]);v+=3*B;for(var $=[T,I],_=0;_<2;++_){var tt=$[_];for(H=0;H<tt.length;++H)F(n,v,X[rt=31&tt[H]]),v+=N[rt],rt>15&&(F(n,v,tt[H]>>5&127),v+=tt[H]>>12)}}else Y=w,J=m,K=z,Q=b;for(H=0;H<l;++H){var nt=a[H];if(nt>255){var rt;E(n,v,Y[257+(rt=nt>>18&31)]),v+=J[rt+257],rt>7&&(F(n,v,nt>>23&31),v+=i[rt]);var et=31&nt;E(n,v,K[et]),v+=Q[et],et>3&&(E(n,v,nt>>5&8191),v+=o[et])}else E(n,v,Y[nt]),v+=J[nt]}return E(n,v,Y[256]),v+J[256]},j=new e([65540,131080,131088,131104,262176,1048704,1048832,2114560,2117632]),N=new n(0),P=function(t,s,a,u,h,l){var c=l.z||t.length,v=new n(u+c+5*(1+Math.ceil(c/7e3))+h),d=v.subarray(u,v.length-h),g=l.l,y=7&(l.r||0);if(s){y&&(d[0]=l.r>>3);for(var m=j[s-1],b=m>>13,w=8191&m,x=(1<<a)-1,z=l.p||new r(32768),k=l.h||new r(x+1),M=Math.ceil(a/3),S=2*M,A=function(n){return(t[n]^t[n+1]<<M^t[n+2]<<S)&x},C=new e(25e3),I=new r(288),U=new r(32),F=0,E=0,Z=l.i||0,q=0,O=l.w||0,G=0;Z+2<c;++Z){var N=A(Z),P=32767&Z,B=k[N];if(z[P]=B,k[N]=P,O<=Z){var Y=c-Z;if((F>7e3||q>24576)&&(Y>423||!g)){y=H(t,d,0,C,I,U,E,q,G,Z-G,y),q=F=E=0,G=Z;for(var J=0;J<286;++J)I[J]=0;for(J=0;J<30;++J)U[J]=0}var K=2,Q=0,R=w,V=P-B&32767;if(Y>2&&N==A(Z-V))for(var W=Math.min(b,Y)-1,X=Math.min(32767,Z),$=Math.min(258,Y);V<=X&&--R&&P!=B;){if(t[Z+K]==t[Z+K-V]){for(var _=0;_<$&&t[Z+_]==t[Z+_-V];++_);if(_>K){if(K=_,Q=V,_>W)break;var tt=Math.min(V,_-2),nt=0;for(J=0;J<tt;++J){var rt=Z-V+J&32767,et=rt-z[rt]&32767;et>nt&&(nt=et,B=rt)}}}V+=(P=B)-(B=z[P])&32767}if(Q){C[q++]=268435456|f[K]<<18|p[Q];var it=31&f[K],ot=31&p[Q];E+=i[it]+o[ot],++I[257+it],++U[ot],O=Z+K,++F}else C[q++]=t[Z],++I[t[Z]]}}for(Z=Math.max(Z,O);Z<c;++Z)C[q++]=t[Z],++I[t[Z]];y=H(t,d,g,C,I,U,E,q,G,Z-G,y),g||(l.r=7&y|d[y/8|0]<<3,y-=7,l.h=k,l.p=z,l.i=Z,l.w=O)}else{for(Z=l.w||0;Z<c+g;Z+=65535){var st=Z+65535;st>=c&&(d[y/8|0]=g,st=c),y=L(d,y+1,t.subarray(Z,st))}l.i=c}return D(v,0,u+T(y)+h)},B=function(){for(var t=new Int32Array(256),n=0;n<256;++n){for(var r=n,e=9;--e;)r=(1&r&&-306674912)^r>>>1;t[n]=r}return t}(),Y=function(){var t=-1;return{p:function(n){for(var r=t,e=0;e<n.length;++e)r=B[255&r^n[e]]^r>>>8;t=r},d:function(){return~t}}},J=function(){var t=1,n=0;return{p:function(r){for(var e=t,i=n,o=0|r.length,s=0;s!=o;){for(var a=Math.min(s+2655,o);s<a;++s)i+=e+=r[s];e=(65535&e)+15*(e>>16),i=(65535&i)+15*(i>>16)}t=e,n=i},d:function(){return(255&(t%=65521))<<24|(65280&t)<<8|(255&(n%=65521))<<8|n>>8}}},K=function(t,r,e,i,o){if(!o&&(o={l:1},r.dictionary)){var s=r.dictionary.subarray(-32768),a=new n(s.length+t.length);a.set(s),a.set(t,s.length),t=a,o.w=s.length}return P(t,null==r.level?6:r.level,null==r.mem?o.l?Math.ceil(1.5*Math.max(8,Math.min(13,Math.log(t.length)))):20:12+r.mem,e,i,o)},Q=function(t,n){var r={};for(var e in t)r[e]=t[e];for(var e in n)r[e]=n[e];return r},R=function(t,n,r){for(var e=t(),i=""+t,o=i.slice(i.indexOf("[")+1,i.lastIndexOf("]")).replace(/\s+/g,"").split(","),s=0;s<e.length;++s){var a=e[s],u=o[s];if("function"==typeof a){n+=";"+u+"=";var h=""+a;if(a.prototype)if(-1!=h.indexOf("[native code]")){var f=h.indexOf(" ",8)+1;n+=h.slice(f,h.indexOf("(",f))}else for(var l in n+=h,a.prototype)n+=";"+u+".prototype."+l+"="+a.prototype[l];else n+=h}else r[u]=a}return n},V=[],W=function(t){var n=[];for(var r in t)t[r].buffer&&n.push((t[r]=new t[r].constructor(t[r])).buffer);return n},X=function(n,r,e,i){if(!V[e]){for(var o="",s={},a=n.length-1,u=0;u<a;++u)o=R(n[u],o,s);V[e]={c:R(n[a],o,s),e:s}}var h=Q({},V[e].e);return(0,t.default)(V[e].c+";onmessage=function(e){for(var k in e.data)self[k]=e.data[k];onmessage="+r+"}",e,h,W(h),i)},$=function(){return[n,r,e,i,o,s,h,c,x,k,v,C,y,M,S,A,T,D,I,U,Tt,it,ot]},_=function(){return[n,r,e,i,o,s,f,p,w,m,z,b,v,j,N,y,F,E,Z,q,O,G,L,H,T,D,P,K,kt,it]},tt=function(){return[pt,gt,ct,Y,B]},nt=function(){return[vt,dt]},rt=function(){return[yt,ct,J]},et=function(){return[mt]},it=function(t){return postMessage(t,[t.buffer])},ot=function(t){return t&&{out:t.size&&new n(t.size),dictionary:t.dictionary}},st=function(t,n,r,e,i,o){var s=X(r,e,i,(function(t,n){s.terminate(),o(t,n)}));return s.postMessage([t,n],n.consume?[t.buffer]:[]),function(){s.terminate()}},at=function(t){return t.ondata=function(t,n){return postMessage([t,n],[t.buffer])},function(n){n.data.length?(t.push(n.data[0],n.data[1]),postMessage([n.data[0].length])):t.flush()}},ut=function(t,n,r,e,i,o,s){var a,u=X(t,e,i,(function(t,r){t?(u.terminate(),n.ondata.call(n,t)):Array.isArray(r)?1==r.length?(n.queuedSize-=r[0],n.ondrain&&n.ondrain(r[0])):(r[1]&&u.terminate(),n.ondata.call(n,t,r[0],r[1])):s(r)}));u.postMessage(r),n.queuedSize=0,n.push=function(t,r){n.ondata||I(5),a&&n.ondata(I(4,0,1),null,!!r),n.queuedSize+=t.length,u.postMessage([t,a=r],[t.buffer])},n.terminate=function(){u.terminate()},o&&(n.flush=function(){u.postMessage([])})},ht=function(t,n){return t[n]|t[n+1]<<8},ft=function(t,n){return(t[n]|t[n+1]<<8|t[n+2]<<16|t[n+3]<<24)>>>0},lt=function(t,n){return ft(t,n)+4294967296*ft(t,n+4)},ct=function(t,n,r){for(;r;++n)t[n]=r,r>>>=8},pt=function(t,n){var r=n.filename;if(t[0]=31,t[1]=139,t[2]=8,t[8]=n.level<2?4:9==n.level?2:0,t[9]=3,0!=n.mtime&&ct(t,4,Math.floor(new Date(n.mtime||Date.now())/1e3)),r){t[3]=8;for(var e=0;e<=r.length;++e)t[e+10]=r.charCodeAt(e)}},vt=function(t){31==t[0]&&139==t[1]&&8==t[2]||I(6,"invalid gzip data");var n=t[3],r=10;4&n&&(r+=2+(t[10]|t[11]<<8));for(var e=(n>>3&1)+(n>>4&1);e>0;e-=!t[r++]);return r+(2&n)},dt=function(t){var n=t.length;return(t[n-4]|t[n-3]<<8|t[n-2]<<16|t[n-1]<<24)>>>0},gt=function(t){return 10+(t.filename?t.filename.length+1:0)},yt=function(t,n){var r=n.level,e=0==r?0:r<6?1:9==r?3:2;if(t[0]=120,t[1]=e<<6|(n.dictionary&&32),t[1]|=31-(t[0]<<8|t[1])%31,n.dictionary){var i=J();i.p(n.dictionary),ct(t,2,i.d())}},mt=function(t,n){return(8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31)&&I(6,"invalid zlib data"),(t[1]>>5&1)==+!n&&I(6,"invalid zlib data: "+(32&t[1]?"need":"unexpected")+" dictionary"),2+(t[1]>>3&4)};function bt(t,n){return"function"==typeof t&&(n=t,t={}),this.ondata=n,t}var wt=function(){function t(t,r){if("function"==typeof t&&(r=t,t={}),this.ondata=r,this.o=t||{},this.s={l:0,i:32768,w:32768,z:32768},this.b=new n(98304),this.o.dictionary){var e=this.o.dictionary.subarray(-32768);this.b.set(e,32768-e.length),this.s.i=32768-e.length}}return t.prototype.p=function(t,n){this.ondata(K(t,this.o,0,0,this.s),n)},t.prototype.push=function(t,r){this.ondata||I(5),this.s.l&&I(4);var e=t.length+this.s.z;if(e>this.b.length){if(e>2*this.b.length-32768){var i=new n(-32768&e);i.set(this.b.subarray(0,this.s.z)),this.b=i}var o=this.b.length-this.s.z;this.b.set(t.subarray(0,o),this.s.z),this.s.z=this.b.length,this.p(this.b,!1),this.b.set(this.b.subarray(-32768)),this.b.set(t.subarray(o),32768),this.s.z=t.length-o+32768,this.s.i=32766,this.s.w=32768}else this.b.set(t,this.s.z),this.s.z+=t.length;this.s.l=1&r,(this.s.z>this.s.w+8191||r)&&(this.p(this.b,r||!1),this.s.w=this.s.i,this.s.i-=2)},t.prototype.flush=function(){this.ondata||I(5),this.s.l&&I(4),this.p(this.b,!1),this.s.w=this.s.i,this.s.i-=2},t}();_e.Deflate=wt;var xt=function(){return function(t,n){ut([_,function(){return[at,wt]}],this,bt.call(this,t,n),(function(t){var n=new wt(t.data);onmessage=at(n)}),6,1)}}();function zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_],(function(t){return it(kt(t.data[0],t.data[1]))}),0,r)}function kt(t,n){return K(t,n||{},0,0)}_e.AsyncDeflate=xt,_e.deflate=zt,_e.deflateSync=kt;var Mt=function(){function t(t,r){"function"==typeof t&&(r=t,t={}),this.ondata=r;var e=t&&t.dictionary&&t.dictionary.subarray(-32768);this.s={i:0,b:e?e.length:0},this.o=new n(32768),this.p=new n(0),e&&this.o.set(e)}return t.prototype.e=function(t){if(this.ondata||I(5),this.d&&I(4),this.p.length){if(t.length){var r=new n(this.p.length+t.length);r.set(this.p),r.set(t,this.p.length),this.p=r}}else this.p=t},t.prototype.c=function(t){this.s.i=+(this.d=t||!1);var n=this.s.b,r=U(this.p,this.s,this.o);this.ondata(D(r,n,this.s.b),this.d),this.o=D(r,this.s.b-32768),this.s.b=this.o.length,this.p=D(this.p,this.s.p/8|0),this.s.p&=7},t.prototype.push=function(t,n){this.e(t),this.c(n)},t}();_e.Inflate=Mt;var St=function(){return function(t,n){ut([$,function(){return[at,Mt]}],this,bt.call(this,t,n),(function(t){var n=new Mt(t.data);onmessage=at(n)}),7,0)}}();function At(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$],(function(t){return it(Tt(t.data[0],ot(t.data[1])))}),1,r)}function Tt(t,n){return U(t,{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncInflate=St,_e.inflate=At,_e.inflateSync=Tt;var Dt=function(){function t(t,n){this.c=Y(),this.l=0,this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),this.l+=t.length,wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&gt(this.o),n&&8,this.s);this.v&&(pt(r,this.o),this.v=0),n&&(ct(r,r.length-8,this.c.d()),ct(r,r.length-4,this.l)),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Gzip=Dt,_e.Compress=Dt;var Ct=function(){return function(t,n){ut([_,tt,function(){return[at,wt,Dt]}],this,bt.call(this,t,n),(function(t){var n=new Dt(t.data);onmessage=at(n)}),8,1)}}();function It(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,tt,function(){return[Ut]}],(function(t){return it(Ut(t.data[0],t.data[1]))}),2,r)}function Ut(t,n){n||(n={});var r=Y(),e=t.length;r.p(t);var i=K(t,n,gt(n),8),o=i.length;return pt(i,n),ct(i,o-8,r.d()),ct(i,o-4,e),i}_e.AsyncGzip=Ct,_e.AsyncCompress=Ct,_e.gzip=It,_e.compress=It,_e.gzipSync=Ut,_e.compressSync=Ut;var Ft=function(){function t(t,n){this.v=1,this.r=0,Mt.call(this,t,n)}return t.prototype.push=function(t,r){if(Mt.prototype.e.call(this,t),this.r+=t.length,this.v){var e=this.p.subarray(this.v-1),i=e.length>3?vt(e):4;if(i>e.length){if(!r)return}else this.v>1&&this.onmember&&this.onmember(this.r-e.length);this.p=e.subarray(i),this.v=0}Mt.prototype.c.call(this,r),!this.s.f||this.s.l||r||(this.v=T(this.s.p)+9,this.s={i:0},this.o=new n(0),this.push(new n(0),r))},t}();_e.Gunzip=Ft;var Et=function(){return function(t,n){var r=this;ut([$,nt,function(){return[at,Mt,Ft]}],this,bt.call(this,t,n),(function(t){var n=new Ft(t.data);n.onmember=function(t){return postMessage(t)},onmessage=at(n)}),9,0,(function(t){return r.onmember&&r.onmember(t)}))}}();function Zt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,nt,function(){return[qt]}],(function(t){return it(qt(t.data[0],t.data[1]))}),3,r)}function qt(t,r){var e=vt(t);return e+8>t.length&&I(6,"invalid gzip data"),U(t.subarray(e,-8),{i:2},r&&r.out||new n(dt(t)),r&&r.dictionary)}_e.AsyncGunzip=Et,_e.gunzip=Zt,_e.gunzipSync=qt;var Ot=function(){function t(t,n){this.c=J(),this.v=1,wt.call(this,t,n)}return t.prototype.push=function(t,n){this.c.p(t),wt.prototype.push.call(this,t,n)},t.prototype.p=function(t,n){var r=K(t,this.o,this.v&&(this.o.dictionary?6:2),n&&4,this.s);this.v&&(yt(r,this.o),this.v=0),n&&ct(r,r.length-4,this.c.d()),this.ondata(r,n)},t.prototype.flush=function(){wt.prototype.flush.call(this)},t}();_e.Zlib=Ot;var Gt=function(){return function(t,n){ut([_,rt,function(){return[at,wt,Ot]}],this,bt.call(this,t,n),(function(t){var n=new Ot(t.data);onmessage=at(n)}),10,1)}}();function Lt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[_,rt,function(){return[Ht]}],(function(t){return it(Ht(t.data[0],t.data[1]))}),4,r)}function Ht(t,n){n||(n={});var r=J();r.p(t);var e=K(t,n,n.dictionary?6:2,4);return yt(e,n),ct(e,e.length-4,r.d()),e}_e.AsyncZlib=Gt,_e.zlib=Lt,_e.zlibSync=Ht;var jt=function(){function t(t,n){Mt.call(this,t,n),this.v=t&&t.dictionary?2:1}return t.prototype.push=function(t,n){if(Mt.prototype.e.call(this,t),this.v){if(this.p.length<6&&!n)return;this.p=this.p.subarray(mt(this.p,this.v-1)),this.v=0}n&&(this.p.length<4&&I(6,"invalid zlib data"),this.p=this.p.subarray(0,-4)),Mt.prototype.c.call(this,n)},t}();_e.Unzlib=jt;var Nt=function(){return function(t,n){ut([$,et,function(){return[at,Mt,jt]}],this,bt.call(this,t,n),(function(t){var n=new jt(t.data);onmessage=at(n)}),11,0)}}();function Pt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),st(t,n,[$,et,function(){return[Bt]}],(function(t){return it(Bt(t.data[0],ot(t.data[1])))}),5,r)}function Bt(t,n){return U(t.subarray(mt(t,n&&n.dictionary),-4),{i:2},n&&n.out,n&&n.dictionary)}_e.AsyncUnzlib=Nt,_e.unzlib=Pt,_e.unzlibSync=Bt;var Yt=function(){function t(t,n){this.o=bt.call(this,t,n)||{},this.G=Ft,this.I=Mt,this.Z=jt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r){t.ondata(n,r)}},t.prototype.push=function(t,r){if(this.ondata||I(5),this.s)this.s.push(t,r);else{if(this.p&&this.p.length){var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length)}else this.p=t;this.p.length>2&&(this.s=31==this.p[0]&&139==this.p[1]&&8==this.p[2]?new this.G(this.o):8!=(15&this.p[0])||this.p[0]>>4>7||(this.p[0]<<8|this.p[1])%31?new this.I(this.o):new this.Z(this.o),this.i(),this.s.push(this.p,r),this.p=null)}},t}();_e.Decompress=Yt;var Jt=function(){function t(t,n){Yt.call(this,t,n),this.queuedSize=0,this.G=Et,this.I=St,this.Z=Nt}return t.prototype.i=function(){var t=this;this.s.ondata=function(n,r,e){t.ondata(n,r,e)},this.s.ondrain=function(n){t.queuedSize-=n,t.ondrain&&t.ondrain(n)}},t.prototype.push=function(t,n){this.queuedSize+=t.length,Yt.prototype.push.call(this,t,n)},t}();function Kt(t,n,r){return r||(r=n,n={}),"function"!=typeof r&&I(7),31==t[0]&&139==t[1]&&8==t[2]?Zt(t,n,r):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?At(t,n,r):Pt(t,n,r)}function Qt(t,n){return 31==t[0]&&139==t[1]&&8==t[2]?qt(t,n):8!=(15&t[0])||t[0]>>4>7||(t[0]<<8|t[1])%31?Tt(t,n):Bt(t,n)}_e.AsyncDecompress=Jt,_e.decompress=Kt,_e.decompressSync=Qt;var Rt=function(t,r,e,i){for(var o in t){var s=t[o],a=r+o,u=i;Array.isArray(s)&&(u=Q(i,s[1]),s=s[0]),s instanceof n?e[a]=[s,u]:(e[a+="/"]=[new n(0),u],Rt(s,a,e,i))}},Vt="undefined"!=typeof TextEncoder&&new TextEncoder,Wt="undefined"!=typeof TextDecoder&&new TextDecoder,Xt=0;try{Wt.decode(N,{stream:!0}),Xt=1}catch(t){}var $t=function(t){for(var n="",r=0;;){var e=t[r++],i=(e>127)+(e>223)+(e>239);if(r+i>t.length)return{s:n,r:D(t,r-1)};i?3==i?(e=((15&e)<<18|(63&t[r++])<<12|(63&t[r++])<<6|63&t[r++])-65536,n+=String.fromCharCode(55296|e>>10,56320|1023&e)):n+=String.fromCharCode(1&i?(31&e)<<6|63&t[r++]:(15&e)<<12|(63&t[r++])<<6|63&t[r++]):n+=String.fromCharCode(e)}},_t=function(){function t(t){this.ondata=t,Xt?this.t=new TextDecoder:this.p=N}return t.prototype.push=function(t,r){if(this.ondata||I(5),r=!!r,this.t)return this.ondata(this.t.decode(t,{stream:!0}),r),void(r&&(this.t.decode().length&&I(8),this.t=null));this.p||I(4);var e=new n(this.p.length+t.length);e.set(this.p),e.set(t,this.p.length);var i=$t(e),o=i.s,s=i.r;r?(s.length&&I(8),this.p=null):this.p=s,this.ondata(o,r)},t}();_e.DecodeUTF8=_t;var tn=function(){function t(t){this.ondata=t}return t.prototype.push=function(t,n){this.ondata||I(5),this.d&&I(4),this.ondata(nn(t),this.d=n||!1)},t}();function nn(t,r){if(r){for(var e=new n(t.length),i=0;i<t.length;++i)e[i]=t.charCodeAt(i);return e}if(Vt)return Vt.encode(t);var o=t.length,s=new n(t.length+(t.length>>1)),a=0,u=function(t){s[a++]=t};for(i=0;i<o;++i){if(a+5>s.length){var h=new n(a+8+(o-i<<1));h.set(s),s=h}var f=t.charCodeAt(i);f<128||r?u(f):f<2048?(u(192|f>>6),u(128|63&f)):f>55295&&f<57344?(u(240|(f=65536+(1047552&f)|1023&t.charCodeAt(++i))>>18),u(128|f>>12&63),u(128|f>>6&63),u(128|63&f)):(u(224|f>>12),u(128|f>>6&63),u(128|63&f))}return D(s,0,a)}function rn(t,n){if(n){for(var r="",e=0;e<t.length;e+=16384)r+=String.fromCharCode.apply(null,t.subarray(e,e+16384));return r}if(Wt)return Wt.decode(t);var i=$t(t),o=i.s;return(r=i.r).length&&I(8),o}_e.EncodeUTF8=tn,_e.strToU8=nn,_e.strFromU8=rn;var en=function(t){return 1==t?3:t<6?2:9==t?1:0},on=function(t,n){return n+30+ht(t,n+26)+ht(t,n+28)},sn=function(t,n,r){var e=ht(t,n+28),i=rn(t.subarray(n+46,n+46+e),!(2048&ht(t,n+8))),o=n+46+e,s=ft(t,n+20),a=r&&4294967295==s?an(t,o):[s,ft(t,n+24),ft(t,n+42)],u=a[0],h=a[1],f=a[2];return[ht(t,n+10),u,h,i,o+ht(t,n+30)+ht(t,n+32),f]},an=function(t,n){for(;1!=ht(t,n);n+=4+ht(t,n+2));return[lt(t,n+12),lt(t,n+4),lt(t,n+20)]},un=function(t){var n=0;if(t)for(var r in t){var e=t[r].length;e>65535&&I(9),n+=e+4}return n},hn=function(t,n,r,e,i,o,s,a){var u=e.length,h=r.extra,f=a&&a.length,l=un(h);ct(t,n,null!=s?33639248:67324752),n+=4,null!=s&&(t[n++]=20,t[n++]=r.os),t[n]=20,n+=2,t[n++]=r.flag<<1|(o<0&&8),t[n++]=i&&8,t[n++]=255&r.compression,t[n++]=r.compression>>8;var c=new Date(null==r.mtime?Date.now():r.mtime),p=c.getFullYear()-1980;if((p<0||p>119)&&I(10),ct(t,n,p<<25|c.getMonth()+1<<21|c.getDate()<<16|c.getHours()<<11|c.getMinutes()<<5|c.getSeconds()>>1),n+=4,-1!=o&&(ct(t,n,r.crc),ct(t,n+4,o<0?-o-2:o),ct(t,n+8,r.size)),ct(t,n+12,u),ct(t,n+14,l),n+=16,null!=s&&(ct(t,n,f),ct(t,n+6,r.attrs),ct(t,n+10,s),n+=14),t.set(e,n),n+=u,l)for(var v in h){var d=h[v],g=d.length;ct(t,n,+v),ct(t,n+2,g),t.set(d,n+4),n+=4+g}return f&&(t.set(a,n),n+=f),n},fn=function(t,n,r,e,i){ct(t,n,101010256),ct(t,n+8,r),ct(t,n+10,r),ct(t,n+12,e),ct(t,n+16,i)},ln=function(){function t(t){this.filename=t,this.c=Y(),this.size=0,this.compression=0}return t.prototype.process=function(t,n){this.ondata(null,t,n)},t.prototype.push=function(t,n){this.ondata||I(5),this.c.p(t),this.size+=t.length,n&&(this.crc=this.c.d()),this.process(t,n||!1)},t}();_e.ZipPassThrough=ln;var cn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new wt(n,(function(t,n){r.ondata(null,t,n)})),this.compression=8,this.flag=en(n.level)}return t.prototype.process=function(t,n){try{this.d.push(t,n)}catch(t){this.ondata(t,null,n)}},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.ZipDeflate=cn;var pn=function(){function t(t,n){var r=this;n||(n={}),ln.call(this,t),this.d=new xt(n,(function(t,n,e){r.ondata(t,n,e)})),this.compression=8,this.flag=en(n.level),this.terminate=this.d.terminate}return t.prototype.process=function(t,n){this.d.push(t,n)},t.prototype.push=function(t,n){ln.prototype.push.call(this,t,n)},t}();_e.AsyncZipDeflate=pn;var vn=function(){function t(t){this.ondata=t,this.u=[],this.d=1}return t.prototype.add=function(t){var r=this;if(this.ondata||I(5),2&this.d)this.ondata(I(4+8*(1&this.d),0,1),null,!1);else{var e=nn(t.filename),i=e.length,o=t.comment,s=o&&nn(o),a=i!=t.filename.length||s&&o.length!=s.length,u=i+un(t.extra)+30;i>65535&&this.ondata(I(11,0,1),null,!1);var h=new n(u);hn(h,0,t,e,a,-1);var f=[h],l=function(){for(var t=0,n=f;t<n.length;t++)r.ondata(null,n[t],!1);f=[]},c=this.d;this.d=0;var p=this.u.length,v=Q(t,{f:e,u:a,o:s,t:function(){t.terminate&&t.terminate()},r:function(){if(l(),c){var t=r.u[p+1];t?t.r():r.d=1}c=1}}),d=0;t.ondata=function(e,i,o){if(e)r.ondata(e,i,o),r.terminate();else if(d+=i.length,f.push(i),o){var s=new n(16);ct(s,0,134695760),ct(s,4,t.crc),ct(s,8,d),ct(s,12,t.size),f.push(s),v.c=d,v.b=u+d+16,v.crc=t.crc,v.size=t.size,c&&v.r(),c=1}else c&&l()},this.u.push(v)}},t.prototype.end=function(){var t=this;2&this.d?this.ondata(I(4+8*(1&this.d),0,1),null,!0):(this.d?this.e():this.u.push({r:function(){1&t.d&&(t.u.splice(-1,1),t.e())},t:function(){}}),this.d=3)},t.prototype.e=function(){for(var t=0,r=0,e=0,i=0,o=this.u;i<o.length;i++)e+=46+(h=o[i]).f.length+un(h.extra)+(h.o?h.o.length:0);for(var s=new n(e+22),a=0,u=this.u;a<u.length;a++){var h;hn(s,t,h=u[a],h.f,h.u,-h.c-2,r,h.o),t+=46+h.f.length+un(h.extra)+(h.o?h.o.length:0),r+=h.b}fn(s,t,this.u.length,e,r),this.ondata(null,s,!0),this.d=2},t.prototype.terminate=function(){for(var t=0,n=this.u;t<n.length;t++)n[t].t();this.d=2},t}();function dn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i={};Rt(t,"",i,r);var o=Object.keys(i),s=o.length,a=0,u=0,h=s,f=Array(s),l=[],c=function(){for(var t=0;t<l.length;++t)l[t]()},p=function(t,n){xn((function(){e(t,n)}))};xn((function(){p=e}));var v=function(){var t=new n(u+22),r=a,e=u-a;u=0;for(var i=0;i<h;++i){var o=f[i];try{var s=o.c.length;hn(t,u,o,o.f,o.u,s);var l=30+o.f.length+un(o.extra),c=u+l;t.set(o.c,c),hn(t,a,o,o.f,o.u,s,u,o.m),a+=16+l+(o.m?o.m.length:0),u=c+s}catch(t){return p(t,null)}}fn(t,a,f.length,e,r),p(null,t)};s||v();for(var d=function(t){var n=o[t],r=i[n],e=r[0],h=r[1],d=Y(),g=e.length;d.p(e);var y=nn(n),m=y.length,b=h.comment,w=b&&nn(b),x=w&&w.length,z=un(h.extra),k=0==h.level?0:8,M=function(r,e){if(r)c(),p(r,null);else{var i=e.length;f[t]=Q(h,{size:g,crc:d.d(),c:e,f:y,m:w,u:m!=n.length||w&&b.length!=x,compression:k}),a+=30+m+z+i,u+=76+2*(m+z)+(x||0)+i,--s||v()}};if(m>65535&&M(I(11,0,1),null),k)if(g<16e4)try{M(null,kt(e,h))}catch(t){M(t,null)}else l.push(zt(e,h,M));else M(null,e)},g=0;g<h;++g)d(g);return c}function gn(t,r){r||(r={});var e={},i=[];Rt(t,"",e,r);var o=0,s=0;for(var a in e){var u=e[a],h=u[0],f=u[1],l=0==f.level?0:8,c=(M=nn(a)).length,p=f.comment,v=p&&nn(p),d=v&&v.length,g=un(f.extra);c>65535&&I(11);var y=l?kt(h,f):h,m=y.length,b=Y();b.p(h),i.push(Q(f,{size:h.length,crc:b.d(),c:y,f:M,m:v,u:c!=a.length||v&&p.length!=d,o:o,compression:l})),o+=30+c+g+m,s+=76+2*(c+g)+(d||0)+m}for(var w=new n(s+22),x=o,z=s-o,k=0;k<i.length;++k){var M;hn(w,(M=i[k]).o,M,M.f,M.u,M.c.length);var S=30+M.f.length+un(M.extra);w.set(M.c,M.o+S),hn(w,o,M,M.f,M.u,M.c.length,M.o,M.m),o+=16+S+(M.m?M.m.length:0)}return fn(w,o,i.length,z,x),w}_e.Zip=vn,_e.zip=dn,_e.zipSync=gn;var yn=function(){function t(){}return t.prototype.push=function(t,n){this.ondata(null,t,n)},t.compression=0,t}();_e.UnzipPassThrough=yn;var mn=function(){function t(){var t=this;this.i=new Mt((function(n,r){t.ondata(null,n,r)}))}return t.prototype.push=function(t,n){try{this.i.push(t,n)}catch(t){this.ondata(t,null,n)}},t.compression=8,t}();_e.UnzipInflate=mn;var bn=function(){function t(t,n){var r=this;n<32e4?this.i=new Mt((function(t,n){r.ondata(null,t,n)})):(this.i=new St((function(t,n,e){r.ondata(t,n,e)})),this.terminate=this.i.terminate)}return t.prototype.push=function(t,n){this.i.terminate&&(t=D(t,0)),this.i.push(t,n)},t.compression=8,t}();_e.AsyncUnzipInflate=bn;var wn=function(){function t(t){this.onfile=t,this.k=[],this.o={0:yn},this.p=N}return t.prototype.push=function(t,r){var e=this;if(this.onfile||I(5),this.p||I(4),this.c>0){var i=Math.min(this.c,t.length),o=t.subarray(0,i);if(this.c-=i,this.d?this.d.push(o,!this.c):this.k[0].push(o),(t=t.subarray(i)).length)return this.push(t,r)}else{var s=0,a=0,u=void 0,h=void 0;this.p.length?t.length?((h=new n(this.p.length+t.length)).set(this.p),h.set(t,this.p.length)):h=this.p:h=t;for(var f=h.length,l=this.c,c=l&&this.d,p=function(){var t,n=ft(h,a);if(67324752==n){s=1,u=a,v.d=null,v.c=0;var r=ht(h,a+6),i=ht(h,a+8),o=2048&r,c=8&r,p=ht(h,a+26),d=ht(h,a+28);if(f>a+30+p+d){var g=[];v.k.unshift(g),s=2;var y,m=ft(h,a+18),b=ft(h,a+22),w=rn(h.subarray(a+30,a+=30+p),!o);4294967295==m?(t=c?[-2]:an(h,a),m=t[0],b=t[1]):c&&(m=-1),a+=d,v.c=m;var x={name:w,compression:i,start:function(){if(x.ondata||I(5),m){var t=e.o[i];t||x.ondata(I(14,"unknown compression type "+i,1),null,!1),(y=m<0?new t(w):new t(w,m,b)).ondata=function(t,n,r){x.ondata(t,n,r)};for(var n=0,r=g;n<r.length;n++)y.push(r[n],!1);e.k[0]==g&&e.c?e.d=y:y.push(N,!0)}else x.ondata(null,N,!0)},terminate:function(){y&&y.terminate&&y.terminate()}};m>=0&&(x.size=m,x.originalSize=b),v.onfile(x)}return"break"}if(l){if(134695760==n)return u=a+=12+(-2==l&&8),s=3,v.c=0,"break";if(33639248==n)return u=a-=4,s=3,v.c=0,"break"}},v=this;a<f-4&&"break"!==p();++a);if(this.p=N,l<0){var d=h.subarray(0,s?u-12-(-2==l&&8)-(134695760==ft(h,u-16)&&4):a);c?c.push(d,!!s):this.k[+(2==s)].push(d)}if(2&s)return this.push(h.subarray(a),r);this.p=h.subarray(a)}r&&(this.c&&I(13),this.p=null)},t.prototype.register=function(t){this.o[t.compression]=t},t}();_e.Unzip=wn;var xn="function"==typeof queueMicrotask?queueMicrotask:"function"==typeof setTimeout?setTimeout:function(t){t()};function zn(t,r,e){e||(e=r,r={}),"function"!=typeof e&&I(7);var i=[],o=function(){for(var t=0;t<i.length;++t)i[t]()},s={},a=function(t,n){xn((function(){e(t,n)}))};xn((function(){a=e}));for(var u=t.length-22;101010256!=ft(t,u);--u)if(!u||t.length-u>65558)return a(I(13,0,1),null),o;var h=ht(t,u+8);if(h){var f=h,l=ft(t,u+16),c=4294967295==l||65535==f;if(c){var p=ft(t,u-12);(c=101075792==ft(t,p))&&(f=h=ft(t,p+32),l=ft(t,p+48))}for(var v=r&&r.filter,d=function(r){var e=sn(t,l,c),u=e[0],f=e[1],p=e[2],d=e[3],g=e[4],y=on(t,e[5]);l=g;var m=function(t,n){t?(o(),a(t,null)):(n&&(s[d]=n),--h||a(null,s))};if(!v||v({name:d,size:f,originalSize:p,compression:u}))if(u)if(8==u){var b=t.subarray(y,y+f);if(p<524288||f>.8*p)try{m(null,Tt(b,{out:new n(p)}))}catch(t){m(t,null)}else i.push(At(b,{size:p},m))}else m(I(14,"unknown compression type "+u,1),null);else m(null,D(t,y,y+f));else m(null,null)},g=0;g<f;++g)d()}else a(null,{});return o}function kn(t,r){for(var e={},i=t.length-22;101010256!=ft(t,i);--i)(!i||t.length-i>65558)&&I(13);var o=ht(t,i+8);if(!o)return{};var s=ft(t,i+16),a=4294967295==s||65535==o;if(a){var u=ft(t,i-12);(a=101075792==ft(t,u))&&(o=ft(t,u+32),s=ft(t,u+48))}for(var h=r&&r.filter,f=0;f<o;++f){var l=sn(t,s,a),c=l[0],p=l[1],v=l[2],d=l[3],g=l[4],y=on(t,l[5]);s=g,h&&!h({name:d,size:p,originalSize:v,compression:c})||(c?8==c?e[d]=Tt(t.subarray(y,y+p),{out:new n(v)}):I(14,"unknown compression type "+c):e[d]=D(t,y,y+p))}return e}_e.unzip=zn,_e.unzipSync=kn;return _e});</script>
+<script>
+'use strict';
+const COVERAGE_MIN=0.75;
+const stamp=/^(\d{2,6}):([0-5]\d):([0-5]\d)([,.])(\d{3})[ \t]*-->[ \t]*(\d{2,6}):([0-5]\d):([0-5]\d)([,.])(\d{3})$/;
+const pad=(n,k=2)=>String(n).padStart(k,'0');
+function clock(t){return pad(Math.floor(t/3600000))+':'+pad(Math.floor(t/60000)%60)+':'+pad(Math.floor(t/1000)%60)+','+pad(t%1000,3)}
+function time(m,j){return m[j]*3600000+m[j+1]*60000+m[j+2]*1000+Number(m[j+4])}
+const clean=s=>s.replace(/<\/?(?:i|b|u|font|s)(?:\s[^>]*)?>/gi,'').replace(/[\x00-\x1f\u200b\u200e\u200f\ufeff]/g,'').trim();
+const seg=typeof Intl.Segmenter==='function'?new Intl.Segmenter('en',{granularity:'grapheme'}):null;
+function lengthOf(s){
+ if(!seg||s.length>2048||/^[\x20-\x7e]+$/.test(s))return Array.from(s).length;
+ let n=0;for(const _ of seg.segment(s))n++;return n
+}
+function analyze(text,p){
+ const lines=text.split('\n'), cues=[],issues=[],plan=[], blocks=[];
+ let broken=false,prev=-1,furthest=-1,owner;
+ function add(code,i,value='',cue=null,error=false){issues.push({code,line:i+1,value,start:cue?.start??null,end:cue?.end??null,error});if(error)broken=true}
+ function change(i,after,code){plan.push({line:i+1,before:lines[i],after,code})}
+ for(let i=0;i<lines.length;){
+  if(!lines[i].trim()){i++;continue}
+  let j=i;while(i<lines.length&&lines[i].trim())i++;
+  blocks.push([j,i])
+ }
+ if(!blocks.length)add('empty',0,'',null,true);
+ for(let n=0;n<blocks.length;n++){
+  const [a,b]=blocks[n],num=lines[a].trim(),idx=/^\d+$/.test(num);
+  let k=a+1,m=k<b&&lines[k].trim().match(stamp);
+  if(!idx)add('index',a,'',null,true);
+  if(!m){add('time',Math.min(k,b-1),'',null,true);continue}
+  const start=time(m,1),end=time(m,6),raw=lines.slice(k+1,b),visible=raw.map(clean),txt=visible.join(' ').trim();
+  const c={start,end,k,num:n+1,valid:!!txt&&end>start&&idx};
+  if(idx&&num!==String(n+1)){add('order',a,n+1,c);change(a,String(n+1),'order')}
+  if(m[4]==='.'||m[9]==='.'){add('comma',k,'',c);change(k,lines[k].replace(/\./g,','),'comma')}
+  if(!txt)add('blank',k,'',c,true)
+  for(let z=k+1;z<b;z++){
+   if(lines[z].includes('-->')){add('sep',z,'',c,true);c.valid=false}
+   const len=lengthOf(visible[z-k-1]);if(len>p.width)add('wide',z,len,c)
+  }
+  if(raw.length>p.rows)add('rows',k+1,raw.length,c);
+  if(end<=start){add('duration',k,'',c,true);continue}
+  if(start<prev)add('sort',k,'',c,true);
+  else if(start<furthest){
+   const overlap=Math.min(end,furthest)-start;
+   add('overlap',k,overlap+' ms (#'+owner.num+')',c);
+   // Only shorten a single previous cue at a simple boundary.
+   if(p.trim&&owner.num===n&&overlap<=p.trim&&end>furthest&&start-owner.start>=p.min&&
+      owner.chars*1000<=p.speed*(start-owner.start)&&owner.prior<=owner.start&&
+      plan.at(-1)?.line!==owner.k+1&&!lines[owner.k].includes(".")){
+     change(owner.k,lines[owner.k].replace(/-->\s*.*$/,'--> '+clock(start)),'overlap')
+   }
+  }
+  c.visible=txt;c.chars=lengthOf(txt);c.prior=furthest;
+  if(end-start<p.min)add('short',k,(end-start)+' ms',c);
+  const cps=c.chars*1000/(end-start);
+  if(cps>p.speed)add('fast',k+1,cps.toFixed(1),c);
+  if(end>furthest){furthest=end;owner=c}
+  prev=start;cues.push(c)
+ }
+ return {cues,issues,plan:broken?[]:plan,broken,blocks:blocks.length}
+}
+function compare(source,target){
+ if(source.broken||target.broken)return null;
+ const spans=[],bad=[];
+ for(const c of target.cues){
+  const last=spans.at(-1);
+  if(last&&c.start<=last.end)last.end=Math.max(last.end,c.end)
+  else spans.push({start:c.start,end:c.end,base:last?last.base+last.end-last.start:0});
+ }
+ function covered(t){
+  let lo=0,hi=spans.length;
+  while(lo<hi){const mid=(lo+hi)>>1;if(spans[mid].start<t)lo=mid+1;else hi=mid}
+  if(!lo)return 0;const x=spans[lo-1];return x.base+Math.min(t,x.end)-x.start
+ }
+ const gaps=[];
+ for(const c of source.cues){
+  let fraction=(covered(c.end)-covered(c.start))/(c.end-c.start);
+  if(fraction<COVERAGE_MIN)gaps.push({code:'gap',line:c.k+1,value:Math.floor(fraction*100)+'%',start:c.start,end:c.end,error:false,source:true})
+ }
+ return gaps
+}
+function apply(text,changes){
+ let lines=text.split('\n');
+ for(const e of changes){if(lines[e.line-1]!==e.before)throw Error('stale');lines[e.line-1]=e.after}
+ return lines.join('\n')
+}
+if(typeof module!=='undefined')module.exports={analyze,compare,apply,clock};
+
+// Compare ordered amounts. Retain ambiguous thousands separators for review.
+function digits(c){
+ const s=c.visible.normalize('NFKC').replace(/[٠-٩۰-۹]/gu,x=>String(x.charCodeAt(0)%16)).replaceAll('٫','.').replaceAll('−','-')
+ const currency={USD:'USD',EUR:'EUR',GBP:'GBP',UAH:'UAH','$':'USD','€':'EUR','£':'GBP','₴':'UAH','₹':'INR','₽':'RUB','₩':'KRW'}
+ const unit=x=>currency[x]||x
+ return Array.from(s.toUpperCase().matchAll(/([+-]?)(USD|EUR|GBP|UAH|JPY|CNY|INR|RUB|KRW|\p{Sc})?\s{0,3}([+-]?)(\d+(?:[.,]\d+)*)(?:\s*(USD|EUR|GBP|UAH|JPY|CNY|INR|RUB|KRW|\p{Sc}|%|٪)(?!\d))?/gu),m=>{
+  const a=m[2]||'',b=m[5]||'',n=m[4].replace(/,(?=\d{1,2}$)/,'.')
+  const amount=/^\d+\.\d{1,2}$/.test(n)?n.replace(/0+$/,'').replace(/\.$/,''):n
+  return [m[1]+m[3],amount,unit(a)+unit(b.replace('٪','%'))].join(':')
+ })
+}
+function numberReview(source,target){
+ const found=[],a=source.cues,b=target.cues
+ let i=0,j=0
+ function assess(left,right){
+  const x=left.flatMap(digits),y=right.flatMap(digits)
+  if(!x.length&&!y.length)return
+  const l=left[0],r=right[0],anchor=r||l
+  const near=(u,v)=>Math.abs(u-v)<=Math.min(150,Math.min(left.at(-1).end-l.start,right.at(-1).end-r.start)*.15)
+  const contiguous=arr=>arr.every((c,k)=>!k||Math.abs(c.start-arr[k-1].end)<=150)
+  const aligned=l&&r&&near(l.start,r.start)&&near(left.at(-1).end,right.at(-1).end)&&
+    contiguous(left)&&contiguous(right)&&(left.length===1||right.length===1)
+  if(aligned&&x.join('|')===y.join('|'))return
+  const item={code:aligned?'numbers':'unmatched',line:anchor.k+2,value:[l&&'#'+l.num,r&&'#'+r.num].filter(Boolean).join(' / '),start:anchor.start,end:(right.at(-1)||left.at(-1)).end,error:false}
+  if(l&&r)Object.assign(item,{refLine:l.k+2,refCount:left.length,targetCount:right.length})
+  if(!r){item.source=true;item.line=l.k+1}
+  found.push(item)
+ }
+ while(i<a.length||j<b.length){
+  const u=a[i],v=b[j]
+  if(!v||(u&&u.end<=v.start)){assess([a[i++]],[]);continue}
+  if(!u||v.end<=u.start){assess([],[b[j++]]);continue}
+  const startI=i++,startJ=j++
+  // Ignore minor boundary jitter between adjacent pairs.
+  while(true){
+   if(i<a.length&&a[i].start<b[j-1].end-50&&a[i-1].end<b[j-1].end-50){i++;continue}
+   if(j<b.length&&b[j].start<a[i-1].end-50&&b[j-1].end<a[i-1].end-50){j++;continue}
+   break
+  }
+  assess(a.slice(startI,i),b.slice(startJ,j))
+ }
+ return found
+}
+if(typeof module!=='undefined')module.exports.numberReview=numberReview;
+function sponsorship(test,terms,window=null,evidence=[]){
+ if(!terms.length)return [];
+ const norm=s=>s.normalize('NFC').replace(/\s+/gu,' ').trim()
+ const cues=test.cues.filter(c=>c.valid&&(!window||c.start<window[1]&&c.end>window[0]))
+ const spans=[],bad=[]
+ let full='',lastEnd=-Infinity
+ for(const c of cues){
+  if(full)full+=c.start-lastEnd>1500?'\0 ':' '
+  spans.push(full.length);full+=norm(c.visible);lastEnd=c.end
+ }
+ function cueIndex(pos){
+  let lo=0,hi=spans.length
+  while(lo<hi){const m=(lo+hi)>>1;if(spans[m]<=pos)lo=m+1;else hi=m}
+  return lo-1
+ }
+ const letter=/[\p{L}\p{N}_]/u
+ for(let i=0;i<terms.length;i++){
+  const term=norm(terms[i]);if(!term)continue
+  let at=0,match=false
+  const ev=evidence[i]={hits:[],total:0,warning:false}
+  while((at=full.indexOf(term,at))!==-1){
+   const left=full[at-1]||'',right=full[at+term.length]||'';
+   const before=full.slice(Math.max(0,at-96),at),after=full.slice(at+term.length,at+term.length+96)
+   const domain=/^[\w.-]+\.[a-z]{2,}$/i.test(term)
+   const embedded=domain&&(/[.\w@-]$/.test(before)||/^(?:[.][\p{L}\p{N}.-]|[\w@-])/u.test(after))
+   const partial=(/\d$/.test(term)&&/^[.,]\d/.test(after))||(/^\d/.test(term)&&/\d[.,]$/.test(before))||(/^[€$£₴]/.test(term)&&/\d$/.test(before))
+   const negative=/(?:^|[^\p{L}\p{N}])(?:do not use|don['’]t use|never use|не вводите|не используйте|не використовуйте|nicht verwenden|no uses|ne pas utiliser|não use)\s*$/iu.test(before)||
+   /^[\s:—,–-]+(?:has expired|expired|is invalid|is expired|does not work|doesn['’]t work|is not valid|не работает|не працює|не діє|недействителен|недійсний|истёк|истек|прострочено|ist ungültig|funktioniert nicht|no funciona|no es válido|ne fonctionne pas|est invalide|não funciona|é inválido)(?![\p{L}\p{N}])/iu.test(after)
+   if(!embedded&&!partial&&!(letter.test(term[0])&&letter.test(left))&&!(letter.test(term.at(-1))&&letter.test(right))){
+    const start=cueIndex(at),end=cueIndex(at+term.length-1)
+    const boundary=window&&cues.slice(start,end+1).some(c=>c.start<window[0]||c.end>window[1])
+    const risk=negative?'negative':boundary?'edge':''
+    if(!risk)match=true
+    ev.total++;ev.warning||=!!risk
+    if(ev.hits.length<12||risk&&!ev.hits.some(h=>h.risk)){
+     if(ev.hits.length===12)ev.hits.pop()
+     ev.hits.push({line:cues[start].k+2,start:cues[start].start,end:cues[end].end,quote:full.slice(Math.max(spans[start],at-65),at+term.length+86).split('\0')[0],risk})
+    }
+   }
+   at+=term.length
+  }
+  if(!match||ev.warning)bad.push({code:ev.warning?'disputed':'missing',value:'#'+(i+1),line:null,start:null,end:null,error:false,item:i})
+ }
+ return bad
+}
+if(typeof module!=='undefined')module.exports.sponsorship=sponsorship
+
+const dict={"ru": {"key": "Русский", "title": "Проверка субтитров", "intro": "Перетащите SRT или откройте несколько переводов одного видео.", "open": "Открыть SRT", "demo": "Попробовать пример", "zip": "Скачать ZIP", "settings": "Настройки проверки", "speed": "Знаков в секунду", "width": "Знаков в строке", "rows": "Строк в реплике", "min": "Мин. показ (мс)", "trim": "Убирать пересечения до (мс)", "trimInfo": "0 отключает обрезку. Проверьте диалоги перед правкой.", "files": "Файлы", "ref": "Оригинал для сверки", "none": "Без сверки", "report": "Отчёт", "print": "Печать / PDF", "edit": "Редактор", "save": "Скачать копию", "issues": "Замечания", "plan": "Предпросмотр правок", "fix": "Исправить пакет", "undo": "Отменить пакет", "reset": "Вернуть исходник", "local": "Без отправки на сервер", "empty": "Файл пуст", "index": "Нет номера", "time": "Проверьте время", "order": "Ожидаемый номер", "comma": "Нужна запятая в миллисекундах", "blank": "Нет видимого текста", "sep": "Проверьте разделитель реплик", "wide": "Длинная строка", "duration": "Конец не позже начала", "sort": "Нарушен порядок", "overlap": "Пересечение", "short": "Короткий показ", "fast": "Слишком быстро, зн/с", "gap": "Проверьте перевод. Покрытие по времени", "line": "Строка", "skip": "Сверка недоступна", "clear": "Замечаний нет", "limit": "До 30 файлов UTF-8, 2 МБ каждый, 10 МБ всего", "ready": "Проверено", "invalid": "Не удалось открыть", "done": "Готово", "hint": "Сверка отмечает реплики оригинала с покрытием менее 75%. Смысл перевода и звук проверьте сами.", "before": "Было", "after": "Стало", "all": "Все", "paste": "Вставить текст", "load": "Добавить", "blocked": "Сначала исправьте структуру вручную", "vertical": "Вертикальное видео", "standard": "Обычное видео", "manual": "Свои параметры", "remove": "Удалить", "confirm": "Продолжить? Несохранённые изменения будут потеряны.", "reference": "Оригинал", "changes": "Изменённые строки", "numbers": "Числа различаются", "watch": "Смотреть фрагмент", "video": "Подключить видео", "close": "Закрыть видео", "unsupported": "Проверьте формат или длительность видео", "checkNum": "Сверять числа", "jump": "К реплике", "target": "Перевод", "compareInfo": "Проверяйте даты, суммы и единицы вручную. Пересчёт валют и запись чисел словами могут вызвать предупреждение.", "speedNote": "Пороги служат ориентиром. ZIP содержит копии всех открытых дорожек и отчёты.", "remember": "Сохранить настройки", "recall": "Загрузить настройки", "how": "Откройте оригинал и переводы одного монтажа. Выберите оригинал в списке слева.", "changesHint": "Правки касаются всего пакета, кроме оригинала и файлов со структурными ошибками. Несколько первых примеров видны ниже. Полный список есть в JSON.", "insert": "Добавить перевод", "insertHint": "Проверьте время по видео и введите перевод. Нумерация обновится. Сохраните копию после проверки.", "cancel": "Отмена", "supply": "Введите перевод реплики", "added": "Дополнительная реплика", "recheck": "Сверка переводов", "resolved": "Было", "remaining": "Сейчас", "addedLines": "Добавлено реплик", "undoAdd": "Отменить вставку", "partial": "Частично проверено", "campaign": "Проверка рекламы", "terms": "Что должно быть в субтитрах", "termHelp": "По одному значению на строку. Укажите нужный язык в списке файлов. Регистр важен.", "missing": "Не найдено условие", "contract": "Условия рекламы", "addTerm": "Скопировать во все файлы", "termLimit": "До 50 значений по 100 символов", "allTerms": "Без явных рисков", "review": "Проверить текст", "example": "Пример условий", "attachTerms": "Загрузить условия", "termsInfo": "В выбранном отрезке проверяются все пересекающие его реплики. Лишние пробелы не влияют. Правильный контекст и время проверьте сами. В отчёте виден только номер условия.", "unmatched": "Числа не сверены — проверьте время вручную", "chooseRef": "Выберите оригинал для сравнения. Пока проверена только структура.", "toolsInfo": "Речь требует FFmpeg и Whisper. Сверка смысла проверяет 20 секунд через локальный Ollama с qwen2.5:3b. Проверьте вывод вручную.", "voiceBtn": "Речь → SRT", "meaningBtn": "Сверить перевод", "activateBtn": "Ввести лицензию", "buyBtn": "Купить на год", "closed": "Продажи пока закрыты", "quota": "Бесплатный лимит исчерпан. Повторно откройте тот же ролик или вернитесь завтра. SRT без ограничений по дням.", "working": "Обработка…", "selectPair": "Выберите оригинал и откройте перевод.", "openMovie": "Сначала откройте видео.", "startTime": "Начало в секундах (следующие 20 секунд)", "badKey": "Недействительный или просроченный ключ", "activated": "Готово", "copyID": "Копировать ID", "offlineAI": "Локальная модель Ollama не отвечает.", "runningAI": "Проверьте видео, FFmpeg, whisper-cli и ggml-base.bin.", "noSpeech": "Речь не найдена.", "createdTrack": "Создана дорожка Whisper.srt. Проверьте текст и время.", "badTime": "Проверьте время.", "badPair": "Нужен текст обеих дорожек до 3000 символов на каждую.", "modelResult": "Оценка модели", "formatErr": "Нужен .srt", "encodingErr": "Пересохраните в UTF-8", "sizeErr": "Больше 2 МБ", "batchErr": "Разделите набор (30 файлов, 10 МБ)", "lineErr": "Больше 60 000 строк", "binaryErr": "Двоичные данные или UTF-16", "nextPage": "Далее", "prevPage": "Назад", "safeExport": "Сводка без имён и текста", "saveWork": "Сохранить проект", "readWork": "Открыть проект", "contains": "Файл проекта содержит исходники SRT и правки. Видео не включено.", "invalidWork": "Проект повреждён или превышает лимиты", "fullTrack": "Проверить всю дорожку", "halt": "Стоп", "exportAI": "Скачать разбор", "skippedAI": "Без проверки", "stoppedAI": "Остановлено", "changedAI": "Текст или выбор дорожек изменился. Повторите проверку.", "aiHint": "Локальная модель Ollama проверит выбранную пару по частям. Отчёт содержит текст субтитров.", "completeAI": "Обработано", "disputed": "Проверить контекст", "negative": "Возможное отрицание", "edge": "На границе интервала", "verified": "Контекст проверен вручную", "caution": "Правила не подтверждают смысл. Проверьте цитаты и время.", "find": "Поиск по замечаниям", "byTime": "По времени", "badRange": "Конец должен быть позже начала. Исправьте интервал.", "privateData": "Проект и ZIP содержат тексты и имена. Для отправки выберите сводку без текста. Видео подключите заново.", "guide": "Сравните цены и промокоды в переводах. В примере найдите $50 вместо $15.", "service": "Локальная служба недоступна. Сохраните проект и снова откройте CueCheck.exe.", "brief": "Бриф", "merge": "Добавить всем", "restoreTerms": "Отменить копирование", "exported": "Загрузка запрошена. Проверьте папку загрузок.", "pending": "Проверка…", "briefLoad": "Загрузить бриф", "briefSave": "Сохранить бриф", "action": "К замечаниям", "limitText": "1 новое видео в день", "batch": "Очередь проверок", "runBatch": "Проверить / продолжить", "notready": "Не готово", "except": "С исключениями", "ready6": "Проверки пройдены", "sendPack": "Пакет для клиента", "inside": "Внутренний архив", "ban": "Запрещённые фразы", "langs": "Нужные языки", "who": "Редактор", "decision": "Решение", "allow": "Допустимо", "ask": "Нужен ответ", "false6": "Ложное срабатывание", "note": "Комментарий", "link6": "Ссылка или адрес", "rules6": "Бриф и правила", "draft6": "Автокопия на этом ПК", "restore6": "Вернуть копию", "forget6": "Удалить копию", "local6": "Копия содержит тексты. Последняя запись заменяет предыдущую.", "choice": "Выберите перевод", "stop6": "Остановить", "skip6": "Пропустить", "overview": "Сводка без текста", "version6": "Версия", "open6": "Исправить", "method": "Сигнал правила · проверить вручную", "undo6": "Вернуть в работу", "cancel6": "Отмена", "failure6": "Не удалось. Повторите попытку.", "welcome6": "Контроль перед публикацией", "library7": "Библиотека правил", "store7": "Сохранить шаблон", "apply7": "Применить", "erase7": "Удалить", "audio7": "Громкость и паузы", "map7": "После паузы", "shift7": "Сдвиг, мс", "applyShift7": "Применить сдвиг", "proof7": "Сохранить фрагмент", "review7": "Согласование", "repeat7": "Повторы по языкам", "room7": "Создать доступ на час", "stop7": "Отозвать ссылки", "inbox7": "Получить ответы", "secure7": "Зашифровать сводку", "pc7": "Только на этом ПК. Новые ссылки отменяют прежние. Ответы видны до закрытия службы.", "key7": "Передайте ключ отдельно от HTML-файла.", "queue7": "Очередь решений", "pause7": "Пауза в субтитрах", "stale7": "Версия изменилась", "next7": "Следующая"}, "en": {"key": "English", "title": "Subtitle check", "intro": "Drop SRT files or open several translations of one video.", "open": "Open SRT", "demo": "Try example", "zip": "Download ZIP", "settings": "Check settings", "speed": "Characters per second", "width": "Characters per line", "rows": "Lines per cue", "min": "Min. duration (ms)", "trim": "Trim overlaps up to (ms)", "trimInfo": "0 disables trimming. Review dialogue before applying.", "files": "Files", "ref": "Reference track", "none": "No comparison", "report": "Report", "print": "Print / PDF", "edit": "Editor", "save": "Save copy", "issues": "Findings", "plan": "Preview changes", "fix": "Fix batch", "undo": "Undo batch", "reset": "Restore original", "local": "Offline processing", "empty": "Empty file", "index": "Missing number", "time": "Check timestamp", "order": "Expected number", "comma": "Use a decimal comma", "blank": "No visible text", "sep": "Check cue separator", "wide": "Long line", "duration": "End must follow start", "sort": "Out of order", "overlap": "Overlap", "short": "Short duration", "fast": "Too fast, chars/s", "gap": "Check translation. Time coverage", "line": "Line", "skip": "Comparison unavailable", "clear": "No findings", "limit": "Up to 30 UTF-8 files, 2 MB each, 10 MB total", "ready": "Checked", "invalid": "Cannot open", "done": "Done", "hint": "Flags reference cues with less than 75% time coverage. Review meaning and audio separately.", "before": "Before", "after": "After", "all": "All", "paste": "Paste text", "load": "Add", "blocked": "Fix structure manually first", "vertical": "Vertical video", "standard": "Standard video", "manual": "Custom", "remove": "Remove", "confirm": "Continue? Unsaved edits will be lost.", "reference": "Reference", "changes": "Changed lines", "numbers": "Numbers differ", "watch": "Play clip", "video": "Attach video", "close": "Close video", "unsupported": "Check video format or duration", "checkNum": "Compare numbers", "jump": "Go to cue", "target": "Translation", "compareInfo": "Check dates, amounts and units manually. Currency conversions and spelled-out numbers can trigger warnings.", "speedNote": "Thresholds are guidelines. ZIP includes all loaded tracks and reports.", "remember": "Save settings", "recall": "Load settings", "how": "Open the source and translations of the same cut. Choose the reference track in the file panel.", "changesHint": "Edits apply to the batch except the reference and structurally invalid files. Preview below, full list in JSON.", "insert": "Add translation", "insertHint": "Check the timing against the video and enter a translation. Cues will be renumbered. Save a copy after review.", "cancel": "Cancel", "supply": "Enter translated text", "added": "Added cue", "recheck": "Translation check", "resolved": "Initially", "remaining": "Now", "addedLines": "Inserted cues", "undoAdd": "Undo insertion", "partial": "Partially checked", "campaign": "Sponsor check", "terms": "Required subtitle text", "termHelp": "One value per line. Select the language file first. Case sensitive.", "missing": "Required item missing", "contract": "Sponsor requirements", "addTerm": "Copy to all tracks", "termLimit": "Up to 50 items of 100 characters each", "allTerms": "No obvious flags", "review": "Review text", "example": "Example requirements", "attachTerms": "Load requirements", "termsInfo": "Includes cues touching the selected interval. Case sensitive, ignores extra spaces. Review context and timing manually. Reports use item numbers only.", "unmatched": "Numbers not compared — review timing manually", "chooseRef": "Choose a reference to compare tracks. Only structure has been checked.", "toolsInfo": "Speech requires FFmpeg and Whisper. Meaning review checks 20 seconds via local Ollama with qwen2.5:3b. Verify the result manually.", "voiceBtn": "Speech → SRT", "meaningBtn": "Review translation", "activateBtn": "Enter license", "buyBtn": "Buy one year", "closed": "Sales are closed", "quota": "Daily video limit reached. Reopen the same video or return tomorrow. SRT work remains free.", "working": "Working…", "selectPair": "Choose a reference and open a translation.", "openMovie": "Open a video first.", "startTime": "Start in seconds (next 20 seconds)", "badKey": "Invalid or expired key", "activated": "Done", "copyID": "Copy ID", "offlineAI": "Local Ollama model unavailable.", "runningAI": "Check the video, FFmpeg, whisper-cli and ggml-base.bin.", "noSpeech": "No speech found.", "createdTrack": "Whisper.srt created. Review text and timing.", "badTime": "Check the time.", "badPair": "Both tracks need text, up to 3,000 characters each.", "modelResult": "Model assessment", "formatErr": "Use an .srt file", "encodingErr": "Save as UTF-8", "sizeErr": "Over 2 MB", "batchErr": "Split the batch (30 files, 10 MB)", "lineErr": "Over 60,000 lines", "binaryErr": "Binary data or UTF-16", "nextPage": "Next", "prevPage": "Previous", "safeExport": "Summary without filenames or text", "saveWork": "Save project", "readWork": "Open project", "contains": "Project files include original and edited subtitles. Video is excluded.", "invalidWork": "Invalid or oversized project", "fullTrack": "Review entire track", "halt": "Stop", "exportAI": "Download review", "skippedAI": "Not reviewed", "stoppedAI": "Stopped", "changedAI": "Text or track selection changed. Run again.", "aiHint": "Local Ollama reviews the selected pair in sections. The review contains subtitle text.", "completeAI": "Processed", "disputed": "Review context", "negative": "Possible negation", "edge": "Interval boundary", "verified": "Context checked manually", "caution": "Rules cannot confirm meaning. Check the quotes and timing.", "find": "Search findings", "byTime": "Time order", "badRange": "End must be later than start. Correct the interval.", "privateData": "Project and ZIP include text and names. Share the text-free summary. Reattach video separately.", "guide": "Compare prices and promo codes across translations. Find $50 instead of $15 in the demo.", "service": "Local service unavailable. Save the project and reopen CueCheck.exe.", "brief": "Brief", "merge": "Add to all", "restoreTerms": "Undo copy", "exported": "Download requested. Check Downloads.", "pending": "Checking…", "briefLoad": "Load brief", "briefSave": "Save brief", "action": "Go to findings", "limitText": "1 new video per day", "batch": "Review queue", "runBatch": "Check / resume", "notready": "Not ready", "except": "With exceptions", "ready6": "Checks passed", "sendPack": "Client pack", "inside": "Private archive", "ban": "Forbidden phrases", "langs": "Required languages", "who": "Reviewer", "decision": "Decision", "allow": "Accept exception", "ask": "Ask client", "false6": "False positive", "note": "Comment", "link6": "Link or address", "rules6": "Brief and rules", "draft6": "Autosave on this PC", "restore6": "Restore copy", "forget6": "Delete copy", "local6": "Copy contains text. Latest save replaces previous copy.", "choice": "Choose a translation", "stop6": "Stop", "skip6": "Skip", "overview": "Text-free summary", "version6": "Version", "open6": "Fix", "method": "Rule signal · check manually", "undo6": "Reopen", "cancel6": "Cancel", "failure6": "Failed. Retry.", "welcome6": "Preflight review", "library7": "Rule library", "store7": "Save template", "apply7": "Apply", "erase7": "Delete", "audio7": "Volume and pauses", "map7": "After pause", "shift7": "Offset, ms", "applyShift7": "Apply offset", "proof7": "Save excerpt", "review7": "Review", "repeat7": "Repeats by language", "room7": "Share for one hour", "stop7": "Revoke links", "inbox7": "Get replies", "secure7": "Encrypt summary", "pc7": "This PC only. New links replace old ones. Replies last until the service closes.", "key7": "Send the key separately from the HTML file.", "queue7": "Decision queue", "pause7": "Subtitle gap", "stale7": "Version changed", "next7": "Next"}, "uk": {"key": "Українська", "title": "Перевірка субтитрів", "intro": "Перетягніть файли SRT або відкрийте кілька перекладів одного відео.", "open": "Відкрити SRT", "demo": "Спробувати приклад", "zip": "Завантажити ZIP", "settings": "Налаштування перевірки", "speed": "Знаків за секунду", "width": "Знаків у рядку", "rows": "Рядків у репліці", "min": "Мін. показ (мс)", "trim": "Обрізати накладання до (мс)", "trimInfo": "0 вимикає обрізання. Перевірте діалоги перед змінами.", "files": "Файли", "ref": "Оригінал для звірки", "none": "Без звірки", "report": "Звіт", "print": "Друк / PDF", "edit": "Редактор", "save": "Зберегти копію", "issues": "Зауваження", "plan": "Перегляд змін", "fix": "Виправити пакет", "undo": "Скасувати пакет", "reset": "Відновити оригінал", "local": "Без надсилання на сервер", "empty": "Порожній файл", "index": "Немає номера", "time": "Перевірте час", "order": "Очікуваний номер", "comma": "Потрібна десяткова кома", "blank": "Немає видимого тексту", "sep": "Перевірте розділення реплік", "wide": "Довгий рядок", "duration": "Кінець має бути після початку", "sort": "Порушено порядок", "overlap": "Накладання", "short": "Короткий показ", "fast": "Зашвидко, зн/с", "gap": "Перевірте переклад. Часове покриття", "line": "Рядок", "skip": "Звірка недоступна", "clear": "Зауважень немає", "limit": "До 30 файлів UTF-8, по 2 МБ, усього 10 МБ", "ready": "Перевірено", "invalid": "Не вдалося відкрити", "done": "Готово", "hint": "Позначає репліки оригіналу з покриттям менш як 75%. Зміст і звук перевірте окремо.", "before": "Було", "after": "Стало", "all": "Усі", "paste": "Вставити текст", "load": "Додати", "blocked": "Спочатку виправте структуру вручну", "vertical": "Вертикальне відео", "standard": "Звичайне відео", "manual": "Власні параметри", "remove": "Видалити", "confirm": "Продовжити? Незбережені зміни буде втрачено.", "reference": "Оригінал", "changes": "Змінені рядки", "numbers": "Числа відрізняються", "watch": "Переглянути фрагмент", "video": "Додати відео", "close": "Закрити відео", "unsupported": "Перевірте формат або тривалість відео", "checkNum": "Звіряти числа", "jump": "До репліки", "target": "Переклад", "compareInfo": "Перевірте дати, суми й одиниці вручну. Конвертація валют і числа словами можуть викликати попередження.", "speedNote": "Пороги орієнтовні. ZIP містить копії всіх відкритих доріжок і звіти.", "remember": "Зберегти параметри", "recall": "Завантажити параметри", "how": "Відкрийте оригінал і переклади однієї версії відео. Виберіть оригінал у списку файлів.", "changesHint": "Зміни стосуються всього пакета, крім оригіналу та структурно некоректних файлів. Повний список у JSON.", "insert": "Додати переклад", "insertHint": "Перевірте час за відео та введіть переклад. Нумерація оновиться. Збережіть копію після перевірки.", "cancel": "Скасувати", "supply": "Введіть переклад репліки", "added": "Додаткова репліка", "recheck": "Звірка перекладів", "resolved": "Було", "remaining": "Зараз", "addedLines": "Додано реплік", "undoAdd": "Скасувати вставку", "partial": "Перевірено частково", "campaign": "Перевірка реклами", "terms": "Що має бути в субтитрах", "termHelp": "Одне значення на рядок. Спочатку виберіть мовну доріжку. Регістр важливий.", "missing": "Не знайдено умову", "contract": "Умови реклами", "addTerm": "Скопіювати в усі файли", "termLimit": "До 50 значень по 100 символів", "allTerms": "Без явних ризиків", "review": "Перевірити текст", "example": "Приклад умов", "attachTerms": "Завантажити умови", "termsInfo": "Перевірка враховує регістр та ігнорує зайві пробіли. Перевірте контекст і час самостійно. У звіті лише номери умов.", "unmatched": "Числа не звірено — перевірте час вручну", "chooseRef": "Виберіть оригінал для порівняння. Поки що перевірено лише структуру.", "toolsInfo": "Для мовлення потрібні FFmpeg і Whisper. Локальна модель Ollama qwen2.5:3b перевіряє зміст 20 секунд. Перевірте результат вручну.", "voiceBtn": "Мовлення → SRT", "meaningBtn": "Звірити переклад", "activateBtn": "Ввести ліцензію", "buyBtn": "Купити на рік", "closed": "Продажі ще закриті", "quota": "Денний ліміт відео вичерпано. Відкрийте те саме відео або поверніться завтра. SRT без денних обмежень.", "working": "Обробка…", "selectPair": "Виберіть оригінал і відкрийте переклад.", "openMovie": "Спочатку відкрийте відео.", "startTime": "Початок у секундах (наступні 20 секунд)", "badKey": "Ключ недійсний або прострочений", "activated": "Готово", "copyID": "Копіювати ID", "offlineAI": "Локальна модель Ollama не відповідає.", "runningAI": "Перевірте відео, FFmpeg, whisper-cli та ggml-base.bin.", "noSpeech": "Мовлення не знайдено.", "createdTrack": "Створено Whisper.srt. Перевірте текст і час.", "badTime": "Перевірте час.", "badPair": "Потрібен текст обох доріжок до 3000 символів на кожну.", "modelResult": "Оцінка моделі", "formatErr": "Потрібен .srt", "encodingErr": "Збережіть у UTF-8", "sizeErr": "Понад 2 МБ", "batchErr": "Розділіть набір (30 файлів, 10 МБ)", "lineErr": "Понад 60 000 рядків", "binaryErr": "Двійкові дані або UTF-16", "nextPage": "Далі", "prevPage": "Назад", "safeExport": "Звіт без назв і тексту", "saveWork": "Зберегти проєкт", "readWork": "Відкрити проєкт", "contains": "Файл містить оригінали й правки субтитрів без відео.", "invalidWork": "Пошкоджений або завеликий проєкт", "fullTrack": "Перевірити всю доріжку", "halt": "Стоп", "exportAI": "Завантажити огляд", "skippedAI": "Не перевірено", "stoppedAI": "Зупинено", "changedAI": "Текст або вибір змінено. Повторіть перевірку.", "aiHint": "Локальна модель Ollama перевірить вибрану пару частинами. Звіт містить субтитри.", "completeAI": "Оброблено", "disputed": "Перевірити контекст", "negative": "Можливе заперечення", "edge": "Межа інтервалу", "verified": "Контекст перевірено вручну", "caution": "Правила не підтверджують зміст. Перевірте цитати й час.", "find": "Пошук зауважень", "byTime": "За часом", "badRange": "Кінець має бути після початку. Виправте інтервал.", "privateData": "Проєкт і ZIP містять імена й тексти. Надсилайте зведення без тексту. Відео додайте знову.", "guide": "Порівняйте ціни та промокоди. У прикладі знайдіть $50 замість $15.", "service": "Служба недоступна. Збережіть проєкт і відкрийте CueCheck.exe.", "brief": "Бриф", "merge": "Додати всім", "restoreTerms": "Скасувати копіювання", "exported": "Перевірте папку завантажень.", "pending": "Перевірка…", "briefLoad": "Відкрити бриф", "briefSave": "Зберегти бриф", "action": "До зауважень", "limitText": "1 нове відео на день", "batch": "Черга перевірок", "runBatch": "Перевірити / продовжити", "notready": "Не готово", "except": "З винятками", "ready6": "Перевірки пройдено", "sendPack": "Пакет клієнта", "inside": "Внутрішній архів", "ban": "Заборонені фрази", "langs": "Потрібні мови", "who": "Редактор", "decision": "Рішення", "allow": "Допустимо", "ask": "Запит клієнту", "false6": "Хибний сигнал", "note": "Коментар", "link6": "Посилання або адреса", "rules6": "Бриф і правила", "draft6": "Автокопія на ПК", "restore6": "Відновити", "forget6": "Видалити копію", "local6": "Копія містить текст. Нова замінює попередню.", "choice": "Виберіть переклад", "stop6": "Зупинити", "skip6": "Пропустити", "overview": "Зведення без тексту", "version6": "Версія", "open6": "Виправити", "method": "Сигнал правила · перевірте вручну", "undo6": "Відкрити знову", "cancel6": "Скасувати", "failure6": "Помилка. Повторіть.", "welcome6": "Перевірка до публікації", "library7": "Бібліотека правил", "store7": "Зберегти шаблон", "apply7": "Застосувати", "erase7": "Видалити", "audio7": "Гучність і паузи", "map7": "Після паузи", "shift7": "Зсув, мс", "applyShift7": "Застосувати зсув", "proof7": "Зберегти фрагмент", "review7": "Узгодження", "repeat7": "Повтори за мовами", "room7": "Доступ на годину", "stop7": "Відкликати", "inbox7": "Отримати відповіді", "secure7": "Зашифрувати звіт", "pc7": "Лише на цьому ПК. Нові посилання замінюють старі. Відповіді до закриття.", "key7": "Передайте ключ окремо від HTML.", "queue7": "Черга рішень", "pause7": "Пауза в субтитрах", "stale7": "Версія змінилася", "next7": "Далі"}, "de": {"key": "Deutsch", "title": "Untertitel prüfen", "intro": "SRT-Dateien ablegen oder mehrere Übersetzungen eines Videos öffnen.", "open": "SRT öffnen", "demo": "Beispiel testen", "zip": "ZIP speichern", "settings": "Prüfeinstellungen", "speed": "Zeichen pro Sekunde", "width": "Zeichen pro Zeile", "rows": "Zeilen pro Untertitel", "min": "Mindestdauer (ms)", "trim": "Überlappungen kürzen bis (ms)", "trimInfo": "0 deaktiviert das Kürzen. Dialoge vorab prüfen.", "files": "Dateien", "ref": "Referenzspur", "none": "Ohne Vergleich", "report": "Bericht", "print": "Drucken / PDF", "edit": "Editor", "save": "Kopie speichern", "issues": "Hinweise", "plan": "Änderungsvorschau", "fix": "Stapel korrigieren", "undo": "Stapel rückgängig", "reset": "Original wiederherstellen", "local": "Lokale Verarbeitung", "empty": "Leere Datei", "index": "Nummer fehlt", "time": "Zeitangabe prüfen", "order": "Erwartete Nummer", "comma": "Dezimalkomma verwenden", "blank": "Kein sichtbarer Text", "sep": "Trennung prüfen", "wide": "Lange Zeile", "duration": "Ende muss nach Beginn liegen", "sort": "Falsche Reihenfolge", "overlap": "Überlappung", "short": "Zu kurz", "fast": "Zu schnell, Zeichen/s", "gap": "Übersetzung prüfen. Zeitabdeckung", "line": "Zeile", "skip": "Kein Vergleich möglich", "clear": "Keine Hinweise", "limit": "Bis zu 30 UTF-8-Dateien, je 2 MB, insgesamt 10 MB", "ready": "Geprüft", "invalid": "Öffnen fehlgeschlagen", "done": "Fertig", "hint": "Markiert Referenztexte mit weniger als 50 % Zeitabdeckung. Inhalt und Ton separat prüfen.", "before": "Vorher", "after": "Nachher", "all": "Alle", "paste": "Text einfügen", "load": "Hinzufügen", "blocked": "Zuerst Struktur manuell korrigieren", "vertical": "Hochformat", "standard": "Standardvideo", "manual": "Eigene Werte", "remove": "Entfernen", "confirm": "Fortfahren? Ungespeicherte Änderungen gehen verloren.", "reference": "Referenz", "changes": "Geänderte Zeilen", "numbers": "Zahlen weichen ab", "watch": "Ausschnitt abspielen", "video": "Video hinzufügen", "close": "Video schließen", "unsupported": "Videoformat oder Dauer prüfen", "checkNum": "Zahlen vergleichen", "jump": "Zur Textstelle", "target": "Übersetzung", "compareInfo": "Datum, Beträge und Einheiten manuell prüfen. Umrechnungen und ausgeschriebene Zahlen können Warnungen auslösen.", "speedNote": "Richtwerte. ZIP enthält alle geöffneten Spuren und Berichte.", "remember": "Einstellungen speichern", "recall": "Einstellungen laden", "how": "Original und Übersetzungen desselben Videos öffnen. Referenz in der Dateiliste wählen.", "changesHint": "Die Korrektur überspringt Referenz und Dateien mit Strukturfehlern. Vollständige Liste im JSON-Bericht.", "insert": "Übersetzung einfügen", "insertHint": "Zeiten im Video prüfen und Übersetzung eingeben. Nummerierung wird aktualisiert. Danach Kopie speichern.", "cancel": "Abbrechen", "supply": "Übersetzung eingeben", "added": "Zusätzlicher Text", "recheck": "Übersetzungsprüfung", "resolved": "Anfangs", "remaining": "Jetzt", "addedLines": "Eingefügte Untertitel", "undoAdd": "Einfügen rückgängig", "partial": "Teilprüfung", "campaign": "Werbeprüfung", "terms": "Pflichttext", "termHelp": "Ein Eintrag pro Zeile. Zuerst Sprachdatei auswählen. Großschreibung beachten.", "missing": "Pflichteintrag fehlt", "contract": "Werbevorgaben", "addTerm": "Auf alle Spuren kopieren", "termLimit": "Bis zu 50 Einträge mit je 100 Zeichen", "allTerms": "Ohne Warnsignal", "review": "Text prüfen", "example": "Beispielvorgaben", "attachTerms": "Vorgaben laden", "termsInfo": "Beachtet Großschreibung, ignoriert zusätzliche Leerzeichen. Kontext und Zeit selbst prüfen. Berichte enthalten nur Eintragsnummern.", "unmatched": "Zahlen ungeprüft — Zeitangaben manuell prüfen", "chooseRef": "Original zum Vergleich auswählen. Bisher wurde nur die Struktur geprüft.", "toolsInfo": "Sprache benötigt FFmpeg und Whisper. Ollama mit qwen2.5:3b prüft lokal 20 Sekunden. Ergebnis manuell prüfen.", "voiceBtn": "Sprache → SRT", "meaningBtn": "Übersetzung prüfen", "activateBtn": "Lizenz eingeben", "buyBtn": "Ein Jahr kaufen", "closed": "Verkauf noch geschlossen", "quota": "Tageslimit erreicht. Dasselbe Video erneut öffnen oder morgen wiederkommen. SRT bleibt kostenlos.", "working": "Verarbeitung…", "selectPair": "Original wählen und Übersetzung öffnen.", "openMovie": "Zuerst Video öffnen.", "startTime": "Start in Sekunden (nächste 20 Sekunden)", "badKey": "Ungültiger oder abgelaufener Schlüssel", "activated": "Fertig", "copyID": "ID kopieren", "offlineAI": "Lokales Ollama-Modell nicht verfügbar.", "runningAI": "Video, FFmpeg, whisper-cli und ggml-base.bin prüfen.", "noSpeech": "Keine Sprache erkannt.", "createdTrack": "Whisper.srt erstellt. Text und Zeiten prüfen.", "badTime": "Zeit prüfen.", "badPair": "Beide Spuren benötigen Text mit jeweils bis zu 3000 Zeichen.", "modelResult": "Modellbewertung", "formatErr": ".srt erforderlich", "encodingErr": "Als UTF-8 speichern", "sizeErr": "Über 2 MB", "batchErr": "Stapel aufteilen (30 Dateien, 10 MB)", "lineErr": "Über 60.000 Zeilen", "binaryErr": "Binärdaten oder UTF-16", "nextPage": "Weiter", "prevPage": "Zurück", "safeExport": "Übersicht ohne Dateinamen und Text", "saveWork": "Projekt speichern", "readWork": "Projekt öffnen", "contains": "Enthält Original und geänderte Untertitel ohne Video.", "invalidWork": "Ungültiges oder zu großes Projekt", "fullTrack": "Ganze Spur prüfen", "halt": "Stopp", "exportAI": "Prüfung laden", "skippedAI": "Ungeprüft", "stoppedAI": "Angehalten", "changedAI": "Auswahl oder Text geändert. Erneut prüfen.", "aiHint": "Ollama prüft beide Spuren lokal in Abschnitten. Der Bericht enthält Untertitel.", "completeAI": "Bearbeitet", "disputed": "Kontext prüfen", "negative": "Mögliche Verneinung", "edge": "Zeitgrenze", "verified": "Kontext manuell geprüft", "caution": "Regeln bestätigen keinen Sinn. Text und Zeit prüfen.", "find": "Hinweise suchen", "byTime": "Nach Zeit", "badRange": "Ende muss nach dem Anfang liegen.", "privateData": "Projekt und ZIP enthalten Namen und Text. Nur die Kurzfassung teilen. Video erneut öffnen.", "guide": "Preise und Codes vergleichen. Im Beispiel $50 statt $15 finden.", "service": "Dienst offline. Projekt speichern und CueCheck.exe erneut starten.", "brief": "Briefing", "merge": "Allen hinzufügen", "restoreTerms": "Kopie rückgängig", "exported": "Downloads prüfen.", "pending": "Prüfung…", "briefLoad": "Briefing laden", "briefSave": "Briefing sichern", "action": "Zu Hinweisen", "limitText": "1 neues Video pro Tag", "batch": "Prüfliste", "runBatch": "Prüfen / fortsetzen", "notready": "Nicht bereit", "except": "Mit Ausnahmen", "ready6": "Prüfungen bestanden", "sendPack": "Kundenpaket", "inside": "Internes Archiv", "ban": "Verbotene Begriffe", "langs": "Pflichtsprachen", "who": "Prüfer", "decision": "Entscheidung", "allow": "Ausnahme", "ask": "Rückfrage", "false6": "Fehlalarm", "note": "Kommentar", "link6": "Link oder Adresse", "rules6": "Briefing und Regeln", "draft6": "Lokal sichern", "restore6": "Wiederherstellen", "forget6": "Kopie löschen", "local6": "Enthält Text. Ersetzt die letzte Kopie.", "choice": "Übersetzung wählen", "stop6": "Stoppen", "skip6": "Überspringen", "overview": "Kurzfassung ohne Text", "version6": "Version", "open6": "Korrigieren", "method": "Regelhinweis · manuell prüfen", "undo6": "Erneut öffnen", "cancel6": "Abbrechen", "failure6": "Fehler. Erneut versuchen.", "welcome6": "Prüfung vor Veröffentlichung", "library7": "Regelbibliothek", "store7": "Vorlage speichern", "apply7": "Anwenden", "erase7": "Löschen", "audio7": "Pegel und Pausen", "map7": "Nach Pause", "shift7": "Versatz, ms", "applyShift7": "Verschieben", "proof7": "Auszug speichern", "review7": "Freigabe", "repeat7": "Häufigkeit je Sprache", "room7": "Eine Stunde teilen", "stop7": "Links widerrufen", "inbox7": "Antworten laden", "secure7": "Bericht verschlüsseln", "pc7": "Nur auf diesem PC. Neue Links ersetzen alte. Antworten bis zum Schließen.", "key7": "Schlüssel getrennt von HTML senden.", "queue7": "Entscheidungen", "pause7": "Untertitelpause", "stale7": "Version geändert", "next7": "Weiter"}, "es": {"key": "Español", "title": "Revisar subtítulos", "intro": "Arrastra archivos SRT o abre varias traducciones de un vídeo.", "open": "Abrir SRT", "demo": "Ver ejemplo", "zip": "Descargar ZIP", "settings": "Ajustes", "speed": "Caracteres por segundo", "width": "Caracteres por línea", "rows": "Líneas por subtítulo", "min": "Duración mínima (ms)", "trim": "Recortar solapamientos hasta (ms)", "trimInfo": "0 desactiva el recorte. Revisa los diálogos antes de aplicar.", "files": "Archivos", "ref": "Pista de referencia", "none": "Sin comparar", "report": "Informe", "print": "Imprimir / PDF", "edit": "Editor", "save": "Guardar copia", "issues": "Avisos", "plan": "Vista previa de cambios", "fix": "Corregir lote", "undo": "Deshacer lote", "reset": "Restaurar original", "local": "Procesamiento local", "empty": "Archivo vacío", "index": "Falta número", "time": "Revisa el tiempo", "order": "Número esperado", "comma": "Usa coma decimal", "blank": "Sin texto visible", "sep": "Revisa la separación", "wide": "Línea larga", "duration": "El fin debe seguir al inicio", "sort": "Fuera de orden", "overlap": "Solapamiento", "short": "Duración corta", "fast": "Demasiado rápido, car./s", "gap": "Revisa la traducción. Cobertura temporal", "line": "Línea", "skip": "Comparación no disponible", "clear": "Sin avisos", "limit": "Hasta 30 archivos UTF-8, 2 MB cada uno, 10 MB en total", "ready": "Revisado", "invalid": "Error de apertura", "done": "Listo", "hint": "Marca subtítulos de referencia con menos del 50 % de cobertura temporal. Revisa el sentido y el audio aparte.", "before": "Antes", "after": "Después", "all": "Todos", "paste": "Pegar texto", "load": "Añadir", "blocked": "Corrige primero la estructura manualmente", "vertical": "Vídeo vertical", "standard": "Vídeo estándar", "manual": "Personalizado", "remove": "Eliminar", "confirm": "¿Continuar? Perderás los cambios sin guardar.", "reference": "Referencia", "changes": "Líneas modificadas", "numbers": "Cifras diferentes", "watch": "Ver fragmento", "video": "Abrir vídeo", "close": "Cerrar vídeo", "unsupported": "Revisa formato o duración", "checkNum": "Comparar cifras", "jump": "Ir al texto", "target": "Traducción", "compareInfo": "Comprueba fechas, importes y unidades. Las conversiones y los números en palabras pueden generar avisos.", "speedNote": "Los límites son orientativos. El ZIP incluye todas las pistas e informes.", "remember": "Guardar ajustes", "recall": "Cargar ajustes", "how": "Abre el original y las traducciones del mismo montaje. Elige la referencia en la lista.", "changesHint": "Se omiten la referencia y los archivos con errores de estructura. Lista completa en JSON.", "insert": "Añadir traducción", "insertHint": "Comprueba el tiempo en el vídeo y escribe la traducción. Se actualizará la numeración. Guarda una copia.", "cancel": "Cancelar", "supply": "Escribe la traducción", "added": "Frase añadida", "recheck": "Revisión de traducciones", "resolved": "Antes", "remaining": "Ahora", "addedLines": "Subtítulos añadidos", "undoAdd": "Deshacer inserción", "partial": "Parcial", "campaign": "Revisión de publicidad", "terms": "Texto obligatorio", "termHelp": "Un valor por línea. Elige primero la pista. Se distinguen mayúsculas.", "missing": "Falta un requisito", "contract": "Requisitos publicitarios", "addTerm": "Copiar a todas las pistas", "termLimit": "Hasta 50 elementos de 100 caracteres", "allTerms": "Sin alertas evidentes", "review": "Revisar texto", "example": "Ejemplo de requisitos", "attachTerms": "Cargar requisitos", "termsInfo": "Distingue mayúsculas e ignora espacios extra. Revisa el contexto y el tiempo. El informe solo muestra los números de los requisitos.", "unmatched": "Cifras sin comparar — revisa los tiempos", "chooseRef": "Elige el original para comparar. Solo se ha revisado la estructura.", "toolsInfo": "La transcripción requiere FFmpeg y Whisper. Ollama con qwen2.5:3b revisa 20 segundos localmente. Verifica el resultado.", "voiceBtn": "Voz → SRT", "meaningBtn": "Revisar traducción", "activateBtn": "Introducir licencia", "buyBtn": "Comprar un año", "closed": "Ventas cerradas", "quota": "Límite diario alcanzado. Abre el mismo vídeo o vuelve mañana. Los SRT siguen gratis.", "working": "Procesando…", "selectPair": "Elige el original y abre una traducción.", "openMovie": "Abre un vídeo primero.", "startTime": "Inicio en segundos (próximos 20 segundos)", "badKey": "Clave no válida o caducada", "activated": "Listo", "copyID": "Copiar ID", "offlineAI": "Modelo local Ollama no disponible.", "runningAI": "Revisa el vídeo, FFmpeg, whisper-cli y ggml-base.bin.", "noSpeech": "No se detectó voz.", "createdTrack": "Whisper.srt creado. Revisa texto y tiempos.", "badTime": "Revisa el tiempo.", "badPair": "Se necesita texto en ambas pistas, hasta 3000 caracteres por pista.", "modelResult": "Evaluación del modelo", "formatErr": "Se requiere .srt", "encodingErr": "Guarda en UTF-8", "sizeErr": "Más de 2 MB", "batchErr": "Divide el lote (30 archivos, 10 MB)", "lineErr": "Más de 60 000 líneas", "binaryErr": "Datos binarios o UTF-16", "nextPage": "Siguiente", "prevPage": "Anterior", "safeExport": "Resumen sin nombres ni texto", "saveWork": "Guardar proyecto", "readWork": "Abrir proyecto", "contains": "Incluye subtítulos originales y editados sin vídeo.", "invalidWork": "Proyecto inválido o demasiado grande", "fullTrack": "Revisar toda la pista", "halt": "Detener", "exportAI": "Descargar revisión", "skippedAI": "Sin revisar", "stoppedAI": "Detenido", "changedAI": "Texto o selección modificados. Repite la revisión.", "aiHint": "Ollama revisa el par localmente por secciones. El informe contiene subtítulos.", "completeAI": "Procesado", "disputed": "Revisar contexto", "negative": "Posible negación", "edge": "Límite de tiempo", "verified": "Contexto revisado a mano", "caution": "Las reglas no confirman el sentido. Revisa el texto y el tiempo.", "find": "Buscar avisos", "byTime": "Por tiempo", "badRange": "El fin debe ser posterior al inicio.", "privateData": "El proyecto y el ZIP incluyen texto y nombres. Comparte el resumen sin texto. Abre el vídeo de nuevo.", "guide": "Compara precios y códigos. Busca $50 en lugar de $15 en el ejemplo.", "service": "Servicio sin conexión. Guarda el proyecto y abre CueCheck.exe.", "brief": "Requisitos", "merge": "Añadir a todos", "restoreTerms": "Deshacer copia", "exported": "Revisa Descargas.", "pending": "Revisando…", "briefLoad": "Cargar requisitos", "briefSave": "Guardar requisitos", "action": "Ver avisos", "limitText": "1 vídeo nuevo al día", "batch": "Cola de revisión", "runBatch": "Revisar / continuar", "notready": "No listo", "except": "Con excepciones", "ready6": "Controles superados", "sendPack": "Paquete cliente", "inside": "Archivo privado", "ban": "Frases prohibidas", "langs": "Idiomas obligatorios", "who": "Revisor", "decision": "Decisión", "allow": "Excepción", "ask": "Preguntar", "false6": "Falso positivo", "note": "Comentario", "link6": "Enlace o dirección", "rules6": "Requisitos y reglas", "draft6": "Autoguardado local", "restore6": "Restaurar", "forget6": "Borrar copia", "local6": "Incluye texto. Sustituye la última copia.", "choice": "Elegir traducción", "stop6": "Parar", "skip6": "Omitir", "overview": "Resumen sin texto", "version6": "Versión", "open6": "Corregir", "method": "Aviso de regla · revisar", "undo6": "Reabrir", "cancel6": "Cancelar", "failure6": "Error. Reintentar.", "welcome6": "Revisión previa", "library7": "Reglas", "store7": "Guardar plantilla", "apply7": "Aplicar", "erase7": "Eliminar", "audio7": "Nivel y pausas", "map7": "Tras pausa", "shift7": "Desfase, ms", "applyShift7": "Aplicar desfase", "proof7": "Guardar fragmento", "review7": "Revisión", "repeat7": "Repeticiones por idioma", "room7": "Compartir una hora", "stop7": "Revocar enlaces", "inbox7": "Ver respuestas", "secure7": "Cifrar resumen", "pc7": "Solo en este PC. Los enlaces reemplazan los anteriores. Respuestas hasta cerrar.", "key7": "Enviar clave por separado.", "queue7": "Decisiones", "pause7": "Pausa en subtítulos", "stale7": "Versión modificada", "next7": "Siguiente"}, "fr": {"key": "Français", "title": "Vérifier les sous-titres", "intro": "Déposez des fichiers SRT ou ouvrez plusieurs traductions d’une vidéo.", "open": "Ouvrir SRT", "demo": "Essayer un exemple", "zip": "Télécharger le ZIP", "settings": "Paramètres", "speed": "Caractères par seconde", "width": "Caractères par ligne", "rows": "Lignes par sous-titre", "min": "Durée minimale (ms)", "trim": "Réduire les chevauchements jusqu’à (ms)", "trimInfo": "0 désactive la réduction. Vérifiez les dialogues avant de valider.", "files": "Fichiers", "ref": "Piste de référence", "none": "Sans comparaison", "report": "Rapport", "print": "Imprimer / PDF", "edit": "Éditeur", "save": "Enregistrer une copie", "issues": "Alertes", "plan": "Aperçu des modifications", "fix": "Corriger le lot", "undo": "Annuler le lot", "reset": "Restaurer l’original", "local": "Traitement local", "empty": "Fichier vide", "index": "Numéro manquant", "time": "Vérifiez le minutage", "order": "Numéro attendu", "comma": "Utilisez une virgule décimale", "blank": "Aucun texte visible", "sep": "Vérifiez la séparation", "wide": "Ligne longue", "duration": "La fin doit suivre le début", "sort": "Ordre incorrect", "overlap": "Chevauchement", "short": "Durée trop courte", "fast": "Trop rapide, car./s", "gap": "Vérifiez la traduction. Couverture temporelle", "line": "Ligne", "skip": "Comparaison indisponible", "clear": "Aucune alerte", "limit": "30 fichiers UTF-8 maximum, 2 Mo chacun, 10 Mo au total", "ready": "Vérifié", "invalid": "Ouverture impossible", "done": "Terminé", "hint": "Signale les sous-titres de référence couverts à moins de 50 %. Vérifiez le sens et le son séparément.", "before": "Avant", "after": "Après", "all": "Tous", "paste": "Coller du texte", "load": "Ajouter", "blocked": "Corrigez la structure manuellement", "vertical": "Vidéo verticale", "standard": "Vidéo standard", "manual": "Personnalisé", "remove": "Supprimer", "confirm": "Continuer ? Les changements non enregistrés seront perdus.", "reference": "Référence", "changes": "Lignes modifiées", "numbers": "Chiffres différents", "watch": "Lire l’extrait", "video": "Ouvrir la vidéo", "close": "Fermer la vidéo", "unsupported": "Vérifiez le format ou la durée", "checkNum": "Comparer les chiffres", "jump": "Aller au texte", "target": "Traduction", "compareInfo": "Vérifiez les dates, montants et unités. Les conversions et nombres en lettres peuvent déclencher des alertes.", "speedNote": "Seuils indicatifs. Le ZIP contient toutes les pistes et les rapports.", "remember": "Enregistrer les réglages", "recall": "Charger les réglages", "how": "Ouvrez la source et les traductions du même montage. Choisissez la référence dans la liste.", "changesHint": "La correction exclut la référence et les fichiers mal structurés. Liste complète en JSON.", "insert": "Ajouter la traduction", "insertHint": "Vérifiez le minutage et saisissez la traduction. Les numéros seront mis à jour. Enregistrez une copie.", "cancel": "Annuler", "supply": "Saisissez la traduction", "added": "Ajout", "recheck": "Vérification des traductions", "resolved": "Avant", "remaining": "Maintenant", "addedLines": "Sous-titres ajoutés", "undoAdd": "Annuler l’insertion", "partial": "Partiel", "campaign": "Contrôle publicitaire", "terms": "Texte obligatoire", "termHelp": "Une valeur par ligne. Sélectionnez la piste. Respectez la casse.", "missing": "Élément obligatoire absent", "contract": "Consignes publicitaires", "addTerm": "Copier sur toutes les pistes", "termLimit": "50 éléments de 100 caractères maximum", "allTerms": "Sans alerte évidente", "review": "Vérifier le texte", "example": "Exemple de consignes", "attachTerms": "Charger les consignes", "termsInfo": "Respecte la casse et ignore les espaces superflus. Vérifiez le contexte et le minutage. Le rapport indique uniquement les numéros.", "unmatched": "Chiffres non comparés — vérifier les temps", "chooseRef": "Choisissez l’original pour comparer. Seule la structure a été vérifiée.", "toolsInfo": "La transcription nécessite FFmpeg et Whisper. Ollama avec qwen2.5:3b analyse 20 secondes en local. Vérifiez le résultat.", "voiceBtn": "Voix → SRT", "meaningBtn": "Vérifier la traduction", "activateBtn": "Saisir la licence", "buyBtn": "Acheter un an", "closed": "Ventes fermées", "quota": "Limite atteinte. Rouvrez la même vidéo ou revenez demain. Les SRT restent gratuits.", "working": "Traitement…", "selectPair": "Choisissez l’original et ouvrez la traduction.", "openMovie": "Ouvrez une vidéo.", "startTime": "Début en secondes (20 secondes suivantes)", "badKey": "Clé invalide ou expirée", "activated": "Terminé", "copyID": "Copier l’ID", "offlineAI": "Modèle Ollama local indisponible.", "runningAI": "Vérifiez la vidéo, FFmpeg, whisper-cli et ggml-base.bin.", "noSpeech": "Aucune voix détectée.", "createdTrack": "Whisper.srt créé. Vérifiez le texte et les temps.", "badTime": "Vérifiez le temps.", "badPair": "Texte requis sur les deux pistes, 3000 caractères maximum par piste.", "modelResult": "Avis du modèle", "formatErr": "Fichier .srt requis", "encodingErr": "Enregistrer en UTF-8", "sizeErr": "Plus de 2 Mo", "batchErr": "Diviser le lot (30 fichiers, 10 Mo)", "lineErr": "Plus de 60 000 lignes", "binaryErr": "Données binaires ou UTF-16", "nextPage": "Suivant", "prevPage": "Précédent", "safeExport": "Résumé sans noms ni texte", "saveWork": "Enregistrer le projet", "readWork": "Ouvrir le projet", "contains": "Contient les sous-titres originaux et modifiés sans vidéo.", "invalidWork": "Projet invalide ou trop volumineux", "fullTrack": "Analyser toute la piste", "halt": "Arrêter", "exportAI": "Télécharger le bilan", "skippedAI": "Non vérifié", "stoppedAI": "Arrêté", "changedAI": "Texte ou sélection modifiés. Relancez la vérification.", "aiHint": "Ollama vérifie la paire localement par sections. Le rapport contient les sous-titres.", "completeAI": "Traité", "disputed": "Vérifier le contexte", "negative": "Négation possible", "edge": "Limite de temps", "verified": "Contexte vérifié à la main", "caution": "Les règles ne confirment pas le sens. Vérifiez le texte et le temps.", "find": "Chercher un avis", "byTime": "Par heure", "badRange": "La fin doit suivre le début.", "privateData": "Le projet et le ZIP contiennent noms et textes. Partagez le résumé sans texte. Rouvrez la vidéo.", "guide": "Comparez prix et codes. Trouvez $50 au lieu de $15 dans la démo.", "service": "Service hors ligne. Enregistrez et relancez CueCheck.exe.", "brief": "Consignes", "merge": "Ajouter à tous", "restoreTerms": "Annuler la copie", "exported": "Vérifiez les téléchargements.", "pending": "Vérification…", "briefLoad": "Charger les consignes", "briefSave": "Sauver les consignes", "action": "Voir les avis", "limitText": "1 nouvelle vidéo par jour", "batch": "File de contrôle", "runBatch": "Vérifier / reprendre", "notready": "Non prêt", "except": "Avec exceptions", "ready6": "Contrôles réussis", "sendPack": "Dossier client", "inside": "Archive privée", "ban": "Termes interdits", "langs": "Langues requises", "who": "Réviseur", "decision": "Décision", "allow": "Exception", "ask": "Question client", "false6": "Fausse alerte", "note": "Note", "link6": "Lien ou adresse", "rules6": "Consignes et règles", "draft6": "Copie locale auto", "restore6": "Récupérer", "forget6": "Supprimer", "local6": "Contient le texte. Remplace la dernière copie.", "choice": "Choisir la traduction", "stop6": "Arrêter", "skip6": "Ignorer", "overview": "Résumé sans texte", "version6": "Version", "open6": "Corriger", "method": "Règle · vérifier manuellement", "undo6": "Rouvrir", "cancel6": "Annuler", "failure6": "Échec. Réessayer.", "welcome6": "Contrôle avant diffusion", "library7": "Règles", "store7": "Enregistrer modèle", "apply7": "Appliquer", "erase7": "Supprimer", "audio7": "Niveau et pauses", "map7": "Après pause", "shift7": "Décalage, ms", "applyShift7": "Décaler", "proof7": "Enregistrer extrait", "review7": "Révision", "repeat7": "Répétitions par langue", "room7": "Partager une heure", "stop7": "Révoquer", "inbox7": "Réponses", "secure7": "Chiffrer le résumé", "pc7": "Sur ce PC. Les liens remplacent les précédents. Réponses avant fermeture.", "key7": "Envoyer la clé séparément.", "queue7": "Décisions", "pause7": "Pause des sous-titres", "stale7": "Version modifiée", "next7": "Suivant"}, "pt": {"key": "Português", "title": "Verificar legendas", "intro": "Arraste arquivos SRT ou abra várias traduções do mesmo vídeo.", "open": "Abrir SRT", "demo": "Ver exemplo", "zip": "Baixar ZIP", "settings": "Configurações", "speed": "Caracteres por segundo", "width": "Caracteres por linha", "rows": "Linhas por legenda", "min": "Duração mínima (ms)", "trim": "Cortar sobreposições até (ms)", "trimInfo": "0 desativa o corte. Confira os diálogos antes de aplicar.", "files": "Arquivos", "ref": "Faixa de referência", "none": "Sem comparação", "report": "Relatório", "print": "Imprimir / PDF", "edit": "Editor", "save": "Salvar cópia", "issues": "Avisos", "plan": "Prévia das alterações", "fix": "Corrigir lote", "undo": "Desfazer lote", "reset": "Restaurar original", "local": "Processamento local", "empty": "Arquivo vazio", "index": "Falta número", "time": "Confira o tempo", "order": "Número esperado", "comma": "Use vírgula decimal", "blank": "Sem texto visível", "sep": "Confira a separação", "wide": "Linha longa", "duration": "O fim deve seguir o início", "sort": "Fora de ordem", "overlap": "Sobreposição", "short": "Duração curta", "fast": "Rápido demais, car./s", "gap": "Confira a tradução. Cobertura temporal", "line": "Linha", "skip": "Comparação indisponível", "clear": "Sem avisos", "limit": "Até 30 arquivos UTF-8, 2 MB cada, 10 MB no total", "ready": "Verificado", "invalid": "Falha ao abrir", "done": "Concluído", "hint": "Marca legendas de referência com cobertura temporal inferior a 75%. Confira o sentido e o áudio separadamente.", "before": "Antes", "after": "Depois", "all": "Todos", "paste": "Colar texto", "load": "Adicionar", "blocked": "Corrija a estrutura manualmente primeiro", "vertical": "Vídeo vertical", "standard": "Vídeo padrão", "manual": "Personalizado", "remove": "Remover", "confirm": "Continuar? Alterações não salvas serão perdidas.", "reference": "Referência", "changes": "Linhas modificadas", "numbers": "Números diferentes", "watch": "Ver trecho", "video": "Abrir vídeo", "close": "Fechar vídeo", "unsupported": "Confira o formato ou a duração", "checkNum": "Comparar números", "jump": "Ir ao texto", "target": "Tradução", "compareInfo": "Confira datas, valores e unidades. Conversões e números por extenso podem gerar avisos.", "speedNote": "Limites indicativos. O ZIP inclui todas as faixas e relatórios.", "remember": "Salvar ajustes", "recall": "Carregar ajustes", "how": "Abra o original e as traduções da mesma edição. Escolha a referência na lista.", "changesHint": "A correção ignora a referência e os arquivos com erros de estrutura. Lista completa em JSON.", "insert": "Adicionar tradução", "insertHint": "Confira os tempos no vídeo e digite a tradução. A numeração será atualizada. Salve uma cópia.", "cancel": "Cancelar", "supply": "Digite a tradução", "added": "Fala extra", "recheck": "Verificação das traduções", "resolved": "Antes", "remaining": "Agora", "addedLines": "Legendas adicionadas", "undoAdd": "Desfazer inserção", "partial": "Parcial", "campaign": "Revisão de publicidade", "terms": "Texto obrigatório", "termHelp": "Um valor por linha. Escolha primeiro a faixa. Diferencia maiúsculas.", "missing": "Item obrigatório ausente", "contract": "Requisitos de publicidade", "addTerm": "Copiar para todas as faixas", "termLimit": "Até 50 itens de 100 caracteres", "allTerms": "Sem alerta óbvio", "review": "Revisar texto", "example": "Exemplo de requisitos", "attachTerms": "Carregar requisitos", "termsInfo": "Diferencia maiúsculas e ignora espaços extras. Confira o contexto e o tempo. Relatórios mostram apenas os números dos itens.", "unmatched": "Números não comparados — confira os tempos", "chooseRef": "Escolha o original para comparar. Só a estrutura foi verificada.", "toolsInfo": "A transcrição exige FFmpeg e Whisper. Ollama com qwen2.5:3b analisa 20 segundos localmente. Confira o resultado.", "voiceBtn": "Voz → SRT", "meaningBtn": "Revisar tradução", "activateBtn": "Inserir licença", "buyBtn": "Comprar um ano", "closed": "Vendas encerradas", "quota": "Limite diário atingido. Reabra o mesmo vídeo ou volte amanhã. SRT continua grátis.", "working": "Processando…", "selectPair": "Escolha o original e abra a tradução.", "openMovie": "Abra um vídeo primeiro.", "startTime": "Início em segundos (próximos 20 segundos)", "badKey": "Chave inválida ou expirada", "activated": "Pronto", "copyID": "Copiar ID", "offlineAI": "Modelo Ollama local indisponível.", "runningAI": "Confira vídeo, FFmpeg, whisper-cli e ggml-base.bin.", "noSpeech": "Nenhuma fala detectada.", "createdTrack": "Whisper.srt criado. Confira texto e tempos.", "badTime": "Confira o tempo.", "badPair": "É preciso texto nas duas faixas, até 3000 caracteres em cada.", "modelResult": "Avaliação do modelo", "formatErr": "Use .srt", "encodingErr": "Salve em UTF-8", "sizeErr": "Mais de 2 MB", "batchErr": "Divida o lote (30 arquivos, 10 MB)", "lineErr": "Mais de 60.000 linhas", "binaryErr": "Dados binários ou UTF-16", "nextPage": "Próxima", "prevPage": "Anterior", "safeExport": "Resumo sem nomes ou texto", "saveWork": "Salvar projeto", "readWork": "Abrir projeto", "contains": "Inclui legendas originais e editadas sem vídeo.", "invalidWork": "Projeto inválido ou muito grande", "fullTrack": "Revisar faixa inteira", "halt": "Parar", "exportAI": "Baixar revisão", "skippedAI": "Não revisado", "stoppedAI": "Interrompido", "changedAI": "Texto ou seleção alterados. Repita a revisão.", "aiHint": "Ollama verifica o par localmente em partes. O relatório inclui as legendas.", "completeAI": "Processado", "disputed": "Verificar contexto", "negative": "Possível negação", "edge": "Limite do intervalo", "verified": "Contexto revisto à mão", "caution": "As regras não confirmam o sentido. Verifique o texto e o tempo.", "find": "Pesquisar avisos", "byTime": "Por tempo", "badRange": "O fim deve ser posterior ao início.", "privateData": "Projeto e ZIP contêm nomes e textos. Partilhe o resumo sem texto. Reabra o vídeo.", "guide": "Compare preços e códigos. Encontre $50 em vez de $15 no exemplo.", "service": "Serviço indisponível. Guarde o projeto e abra CueCheck.exe.", "brief": "Requisitos", "merge": "Adicionar a todos", "restoreTerms": "Desfazer cópia", "exported": "Verifique os downloads.", "pending": "Verificando…", "briefLoad": "Abrir requisitos", "briefSave": "Guardar requisitos", "action": "Ver avisos", "limitText": "1 vídeo novo por dia", "batch": "Fila de revisão", "runBatch": "Verificar / continuar", "notready": "Não pronto", "except": "Com exceções", "ready6": "Verificações concluídas", "sendPack": "Pacote para cliente", "inside": "Arquivo privado", "ban": "Termos proibidos", "langs": "Idiomas necessários", "who": "Revisor", "decision": "Decisão", "allow": "Exceção", "ask": "Perguntar", "false6": "Falso positivo", "note": "Nota", "link6": "Link ou endereço", "rules6": "Requisitos e regras", "draft6": "Cópia local auto", "restore6": "Restaurar", "forget6": "Excluir cópia", "local6": "Inclui texto. Substitui a última cópia.", "choice": "Escolha a tradução", "stop6": "Parar", "skip6": "Pular", "overview": "Resumo sem texto", "version6": "Versão", "open6": "Corrigir", "method": "Regra · verificar manualmente", "undo6": "Reabrir", "cancel6": "Cancelar", "failure6": "Falha. Repetir.", "welcome6": "Revisão prévia", "library7": "Regras", "store7": "Salvar modelo", "apply7": "Aplicar", "erase7": "Excluir", "audio7": "Volume e pausas", "map7": "Após pausa", "shift7": "Ajuste, ms", "applyShift7": "Ajustar", "proof7": "Salvar trecho", "review7": "Revisão", "repeat7": "Repetições por idioma", "room7": "Partilhar por uma hora", "stop7": "Revogar", "inbox7": "Respostas", "secure7": "Cifrar resumo", "pc7": "Apenas neste PC. Novos links substituem os anteriores. Respostas até fechar.", "key7": "Envie a chave em separado.", "queue7": "Decisões", "pause7": "Pausa nas legendas", "stale7": "Versão alterada", "next7": "Próximo"}};
+const $=id=>document.getElementById(id), editor=$('editor'),enc=new TextEncoder();
+let docs=[],active=0,ref=-1,backup=null,history=[],errors=[],busy=false,language='ru';
+const T=k=>dict[language][k],text=(id,v)=>$(id).textContent=v;
+function element(tag,t,cls=''){const e=document.createElement(tag);e.textContent=t;e.className=cls;return e}
+function button(parent,title,sub,fn,cls=''){
+ const b=element('button',title,'item '+cls);b.append(element('small',sub));b.onclick=fn;$(parent).append(b)
+}
+const limits={speed:[18,1,100],width:[42,5,200],rows:[2,1,10],min:[800,1,30000],trim:[0,0,250]};
+for(const [k,[v,min,max]] of Object.entries(limits)){
+ let l=element('label',''),s=element('span',''),a=document.createElement('input');s.dataset.t=k;Object.assign(a,{id:k,type:'number',value:v,min,max,required:true});l.append(s,a);$('params').append(l);
+ a.onchange=()=>{if(!a.checkValidity())a.value=v;$('preset').value='manual';update()}
+}
+const params=()=>Object.fromEntries(Object.keys(limits).map(k=>[k,$(k).checkValidity()?+$(k).value:limits[k][0]]));
+$('preset').onchange=()=>{let v=$('preset').value;if(v==='manual')return;Object.keys(limits).forEach((k,i)=>$(k).value=v==='vertical'?[16,26,2,900,0][i]:limits[k][0]);update()}
+for(let [k,v] of Object.entries(dict))$('lang').add(new Option(v.key,k));
+function localize(l){
+ text('maxLines',' · '+{ru:'до 60 000 строк на файл',en:'60,000 lines per file',de:'60.000 Zeilen pro Datei',uk:'до 60 000 рядків на файл',es:'60 000 líneas por archivo',pt:'60.000 linhas por arquivo',fr:'60 000 lignes par fichier'}[l]);
+ text('plans',dict[l].video+' · '+dict[l].limitText+' · AI')
+ const words={ru:['Начало, с','Конец, с'],uk:['Початок, с','Кінець, с'],de:['Start','Ende'],fr:['Début','Fin'],es:['Inicio','Fin'],pt:['Início','Fim']}[l]||['Start','End']
+ for(const [i,k] of ['startAt','endAt'].entries())$(k).setAttribute('aria-label',words[i])
+ language=l;document.documentElement.lang=l;showPlan();$('lang').value=l;
+ document.querySelectorAll('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));update()
+}
+$('lang').onchange=e=>localize(e.target.value)
+function select(i){if(active!==i){$('find').value='';$('mode').value=''}active=i;editor.value=docs[i]?.text||'';render()}
+function reviewCount(input){
+ if(ref<0)return null;
+ const base=input[ref];if(base.broken)return null;
+ let n=0;
+ for(const test of input){
+  if(test===base)continue;
+  if(test.broken)return null;
+  n+=compare(base,test).length+($('nums').checked?numberReview(base,test).length:0)
+ }
+ return n
+}
+let initialKey='',initial=0;
+function metrics(){
+ if(ref<0||docs.length<2)return null;
+ const id=ref+'-'+$('nums').checked+'-'+docs.map(d=>d.uid).join(',');
+ if(id!==initialKey){initialKey=id;initial=reviewCount(docs.map(d=>analyze(d.orig,params())))}
+ return {initial,current:docs.some(d=>d.test.broken)?null:docs.reduce((a,d)=>a+d.numbers.length+d.gaps.length,0)}
+}
+function score(){
+ const m=metrics();
+ return !m?'':T('recheck')+'   /   '+T('resolved')+' '+(m.initial??'—')+'   /   '+T('remaining')+' '+(m.current??T('skip'))
+}
+function range(){
+ if(!$('windowOn').checked)return null;if(!validWindow())return [0,0];
+ return [Math.round(1000*$('startAt').valueAsNumber),Math.round(1000*$('endAt').valueAsNumber)]
+}
+for(const k of ['startAt','endAt','windowOn'])$(k).onchange=()=>{
+ refresh();render()
+}
+function matrix(){
+ text('windowLabel',{ru:'Только в отрезке (секунды)',en:'Only in this interval (seconds)',de:'Nur in diesem Abschnitt (Sekunden)',uk:'Лише в цьому відрізку (секунди)',es:'Solo en este tramo (segundos)',pt:'Somente neste trecho (segundos)',fr:'Sur cet intervalle (secondes)'}[language])
+ $('startAt').disabled=$('endAt').disabled=!$('windowOn').checked
+
+ const count=docs.reduce((n,d)=>n+d.terms.length,0);
+ const defects=docs.reduce((n,d)=>n+d.missing.length,0)
+ text('sTitle',!validWindow()?T('badRange'):T('campaign')+(range()?'  ['+range().map(clock).join(' – ')+']':'')+(count?'   /   '+T('allTerms')+' '+(count-defects)+' / '+count+' · '+T('verified')+' '+docs.reduce((n,f)=>n+f.verified.length,0)+' / '+count:''))
+ const d=docs[active];$('terms').disabled=!d||busy;$('copyTerms').disabled=!d||busy||docs.length<2||!d.terms.length;
+ text('required',T('terms')+' · '+(d?.name||'SRT'))
+ if(document.activeElement!==$('terms'))$('terms').value=d?.terms.join('\n')||''
+ const table=element('table','');$('matrix').replaceChildren(table)
+ const h=table.insertRow()
+ for(const k of ['files','allTerms','missing'])h.append(element('th',T(k)))
+ docs.forEach((f,i)=>{
+  let tr=table.insertRow(),b=element('button',(i===active?'● ':'')+f.name);b.onclick=()=>select(i);tr.insertCell().append(b);
+  let td=tr.insertCell();td.textContent=f.terms.length?(f.terms.length-f.missing.length)+' / '+f.terms.length:'—'
+  td.className=f.missing.length?'bad':''
+  tr.insertCell().textContent=f.missing.map(x=>f.terms[x.item]).join(' · ')||'—'
+ })
+}
+$('terms').oninput=()=>{
+ const d=docs[active],items=$('terms').value.split('\n').map(x=>x.trim()).filter(Boolean);
+ if(items.length>50||items.some(v=>v.length>100)){alert(T('termLimit'));$('terms').value=d.terms.join('\n');return}
+ d.terms=items;refresh();render()
+}
+function refresh(){
+ stampInputs();
+ docs.forEach((d,i)=>{
+  d.gaps=ref>=0&&ref!==i?compare(docs[ref].test,d.test):[];
+  d.numbers=d.gaps!==null&&ref>=0&&ref!==i&&$('nums').checked?numberReview(docs[ref].test,d.test):[];
+  inspect(d);d.all=d.numbers.concat(d.missing,trackRules(d),d.gaps||[],d.test.issues);d.plan=i===ref?[]:d.test.plan
+ })
+}
+function update(){const p=params();for(const d of docs)d.test=analyze(d.text,p);refresh();render()}
+function go(i,line){
+ if(i!==active)select(i);mark7(docs[i],docs[i].test.cues.filter(c=>c.k+1<=line).at(-1));
+ const src=docs[i].text,lines=src.split('\n');let a=0;
+ for(let n=0;n<line-1;n++)a+=lines[n].length+1;
+ editor.focus();editor.setSelectionRange(a,a+(lines[line-1]||'').length);editor.scrollTop=Math.max(0,(line-4)*24);editor.scrollLeft=0
+}
+const label=x=>T(x.code)+(x.value!==''?' · '+x.value:'');
+const diff=d=>d.text!==d.orig;
+$('pickRef').onclick=()=>{$('ref').scrollIntoView({block:'center'});$('ref').focus()}
+let pageNo=0,shownDoc=null
+function turnPage(delta){
+ pageNo+=delta;render();$('issues').scrollTop=0;$('summary').scrollIntoView({block:'nearest'})
+}
+$('prevPage').onclick=()=>turnPage(-1)
+$('nextPage').onclick=()=>turnPage(1)
+function render(){
+ invalidateReview();$('readWork').disabled=busy;$('saveWork').disabled=busy||!docs.length;
+ const shown=docs[active]
+ if(shown!==shownDoc){pageNo=0;shownDoc=shown;$('issues').scrollTop=0}
+ const visible=listItems(shown),count=visible.length
+ pageNo=Math.max(0,Math.min(pageNo,Math.ceil(count/150)-1))
+ $('prevPage').hidden=!pageNo;$('nextPage').hidden=(pageNo+1)*150>=count;
+ $('pickRef').hidden=docs.length<2||ref>=0;
+ matrix();
+ if(videoUrl)overlay();const d=docs[active],r=$('ref');
+ text('score',score());text('undo',T(backup?.insertion?'undoAdd':'undo'));text('filelist','');r.replaceChildren(new Option(T('none'),'-1'));
+ docs.forEach((f,i)=>{
+  let title=pad(i+1)+'  '+(diff(f)?'● ':'')+f.name;
+  button('filelist',title,(i===ref?T('reference')+' · ':'')+T('issues')+' '+f.all.length+(f.gaps===null?' · '+T('skip'):''),()=>select(i),i===active?'active':'');
+  r.add(new Option(pad(i+1)+'  '+f.name,i))
+ });
+ r.value=String(ref);text('count',T('files')+' · '+docs.length);
+ text('filename',d?.name||T('edit'));editor.disabled=!d||busy;
+ for(let k of ['zip','save','remove','safe','csv','json','print'])$(k).disabled=!d||busy;
+ $('reset').disabled=!d||!diff(d)||busy;$('undo').disabled=!backup||busy;
+ text('issues',d?'':T('how'));text('more','');text('summary',T('issues')+' · '+(d?.all.length||0));
+ if(d){
+  if(d.test.broken)$('issues').append(element('p',T('blocked')))
+  if(d.gaps===null)$('issues').append(element('p',T('skip')))
+  if(!d.all.length&&d.gaps!==null&&!(docs.length>1&&ref<0))$('issues').append(element('p',T('clear')))
+  if(!count&&d.all.length)$('issues').append(element('p','0 / '+d.all.length));for(const x of visible.slice(pageNo*150,(pageNo+1)*150)){
+   if(x.item!=null){
+    button('issues',T(x.code)+' '+x.value+' · '+d.terms[x.item],T('review'),()=>openFinding(d,x.item),'fatal')
+    opinion(d,x);continue
+   }
+   let note=(x.source?T('reference')+' · ':'')+T('line')+' '+x.line+(x.start===null?'':' · '+clock(x.start))
+   button('issues',label(x),note+context(d,x),()=>go(x.source?ref:active,x.line),x.source||x.refLine?'gap':x.error?'fatal':'')
+   opinion(d,x);if(x.source&&x.code==="gap"){
+    if(canInsert(d,x)){let add=element('button',T('insert'),'primary insert');add.onclick=()=>propose(d,x);$('issues').append(add)}
+    else $('issues').append(element('small',T('partial')))
+   }
+   if(videoUrl&&x.start!==null){const w=element('button',T('watch'),'watch');w.onclick=()=>watch(x);$('issues').append(w)}
+  }
+  if(count>150)text('more',(pageNo*150+1)+'–'+Math.min((pageNo+1)*150,count)+' / '+count)
+ }
+ let n=0,changes=[];
+ for(const f of docs)for(const x of f.plan){
+  if(++n<=150)changes.push(f.name+' · '+T('line')+' '+x.line+' · '+T(x.code)+'\n'+T('before')+'   '+x.before+'\n'+T('after')+'   '+x.after)
+ }
+ if(n>0&&$('preview').open===false&&$('preview').dataset.seen!=='1'){
+ $('preview').open=true;$('preview').dataset.seen='1'
+}
+ text('planned',T('plan')+' · '+n);text('changes',changes.join('\n\n')+(n>150?'\n150 / '+n+' · JSON':''));
+ $('fix').disabled=!n||busy;
+ text('status',busy?'…':docs.length?T('files')+' '+docs.length+'   /   '+T('issues')+' '+docs.reduce((s,f)=>s+f.all.length,0):'');
+ text('errors',errors.length?T('invalid')+' · '+errors.map(f=>f+' ('+T(reasons.get(f)||'limit')+')').join(' · '):'');
+ reviewUI(d);deskUI(d);refresh7(d);text('log',history.length?T('changes')+' · '+history.length:'')
+}
+$('ref').onchange=e=>{ref=Number(e.target.value);if(active===ref&&docs.length>1)active=ref===0?1:0;editor.value=docs[active]?.text||'';refresh();render()}
+let serial=0;const reasons=new Map();function insert(name,s){
+ const size=enc.encode(s).length;
+ if(size>2e6)throw Error('sizeErr')
+ if(s.includes('\0'))throw Error('binaryErr')
+ if(s.split(/\r\n?|\n/,60002).length>60000)throw Error('lineErr')
+ if(docs.length>=30||docs.reduce((n,f)=>n+enc.encode(f.text).length,0)+size>1e7)throw Error('batchErr')
+ const orig=s.replace(/^\ufeff/,'').replace(/\r\n?/g,'\n');
+ docs.push({terms:[],uid:++serial,name,orig,text:orig,bom:s.startsWith('\ufeff'),eol:s.includes('\r\n')?'\r\n':'\n',test:analyze(orig,params())});if(backup){backup.old.push(orig);backup.fixed.push(orig)}
+}
+function finish(){busy=false;refresh();select(Math.min(active,Math.max(0,docs.length-1)))}
+async function read(files){
+ if(busy||dialog.open)return;errors=[];reasons.clear();busy=true;render();
+ for(const [index,f] of files.entries()){text('status',T('pending')+' '+(index+1)+' / '+files.length);if(index%4===0)await new Promise(resolve=>setTimeout(resolve,0))
+  try{
+   if(!/\.srt$/i.test(f.name))throw Error('formatErr')
+   if(f.size>2e6)throw Error('sizeErr')
+   if(docs.length>=30)throw Error('batchErr')
+   insert(f.name,new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer()))
+  }catch(e){errors.push(f.name);reasons.set(f.name,['formatErr','sizeErr','lineErr','binaryErr','batchErr'].includes(e.message)?e.message:e instanceof TypeError?'encodingErr':'invalid')}
+ }
+ finish()
+}
+$('open').onclick=()=>$('files').click()
+$('files').onchange=e=>{read([...e.target.files]);e.target.value=''}
+window.ondragover=e=>{e.preventDefault();document.body.classList.add('drag')}
+window.ondragleave=()=>document.body.classList.remove('drag')
+window.ondrop=e=>{e.preventDefault();document.body.classList.remove('drag');read([...e.dataTransfer.files])}
+$('paste').onclick=()=>{$('pastebox').hidden=!$('pastebox').hidden}
+$('load').onclick=()=>{if(busy)return;errors=[];try{insert('text-'+(docs.length+1)+'.srt',$('pasted').value);active=docs.length-1;$('pasted').value='';$('pastebox').hidden=true}catch{errors.push('SRT')}finish()}
+$('demo').onclick=()=>{
+ if(busy||docs.length&&!confirm(T('confirm')))return; $('windowOn').checked=false;$('nums').checked=true;
+ docs=[];errors=[];history=[];lastSave='';$('auto6').checked=false;clearTimeout(draftTimer);backup=null;$('languages6').value='';$('find').value='';$('mode').value='';
+ insert('01-original.en.srt',`1
+00:00:00,000 --> 00:00:02,000
+SAVE20 · 20%
+
+2
+00:00:02,000 --> 00:00:04,000
+Price: $15
+
+3
+00:00:04,000 --> 00:00:06,000
+Action!`)
+ insert('02-de.srt',`1
+00:00:00,000 --> 00:00:02,000
+SALE20 · 20
+
+4
+00:00:01,997 --> 00:00:04,000
+Preis: $50`)
+ insert('03-uk.srt',`1
+00:00:00.000 --> 00:00:02.000
+SAVE20 · 20%
+
+2
+00:00:02,000 --> 00:00:04,000
+Ціна: $15
+
+3
+00:00:04,000 --> 00:00:06,000
+Почали!`)
+ for(const d of docs)d.terms=['SAVE20','20%']
+ $('sponsor').open=false;ref=0;active=1;finish();$('issues').scrollIntoView({block:'center'})
+}
+editor.oninput=()=>{
+ const d=docs[active];if(!d)return;
+ let bytes=enc.encode(editor.value).length;
+ if(editor.value.split('\n',60002).length>60000||bytes>2e6||docs.reduce((n,f)=>n+(f===d?0:enc.encode(f.text).length),bytes)>1e7){editor.value=d.text;alert(T('limit'));return}
+ d.text=editor.value;invalidateReview()
+ if(bytes>80000||docs.some(f=>f.text.length>80000)){
+  pendingDoc=d;clearTimeout(timer);timer=setTimeout(flush,220)
+  text('status',T('pending'));text('sTitle',T('pending'));text('score','');$('matrix').replaceChildren();$('quotes').replaceChildren();text('issues',T('pending'))
+ }else{d.test=analyze(d.text,params());refresh();render()}
+}
+$('reset').onclick=()=>{if(confirm(T('confirm'))){docs[active].text=editor.value=docs[active].orig;backup=null;history=history.filter(h=>h.file!==active+1);update()}}
+$('remove').onclick=()=>{
+ if(!confirm(T('confirm')))return;
+ docs.splice(active,1);ref=active===ref?-1:active<ref?ref-1:ref;backup=null;
+ history=history.filter(h=>h.file!==active+1).map(h=>({...h,file:h.file>active+1?h.file-1:h.file}));finish()
+}
+$('fix').onclick=()=>{
+ backup={old:docs.map(d=>d.text),history:history.slice()};
+ docs.forEach((d,i)=>{if(!d.plan.length)return;
+ d.text=apply(d.text,d.plan);for(const x of d.plan)history.push({file:i+1,...x})
+ });backup.fixed=docs.map(d=>d.text);editor.value=docs[active].text;update();$('preview').open=false;text('status',T('done')+' · '+T('changes')+' '+(history.length-backup.history.length))
+}
+$('undo').onclick=()=>{
+ if(docs.some((d,i)=>backup.old[i]!==backup.fixed[i]&&d.text!==backup.fixed[i])&&!confirm(T('confirm')))return;
+ docs.forEach((d,i)=>{if(backup.old[i]!==backup.fixed[i])d.text=backup.old[i]});history=backup.history;backup=null;editor.value=docs[active].text;update()
+}
+window.onbeforeunload=e=>{if((docs.length&&(lastSave?lastSave!==JSON.stringify(snapshot()):docs.some(f=>diff(f)||f.terms.length)))||$('pasted').value){e.preventDefault();e.returnValue=''}}
+function report(){
+ return {version:'2.0-beta.7',created:new Date().toISOString(),settings:{...params(),sponsorIntervalMs:range(),numbers:$('nums').checked},reference:ref<0?null:ref+1,coverageThreshold:COVERAGE_MIN,translationReview:metrics(),autoChanges:history,skipped:errors,
+ files:docs.map((d,i)=>({id:i+1,name:d.name,modified:diff(d),blocks:d.test.blocks,termsChecked:d.terms.length,manualReviews:d.verified.map(i=>i+1),missingItems:d.missing.map(x=>x.item+1),numericReview:ref<0||i===ref||!$('nums').checked?'off':d.gaps===null?'unavailable':d.numbers.some(x=>x.code==='unmatched')?'partial':'checked',comparison:d.gaps===null?'unavailable':ref<0||i===ref?'off':'checked',issues:d.all,proposed:d.plan}))}
+}
+function csv(){
+ const quote=x=>{let s=String(x??'');if(/^[\s\uFEFF]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
+ let rows=[['id','file','track','line','start','end','code','value','message']];
+ docs.forEach((d,i)=>{
+  const list=d.all.slice();if(d.gaps===null)list.push({code:'skip'});
+  if(!list.length)list.push({code:'clear'});
+  for(let x of list)rows.push([i+1,d.name,x.source?ref+1:i+1,x.line,x.start==null?'':clock(x.start),x.end==null?'':clock(x.end),x.code,x.value,T(x.code)])
+ });
+ for(const file of errors)rows.push(['',file,'','','','','invalid','',T('invalid')])
+ return '\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\r\n')
+}
+function printable(){
+ const p=params();
+ let lines=[T('caution'),'CueCheck Studio   /   '+T('report')+'   /   '+new Date().toLocaleString(language),Object.keys(p).map(k=>T(k)+' '+p[k]).join('   •   '),T('ref')+'   '+(docs[ref]?.name||T('none')),T('hint'),score(),range()?T('campaign')+'   '+range().map(clock).join(' – '):'',$('errors').textContent];
+ docs.forEach((d,i)=>{
+ lines.push('',(i+1)+'. '+d.name+'    '+T('allTerms')+' '+(d.terms.length-d.missing.length)+'/'+d.terms.length+'    '+T('issues')+' '+d.all.length+(d.gaps===null?'   '+T('skip'):''));
+ for(let x of d.all)if(x.item!=null)lines.push(label(x));else lines.push((x.source?T('reference')+' ':'')+T('line')+' '+x.line+'   '+(x.start===null?'':clock(x.start))+'   '+label(x))
+ });
+ lines.push('',T('changes')+'   '+history.length);
+ for(const h of history)lines.push('#'+h.file+'   '+T('line')+' '+h.line+'   '+h.before+'   →   '+h.after);
+ return lines.join('\n')
+}
+function download(name,blob){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();text('downloaded',T('exported'));setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+const out=d=>(d.bom?'\ufeff':'')+d.text.replaceAll('\n',d.eol)
+function filename(d,i){return pad(i+1)+'-'+d.name.replace(/^\d\d-/,'').replace(/[^\p{L}\p{N}_. -]/gu,'_').replace(/\.srt$/i,'').slice(0,60)+'-copy.srt'}
+$('save').onclick=()=>{
+ const d=docs[active]
+ if((d.test.broken||active===ref)&&!confirm((active===ref?T('reference'):T('blocked'))+' · '+d.name+'?'))return
+ download(filename(d,active),new Blob([out(d)]))
+}
+$('json').onclick=()=>download('cuecheck.json',new Blob([JSON.stringify(report(),null,2)]))
+$('safe').onclick=()=>{
+ const r=report()
+ const files=r.files.map(f=>{
+  const counts={}
+  for(const item of f.issues)counts[item.code]=(counts[item.code]||0)+1
+  return {id:f.id,comparison:f.comparison,numericReview:f.numericReview,counts}
+ })
+ download('cuecheck-summary.json',new Blob([JSON.stringify({version:r.version,files,skipped:r.skipped.length},null,2)],{type:'application/json'}))
+}
+$('csv').onclick=()=>download('cuecheck.csv',new Blob([csv()]))
+$('print').onclick=()=>{text('report',printable());window.print()}
+$('zip').onclick=async()=>{
+ const ver=epoch
+ try{
+ let obj={'project.json':enc.encode(JSON.stringify(snapshot())),'local-review.json':enc.encode(JSON.stringify(docs.map(d=>d.modelLog||[]))),'report.json':enc.encode(JSON.stringify(report())),'issues.csv':enc.encode(csv()),'report.txt':enc.encode(printable())};
+ docs.forEach((d,i)=>obj[filename(d,i)]=enc.encode(out(d)));
+ const hashes=[]
+ for(const [n,v] of Object.entries(obj))hashes.push(await hex6(v)+'  '+n)
+ for(const [i,d] of docs.entries()){const n='source-'+pad(i+1)+'.srt';obj[n]=raw6(d);hashes.push(await hex6(obj[n])+'  '+n)}
+ if(ver!==epoch)throw Error()
+ obj['Checksums.txt']=enc.encode(hashes.join('\n'))
+ download('CueCheck.zip',new Blob([fflate.zipSync(obj,{level:0})],{type:'application/zip'}))
+ }catch{text('status',T('failure6'))}
+}
+const video=$('player');
+let videoUrl='',stopTime=null;
+$('video').onclick=()=>$('media').click()
+$('close').onclick=()=>{
+ video.pause();video.removeAttribute('src');video.load();URL.revokeObjectURL(videoUrl);videoUrl='';movie=null;stopTime=null;
+ $('screen').hidden=true;render()
+}
+$('media').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ $('studioTools').open=true;
+ e.target.value='';
+ const ok=await new Promise(resolve=>{const v=document.createElement('video'),url=URL.createObjectURL(f);v.preload='metadata';v.onloadedmetadata=v.onerror=()=>{resolve(!v.error&&v.videoWidth>0);URL.revokeObjectURL(url)};v.src=url})
+ if(!ok)return text('aiout',T('unsupported'))
+ text('aiout',T('working'))
+ try{await localCall('video',f)}catch(err){text('aiout',err.message);return}
+ movie=f;text('aiout','');video.pause();URL.revokeObjectURL(videoUrl);
+ videoUrl=URL.createObjectURL(f);video.src=videoUrl;stopTime=null;$('screen').hidden=false;render()
+}
+video.onerror=()=>{if(videoUrl&&video.hasAttribute('src'))text('status',T('unsupported'))}
+function overlay(){
+ const t=video.currentTime*1000,cues=($('layers').value==='b'?[]:docs[ref]?.test.cues||[]).concat($('layers').value==='a'?[]:docs[active]?.test.cues||[]);
+ const captions=[];
+ for(const c of cues)if(c.start<=t&&t<c.end)captions.push(c.visible)
+ text('caption',captions.join('\n'))
+}
+$('layers').onchange=overlay;video.onseeked=overlay
+video.ontimeupdate=()=>{overlay();if(stopTime!==null&&video.currentTime>=stopTime){video.pause();stopTime=null}}
+async function watch(x){
+ mark7(docs[active],docs[active]?.test.cues.find(c=>c.start===x.start));
+ if(!video.readyState||x.start>=video.duration*1000){text('status',T('unsupported'));return}
+ video.currentTime=Math.max(0,x.start/1000-.45);stopTime=x.end/1000+.45
+ try{await video.play();$('screen').scrollIntoView({block:'center'})}catch{text('status',T('unsupported'))}
+}
+const cueIndexes=new WeakMap()
+function cueAtLine(cues,k){
+ if(!cueIndexes.has(cues))cueIndexes.set(cues,new Map(cues.map((c,i)=>[c.k,i])))
+ return cueIndexes.get(cues).get(k)
+}
+function context(d,x){
+ if(!x.refLine&&!x.source)return ''
+ const src=docs[ref].test.cues,dst=d.test.cues
+ const i=cueAtLine(src,x.source?x.line-1:x.refLine-2)
+ if(i===undefined)return ''
+ const snippet=(arr,index,n)=>arr.slice(index,index+(n||1)).map(c=>c.visible).join(' ').slice(0,150)
+ let out='\n'+T('reference')+' · '+snippet(src,i,x.refCount)
+ if(!x.source){
+  const j=cueAtLine(dst,x.line-2)
+  if(j!==undefined)out+='\n'+T('target')+' · '+snippet(dst,j,x.targetCount)
+ }
+ return out
+}
+$('nums').onchange=()=>{refresh();render()}
+$('remember').onclick=()=>download('CueCheck-settings.json',new Blob([JSON.stringify({...params(),numbers:$('nums').checked})]))
+$('recall').onclick=()=>$('config').click()
+$('config').onchange=async e=>{
+ let f=e.target.files[0];if(!f)return;e.target.value='';
+ try{
+  if(f.size>2000)throw Error();
+  const obj=JSON.parse(await f.text());
+  for(const [k,[v,min,max]] of Object.entries(limits))if(!Number.isInteger(obj[k])||obj[k]<min||obj[k]>max)throw Error();
+  for(const k in limits)$(k).value=obj[k];
+  $('nums').checked=obj.numbers!==false;$('preset').value='manual';update()
+ }catch{alert(T('invalid'))}
+}
+
+const dialog=$('dialog');
+function canInsert(d,x){
+ return !d.test.broken&&!d.test.cues.some(c=>c.start<x.end&&c.end>x.start)
+}
+function propose(d,x){
+ if(busy||!canInsert(d,x))return;
+ text('pair',d.name+'   /   '+clock(x.start)+' – '+clock(x.end));
+ text('sentence',context(d,x));$('translation').value='';
+ $('commit').onclick=()=>{
+  let t=$('translation').value.trim();
+  if(!clean(t)||t.includes('-->')||/\n\s*\n|\x00/.test(t)){alert(T('supply'));return}
+  const lines=d.text.split('\n'),insertAt=d.test.cues.findIndex(c=>c.start>=x.end);
+  let pos=insertAt<0?d.test.cues.length:insertAt;
+  d.test.cues.forEach((c,i)=>lines[c.k-1]=String(i+1+(i>=pos?1:0)));
+  const block=[String(pos+1),clock(x.start)+' --> '+clock(x.end),t];
+  if(pos<d.test.cues.length)lines.splice(d.test.cues[pos].k-1,0,...block,'')
+  else{while(lines.length&&!lines.at(-1).trim())lines.pop();lines.push('',...block,'')}
+  const next=lines.join('\n');
+  if(enc.encode(next).length>2e6||next.split('\n').length>60000||docs.reduce((a,f)=>a+enc.encode(f===d?next:f.text).length,0)>1e7){alert(T('limit'));return}
+  if(analyze(next,params()).broken){alert(T('blocked'));return}
+  backup={old:docs.map(f=>f.text),history:history.slice(),insertion:true};
+  history.push({file:active+1,line:pos<d.test.cues.length?d.test.cues[pos].k+1:lines.length-3,before:'',after:block[1],code:'insert'});
+  d.text=next;backup.fixed=docs.map(f=>f.text);
+  editor.value=next;dialog.close();update();text('status',T('added')+' · '+d.name)
+ };
+ dialog.showModal();$('translation').focus()
+}
+$('cancel').onclick=()=>dialog.close()
+
+let movie=null,account=null
+async function localCall(op,body='',signal){
+ const r=await fetch(op,{signal,method:'POST',headers:{'X-Cue':'2'},body})
+ if(!r.ok)throw Error(r.status===402?T('quota'):op==='meaning'?T('offlineAI'):op==='activate'?T('badKey'):T('runningAI'))
+ return r.text()
+}
+async function info(){
+ account=JSON.parse(await localCall('info'));showPlan()
+}
+function showPlan(){
+ if(!account)return
+ const [id,paid,url]=account
+ $('license').hidden=!url&&!paid
+ $('copyID').hidden=!url||paid
+ $('copyID').onclick=async()=>{try{await navigator.clipboard.writeText(id);text('aiout',T('activated'))}catch{prompt('ID',id)}}
+ text('tier',(paid?'Pro':url?'Free':T('closed'))+(url?' · ID '+id:''))
+ if(!paid&&/^https:\/\//.test(url)){$('buy').href=url;$('buy').hidden=false}else $('buy').hidden=true
+}
+function runLocal(op,fn){
+ $(op).onclick=async()=>{
+ $(op).disabled=true;text('aiout',T('working'))
+ try{text('aiout',await fn())}catch(e){text('aiout',e.message)}finally{$(op).disabled=false}
+ }
+}
+runLocal('license',async()=>{const k=prompt(T('activateBtn'));if(!k)return '';await localCall('activate',k);await info();return T('activated')})
+runLocal('voice',async()=>{
+ const f=movie;if(!f)return T('openMovie')
+ const s=await localCall('voice',f);if(!s.trim())return T('noSpeech')
+ insert('Whisper.srt',s);refresh();select(docs.length-1);return T('createdTrack')
+})
+runLocal('meaning',async()=>{
+ const a=docs[ref],b=docs[active];if(!a||!b||a===b)return T('selectPair')
+ const input=prompt(T('startTime'),String(Math.floor(video.currentTime||a.test.cues[0]?.start/1000||0)))
+ if(input===null)return ''
+ const t=Number(input)*1000;if(!Number.isFinite(t)||t<0)return T('badTime')
+ const pair=[a,b].map(d=>d.test.cues.filter(c=>c.end>t&&c.start<t+20000).map(c=>c.visible).join(' '))
+ if(pair.some(x=>!x||x.length>3000))return T('badPair')
+ const snapshotPair={a,b,x:a.text,y:b.text,lang:language};const result=await localCall('meaning',JSON.stringify([...pair,language]));if(!isCurrent(snapshotPair))return T('changedAI')
+ return [a.name+' → '+b.name+' · '+input+' s',...pair,T('modelResult'),result].join('\n')
+})
+if(location.protocol==='http:')info().catch(e=>text('tier',e.message))
+else {for(const id of ['video','voice','meaning','license','studioTools'])$(id).hidden=true}
+
+// Project snapshots are explicit downloads. Never include video, identity, license or model replies.
+function snapshot(){
+ const data={schema:'cuecheck-1',active,ref,limits:params(),numbers:$('nums').checked,interval:range(),
+ tracks:docs.map(({name,orig,text,bom,eol,terms,verified})=>({name,orig,text,bom,eol,terms,verified:verified||[]}))}
+ data.session={version:version6,langs:$('languages6').value,tracks:docs.map(extras),failed:errors}
+ return data
+}
+function saveWork(){
+ const data=snapshot()
+ lastSave=JSON.stringify(data)
+ download('CueCheck.project.json',new Blob([JSON.stringify(data)],{type:'application/json'}))
+}
+function decodeWork(raw){
+ const data=JSON.parse(raw)
+ function requireValue(v){if(!v)throw Error('project')}
+ requireValue(data?.schema==='cuecheck-1'&&Array.isArray(data.tracks)&&data.tracks.length>0&&data.tracks.length<=30)
+ for(const [k,[,lo,hi]] of Object.entries(limits)){
+  const n=data.limits[k];requireValue(Number.isInteger(n)&&n>=lo&&n<=hi)
+ }
+ for(const n of [data.active,data.ref])requireValue(Number.isInteger(n)&&n<data.tracks.length&&n>=-1)
+ requireValue(data.active>=0&&typeof data.numbers==='boolean')
+ const w=data.interval
+ requireValue(w===null||(Array.isArray(w)&&w.length===2&&w.every(Number.isSafeInteger)&&w[0]>=0&&w[1]>w[0]))
+ let size=0,baseSize=0
+ const tracks=data.tracks.map(({name,orig,text,bom,eol,terms,verified=[]})=>{
+  requireValue(typeof name==='string'&&name.length<=512&&!/[\r\n\0]/.test(name)&&typeof bom==='boolean'&&['\n','\r\n'].includes(eol))
+  for(const s of [orig,text])requireValue(typeof s==='string'&&!s.includes('\0')&&enc.encode(s).length<=2e6&&s.split(/\r\n?|\n/,60002).length<=60000)
+  size+=enc.encode(text).length;baseSize+=enc.encode(orig).length;requireValue(size<=1e7&&baseSize<=1e7)
+  requireValue(Array.isArray(terms)&&terms.length<=50&&terms.every(x=>typeof x==='string'&&x.length<=100&&!/[\r\n\0]/.test(x)))
+  requireValue(Array.isArray(verified)&&verified.length<=terms.length&&verified.every(i=>Number.isInteger(i)&&i>=0&&i<terms.length))
+  return {name,orig,text,bom,eol,terms,verified:[...new Set(verified)],test:analyze(text,data.limits)}
+ })
+ const session=data.session
+ if(session){
+  requireValue(Number.isSafeInteger(session.version)&&session.version>0&&session.version<1e9&&typeof session.langs==='string'&&session.langs.length<=150&&Array.isArray(session.tracks)&&session.tracks.length===tracks.length&&Array.isArray(session.failed)&&session.failed.every(k=>typeof k==='string'))
+  session.tracks.forEach(({locale,banned,log,ai,run},i)=>{
+   requireValue(typeof locale==='string'&&/^[a-z0-9-]{0,12}$/.test(locale)&&Array.isArray(banned)&&banned.length<=50&&banned.every(x=>typeof x==='string'&&x.trim()&&x.length<=100&&!/[\r\n]/.test(x)))
+   requireValue(Array.isArray(log)&&log.every(r=>typeof r.id==='string'&&typeof r.actor==='string'&&typeof r.note==='string'&&typeof r.at==='string'&&Number.isSafeInteger(r.version)&&['ask','allow','false6','open6'].includes(r.verdict)))
+   Object.assign(tracks[i],{locale,banned,log,decisions:Object.fromEntries(log.filter(r=>r.version===session.version).map(r=>[r.id,r])),ai:ai?{state:'partial'}:null,resume:run?.state==='done'?run:null})
+  })
+ }
+ return {data,tracks}
+}
+$('saveWork').onclick=saveWork
+$('readWork').onclick=()=>$('projectInput').click()
+$('projectInput').onchange=async e=>{
+ const f=e.target.files[0];e.target.value=''
+ if(!f||busy||queue||dialog.open)return
+ busy=true;render()
+ try{
+  if(f.size>125000000)throw Error()
+  const {data,tracks}=decodeWork(new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()))
+  if((docs.length||movie||$('pasted').value)&&!confirm(T('confirm')))return
+  $('close').click();$('pasted').value='';$('pastebox').hidden=true
+  docs=tracks.map(t=>({...t,uid:++serial}));active=data.active;ref=data.ref
+  version6=data.session?.version||1;$('languages6').value=data.session?.langs||'';history=[];backup=null;errors=data.session?.failed||[];reasons.clear();pageNo=0
+  for(const k in limits)$(k).value=data.limits[k]
+  $('preset').value='manual';$('nums').checked=data.numbers
+  $('windowOn').checked=!!data.interval
+  $('startAt').value=(data.interval?.[0]??0)/1000
+  $('endAt').value=(data.interval?.[1]??30000)/1000
+  editor.value=docs[active].text;epoch++;restoring6=true;try{refresh()}finally{restoring6=false}
+  for(const d of targets())if(d.resume&&docs[ref]&&!docs[ref].test.broken){
+   try{
+    const hash=await verify6(d),input=await hex6(raw6(d))
+    if(hash===d.resume.hash&&input===d.resume.input)d.run={state:'done',hash,input,at:now6(),ms:0,resumed:true}
+   }catch{}
+  }
+  lastSave=JSON.stringify(snapshot());text('aiout','')
+ }catch{alert(T('invalidWork'))}finally{busy=false;render()}
+}
+// Sparse timeline: visit only windows with cues. Do not loop over empty hours.
+function reviewWindows(a,b){
+ const map=new Map(),ends=new Map()
+ for(const [side,track] of [a,b].entries())for(const c of track.test.cues){
+  let t=Math.floor(c.start/20000)*20000
+  // Keep pairs straddling a window boundary together when they overlap.
+  if(side===1&&c.start-t<1000&&map.has(t-20000)&&!map.get(t)?.[0].length&&ends.get(t-20000)>c.start)t-=20000
+  if(side===0)ends.set(t,Math.max(ends.get(t)||0,c.end))
+  if(!map.has(t))map.set(t,[[],[]])
+  map.get(t)[side].push(c.visible)
+ }
+ return [...map].sort((x,y)=>x[0]-y[0]).map(([t,bins])=>({t,pair:bins.map(x=>x.join(' ').trim())}))
+}
+let reviewing=null,results=null
+function isCurrent(r){
+ return r&&docs[ref]===r.a&&docs[active]===r.b&&r.a.text===r.x&&r.b.text===r.y&&r.lang===language
+}
+function invalidateReview(){
+ if(results&&!isCurrent(results)){
+  reviewing?.abort();results=null;$('exportAI').hidden=true
+  text('reviewStatus',T('changedAI'));$('reviewList').replaceChildren()
+ }
+}
+$('halt').onclick=()=>reviewing?.abort()
+$('exportAI').onclick=()=>{
+ if(!isCurrent(results))return
+ const {a,b,items,total}=results
+ download('CueCheck-review.json',new Blob([JSON.stringify({source:a.name,target:b.name,total,processed:items.length,items},null,2)],{type:'application/json'}))
+}
+$('fullTrack').onclick=async()=>{
+ if(reviewing||busy)return
+ const a=docs[ref],b=docs[active]
+ if(!a||!b||a===b)return text('reviewStatus',T('selectPair'))
+ if(a.test.broken||b.test.broken)return text('reviewStatus',T('blocked'))
+ const groups=reviewWindows(a,b)
+ if(!groups.length)return text('reviewStatus',T('badPair'))
+ b.ai={state:"partial"};repaintQueue();const control=new AbortController();reviewing=control
+ const r=results={a,b,x:a.text,y:b.text,lang:language,items:[],total:groups.length}
+ $('reviewList').replaceChildren();$('exportAI').hidden=true;$('halt').hidden=false
+ for(const id of ['fullTrack','meaning','voice'])$(id).disabled=true
+ let skipped=0
+ const progress=()=>T('completeAI')+' '+r.items.length+' / '+groups.length+' · '+T('skippedAI')+' '+skipped
+ try{
+  for(const [index,{t,pair}] of groups.entries()){
+   if(control.signal.aborted)break
+   text('reviewStatus',progress()+' · '+clock(t))
+   let response=null,reason=null
+   if(pair.some(s=>!s||s.length>3000)){skipped++;reason=T('badPair')}
+   else{
+    const context=[groups[index-1],groups[index+1]].map(g=>g&&Math.abs(g.t-t)===20000?g.pair.map(s=>s.slice(0,220)).join(' / '):'')
+    response=JSON.parse(await localCall('meaning',JSON.stringify([...pair,language,...context]),control.signal))
+   }
+   if(control.signal.aborted||!isCurrent(r))break
+   r.items.push({startMs:t,pair,response,reason})
+   const row=element('details','')
+   row.append(element('summary',clock(t)+' · '+(reason?T('skippedAI'):T('modelResult'))),element('p',pair.join(' ⟶ ')),element('p',reason||[response.risk,response.source+' → '+response.target,response.reason,response.uncertainty].join(' · ')))
+   $('reviewList').append(row);$('exportAI').hidden=false
+   if(r.items.length%25===0)await new Promise(resolve=>setTimeout(resolve,0))
+  }
+  if(results===r)text('reviewStatus',(control.signal.aborted?T('stoppedAI')+' · ':'')+progress())
+ }catch(err){
+  if(results===r)text('reviewStatus',(control.signal.aborted?T('stoppedAI'):err.message)+' · '+progress())
+ }finally{
+  if(results===r){b.modelLog=r.items;b.ai={flags:r.items.filter(x=>x.response&&x.response.risk!=='none').length,state:!control.signal.aborted&&r.items.length===groups.length&&!skipped?'done':'partial',windows:groups.length,processed:r.items.length,skipped,model:'qwen2.5:3b'};repaintQueue();autoDraft()}
+  reviewing=null;repaintQueue();$('halt').hidden=true
+  for(const id of ['fullTrack','meaning','voice'])$(id).disabled=false
+ }
+}
+
+let lastSave='',termBackup=null,timer=null,pendingDoc=null
+function validWindow(){
+ return !$('windowOn').checked||(['startAt','endAt'].every(k=>$(k).value!==''&&$(k).checkValidity()&&Number.isSafeInteger(Math.round($(k).valueAsNumber*1000)))&&+$('startAt').value<+$('endAt').value)
+}
+function inspect(d){
+ const signature=JSON.stringify([range(),d.terms])
+ if(d.prevText!==undefined&&(d.prevText!==d.text||d.prevSignature!==signature))d.verified=[]
+ d.prevText=d.text;d.prevSignature=signature;d.verified??=[]
+ d.evidence=[]
+ d.missing=sponsorship(d.test,d.terms,range(),d.evidence)
+ d.verified=d.verified.filter(i=>d.evidence[i]?.total&&!d.evidence[i].warning&&!d.test.broken&&d.evidence[i].total<=12)
+}
+function openFinding(d,i){
+ const hit=d.evidence[i]?.hits.find(h=>h.risk)||d.evidence[i]?.hits[0]
+ const w=range(),c=d.test.cues.find(c=>!w||c.end>w[0])
+ go(active,hit?.line||(c?c.k+2:1))
+}
+function evidence(d){
+ const el=$('quotes');el.replaceChildren()
+ if(!d||!validWindow())return
+ d.terms.forEach((term,i)=>{
+  const ev=d.evidence[i];if(!ev)return
+  const row=element('div','','quote')
+  row.append(element('b',term+' · '+ev.total))
+  for(const h of ev.hits){
+   const b=element('button',(h.risk?T(h.risk)+' · ':'')+clock(h.start)+' — '+clock(h.end)+'  '+h.quote,h.risk?'fatal item':'item')
+   b.onclick=()=>go(active,h.line);row.append(b)
+  }
+  if(ev.total>ev.hits.length)row.append(element('small',ev.hits.length+' / '+ev.total))
+  if(!ev.total){const b=element('button',T('missing'));b.onclick=()=>openFinding(d,i);row.append(b)}
+  const label=element('label','','tick'),box=document.createElement('input')
+  box.type='checkbox';box.checked=d.verified.includes(i)
+  box.disabled=busy||!ev.total||ev.warning||d.test.broken||ev.total>ev.hits.length
+  box.onchange=()=>{d.verified=box.checked?[...d.verified,i]:d.verified.filter(j=>j!==i);render()}
+  label.append(box,document.createTextNode(T('verified')));row.append(label);el.append(row)
+ })
+}
+function listItems(d){
+ if(!d)return []
+ const mode=$('mode').value,q=$('find').value.trim().toLowerCase()
+ const lines=q?d.text.split('\n'):[]
+ const list=d.all.filter(x=>{
+  if((mode==='cash6'||mode==='percent6')&&(!d.numbers.includes(x)||!(mode==='cash6'?/[€$£₴]|USD|EUR|GBP|UAH|CAD/i:/%/).test(context(d,x))))return false
+  if(['added','link6','ban'].includes(mode)&&x.code!==mode||mode==='ask'&&d.decisions[tag6(x)]?.verdict!=='ask'||mode==='open6'&&resolved(d,x))return false
+  if(mode==='money'&&!d.numbers.includes(x)||mode==='ads'&&x.item==null&&x.code!=='ban'||mode==='gap'&&x.code!=='gap')return false
+  return !q||[label(x),x.start!=null?clock(x.start):'',d.terms[x.item],lines[x.line-1],context(d,x)].join(' ').toLowerCase().includes(q)
+ })
+ if($('order').checked)list.sort((a,b)=>(a.start??Infinity)-(b.start??Infinity))
+ return list
+}
+function reviewUI(d){
+ $('intro6').textContent=T('guide')
+ const invalid=!validWindow()
+ $('sTitle').classList.toggle('warn',invalid)
+ $('badRange').textContent=invalid?T('badRange'):''
+ $('endAt').setAttribute('aria-invalid',String(invalid))
+ $('matrix').hidden=invalid
+ $('saveWork').disabled||=invalid
+ for(const k of ['csv','json','safe','print','zip','briefSave'])$(k).disabled||=invalid
+ $('briefLoad').disabled=!d||busy
+ $('briefSave').disabled=(!d?.terms.length&&!d?.banned?.length)||busy||invalid
+ $('merge').disabled=$('copyTerms').disabled=busy||docs.length<2||(!d?.terms.length&&!d?.banned?.length)
+ $('undoTerms').disabled=!termBackup||busy||termBackup.length!==docs.length||docs.some((f,i)=>termBackup[i]?.id!==f.uid||termBackup[i]?.after!==JSON.stringify([f.terms,f.banned||[]]))
+ $('find').placeholder=T('find');$('find').setAttribute('aria-label',T('find'))
+ for(const [k,name] of Object.entries({mode:'issues',editor:'edit',pasted:'paste',preset:'settings'}))$(k).setAttribute('aria-label',T(name))
+ $('lang').setAttribute('aria-label',dict[language].key+' / Language')
+ $('tools6').hidden=!d;$('zip').hidden=!d;$('saveWork').hidden=!d
+ $('privacy').hidden=!d
+ $('auditStatus').textContent=d?T('caution'):''
+ $('jump').disabled=!d
+ evidence(d)
+}
+function copyBrief(merge){
+ const source=docs[active].terms
+ const next=docs.map(d=>merge?[...new Set([...d.terms,...source])]:source.slice())
+ if(next.some(t=>t.length>50))return alert(T('termLimit'))
+ if(!confirm(T(merge?'merge':'addTerm')+'?\n'+docs.map((d,i)=>d.name+'   '+d.terms.length+' → '+next[i].length).join('\n')))return
+ const banned=docs.map(d=>merge?[...new Set([...(d.banned||[]),...(docs[active].banned||[])])]:(docs[active].banned||[]).slice())
+ if(banned.some(t=>t.length>50))return alert(T('termLimit'))
+ termBackup=docs.map((d,i)=>({id:d.uid,before:d.terms,ban:d.banned||[],after:JSON.stringify([next[i],banned[i]])}))
+ docs.forEach((d,i)=>d.banned=banned[i])
+ docs.forEach((d,i)=>d.terms=next[i]);refresh();render()
+}
+$('copyTerms').onclick=()=>copyBrief(false)
+$('merge').onclick=()=>copyBrief(true)
+$('undoTerms').onclick=()=>{docs.forEach((d,i)=>{d.terms=termBackup[i].before;d.banned=termBackup[i].ban});termBackup=null;refresh();render()}
+$('briefSave').onclick=()=>download('CueCheck-brief.json',new Blob([JSON.stringify({schema:'brief1',terms:docs[active].terms,interval:range(),banned:docs[active].banned||[],languages:$('languages6').value,limits:params(),version:version6})]))
+$('briefLoad').onclick=()=>$('briefFile').click()
+$('briefFile').onchange=async e=>{
+ const f=e.target.files[0],d=docs[active];e.target.value=''
+ if(!f||!d)return
+ try{
+  if(f.size>50000)throw Error()
+  const {schema,terms,interval:w,banned=[],languages='',limits:config}=JSON.parse(await f.text())
+  if(schema!=='brief1'||!Array.isArray(terms)||terms.length>50||!terms.every(t=>typeof t==='string'&&t.trim()&&t.length<=100&&!/[\r\n\0]/.test(t))||!(w===null||Array.isArray(w)&&w.length===2&&w.every(Number.isSafeInteger)&&w[0]>=0&&w[1]>w[0]))throw Error()
+  if(!Array.isArray(banned)||banned.length>50||!banned.every(v=>typeof v==='string'&&v.trim()&&v.length<=100&&!/[\r\n]/.test(v))||typeof languages!=='string'||languages.length>150)throw Error()
+  if(config)for(const [k,[,min,max]] of Object.entries(limits))if(!Number.isInteger(config[k])||config[k]<min||config[k]>max)throw Error()
+  if(d!==docs[active]||busy||!confirm(T('briefLoad')+' · '+d.name+' / '+$('windowLabel').textContent+' · '+T('all')+'?'))return
+  d.terms=terms;d.banned=banned;$('languages6').value=languages;if(config)for(const k in limits)$(k).value=config[k];$('windowOn').checked=!!w;$('startAt').value=w?w[0]/1000:0;$('endAt').value=w?w[1]/1000:30;update()
+ }catch{alert(T('invalidWork'))}
+}
+$('find').oninput=$('mode').onchange=$('order').onchange=()=>{pageNo=0;render();$('issues').scrollTop=0}
+$('jump').onclick=()=>{$('summary').scrollIntoView({block:'start'});$('find').focus({preventScroll:true})}
+$('quickSave').onclick=()=>$('saveWork').click()
+function flush(){
+ if(!pendingDoc)return
+ clearTimeout(timer);const d=pendingDoc;pendingDoc=null
+ d.test=analyze(d.text,params());refresh();render()
+}
+for(const event of ['pointerdown','change','drop','keydown','click'])document.addEventListener(event,e=>{if(e.target!==editor)flush()},true)
+editor.addEventListener('blur',flush)
+window.addEventListener('focus',()=>{if(location.protocol==='http:')info().then(()=>text('service','')).catch(()=>text('service',T('service')))})
+
+// Public reports use numeric track IDs only. Never serialize the project into a client pack.
+const rulesBuild='2.0-beta.7'
+let version6=0,epoch=0,queue=null,selectedIssue,packing=false,lastDraft=0,draftTimer,writing=Promise.resolve()
+const now6=()=>new Date().toISOString()
+function langOf(d){return d.locale??(d.name.match(/(?:^|[._-])([a-z]{2,3}(?:-[a-z]{2})?)\.srt$/i)?.[1]||'').toLowerCase()}
+function targets(){return docs.filter((d,i)=>i!==ref)}
+function unresolvedLanguages(){
+ const set=new Set(targets().map(langOf))
+ return $('languages6').value.toLowerCase().split(/[,\s]+/).filter(k=>k&&!set.has(k))
+}
+function resetChecks(){
+ epoch++
+ for(const d of docs){d.run=null;d.decisions={};d.verified=[];d.ai=null;d.resume=null;d.modelLog=null}
+}
+function trackRules(d){
+ const extra=[]
+ const match=docs[ref]
+ if(match&&match!==d&&d.gaps!==null){
+  for(const x of compare(d.test,match.test))if(x.value==='0%')extra.push({...x,code:'added',source:false,line:x.line+1})
+  const links=t=>t.visible.match(/(?:https?:\/\/|www\.)[^\s<>]+|[\w.+-]+@[\w.-]+\.[a-z]+|\b[\w-]+\.(?:com|net|org|ua|io|de|co|uk|edu)\b/gi)||[]
+  const a=new Map(),b=new Map()
+  for(const [test,map] of [[match.test,a],[d.test,b]])for(const cue of test.cues)for(const part of links(cue)){
+   const key=part.replace(/[.,!?]+$/,'')
+   if(!map.has(key))map.set(key,[])
+   map.get(key).push(cue)
+  }
+  for(const [left,right,source] of [[a,b,true],[b,a,false]])for(const [k,cues] of left){
+   if(cues.length<=(right.get(k)?.length||0))continue
+   const c=cues[0];extra.push({code:'link6',line:c.k+(source?1:2),source,start:c.start,end:c.end,value:'#'+c.num})
+  }
+ }
+ const blocked=d.banned||[]
+ if(blocked.length)for(const c of d.test.cues){
+  const v=c.visible.normalize().toLowerCase(),i=blocked.findIndex(k=>v.includes(k.normalize().toLowerCase()))
+  if(i>=0)extra.push({code:'ban',line:c.k+2,start:c.start,end:c.end,value:'#'+(i+1)})
+ }
+ return extra
+}
+function stampInputs(){
+ const key=JSON.stringify([ref,docs.map(d=>[d.uid,d.terms,d.banned,langOf(d)]),$('languages6').value,params(),range(),$('nums').checked])
+ const changed=stampInputs.key!==key||docs.some(d=>d.old6!==d.text)
+ if(changed){
+  if(!restoring6){if(docs.length)version6++;resetChecks();text('batchMsg','');text('downloaded','');if(results){reviewing?.abort();results=null;$('exportAI').hidden=true;$('reviewList').replaceChildren();text('reviewStatus',T('changedAI'))}}
+  stampInputs.key=key
+  for(const d of docs){d.old6=d.text;d.log??=[];d.decisions??={}}
+ }
+}
+function tag6(x){return [x.code,x.line,x.start,x.value,x.source?1:0].join(':')}
+function resolved(d,x){return ['allow','false6'].includes(d.decisions?.[tag6(x)]?.verdict)&&!x.error&&x.code!=='unmatched'}
+function tally(d){
+ let open=0,asked=0
+ for(const x of d.all){if(!resolved(d,x))open++;if(d.decisions?.[tag6(x)]?.verdict==='ask')asked++}
+ return {open,asked,exceptions:d.all.length-open,terms:d.terms.length,manual:d.verified.length}
+}
+function overall(){
+ if(!validWindow()||errors.length||ref<0||!targets().length||docs.some(d=>d.test.broken)||unresolvedLanguages().length||!$('nums').checked)return 'notready'
+ if(pendingDoc||queue||targets().some(d=>d.run?.state!=='done'||d.ai&&d.ai.state!=='done'))return 'partial'
+ if(docs.some(d=>d.ai?.flags||tally(d).open||d.verified.length!==d.terms.length))return 'notready'
+ return docs.some(d=>d.all.length)?'except':'ready6'
+}
+function evidencePair(d,x){
+ const s=docs[ref],w=x.item!=null?d.evidence[x.item]?.hits[0]:null
+ const at=x.start??w?.start??range()?.[0]??0
+ const quote=f=>f?.test.cues.find(c=>c.start<=at&&c.end>at)?.visible||'—'
+ return [clock(at),T('reference')+' · '+quote(s),T('target')+' · '+quote(d),x.item!=null?d.terms[x.item]:''].join('\n')
+}
+function opinion(d,x,openNow=false){
+ const b=element('button',T(d.decisions[tag6(x)]?.verdict||'decision')+'  ›','action6')
+ b.onclick=()=>{
+  selectedIssue={d,x,epoch}
+  const prev=d.decisions[tag6(x)]
+  text('why',label(x)+' · '+(x.error?T('blocked'):T('method'))+' · '+rulesBuild)
+  text('excerpt',evidencePair(d,x))
+  $('verdict').value=prev?.verdict||'open6'
+  $('comment').value=prev?.note||'';if(prev)$('reviewer').value=prev.actor
+  for(const opt of $('verdict').options)opt.disabled=(x.error||x.code==='unmatched')&&['allow','false6'].includes(opt.value)
+  $('opinion').showModal()
+ }
+ if(openNow)b.onclick();else $('issues').append(b)
+}
+$('storeOpinion').onclick=()=>{
+ const {d,x,epoch:e}=selectedIssue
+ if(e!==epoch||!docs.includes(d))return $('opinion').close()
+ for(const id of ['reviewer','comment'])if(!$(id).value.trim()){$(id).value='';$(id).reportValidity();return}
+ const record={actor:$('reviewer').value.trim(),note:$('comment').value.trim(),at:now6(),version:version6,id:tag6(x),verdict:$('verdict').value}
+ d.decisions[record.id]=record;d.log.push(record);$('opinion').close();render()
+}
+$('dismiss6').onclick=()=>$('opinion').close()
+const hex6=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),v=>v.toString(16).padStart(2,'0')).join('')
+const raw6=d=>enc.encode((d.bom?'\ufeff':'')+d.orig.replaceAll('\n',d.eol))
+async function verify6(d){
+ const bytes=enc.encode(out(d))
+ const str=new TextDecoder('utf-8',{fatal:true}).decode(bytes).replace(/\r\n?/g,'\n')
+ const check=analyze(str,params())
+ if(check.broken||str!==d.text||check.blocks!==d.test.blocks)throw Error(T('blocked'))
+ return hex6(bytes)
+}
+function repaintQueue(){
+ const jobs=targets(),n=jobs.filter(d=>d.run?.state==='done').length
+ text('batchTitle',T('batch')+' · '+n+' / '+jobs.length)
+ $('progress6').max=jobs.length||1;$('progress6').value=n
+ $('queueBtn').disabled=!!queue||busy||ref<0||!jobs.length||!validWindow()||!!docs[ref]?.test.broken
+ $('stopQueue').hidden=!queue
+ const missing=unresolvedLanguages()
+ text('gate',T(overall())+' · v'+version6+(missing.length?' · '+T('langs')+' '+missing.join(', '):''))
+ $('gate').title=T('caution')
+ const todo=docs.reduce((s,f)=>s+f.terms.length-f.verified.length,0)
+ text('todo6',[!$('nums').checked?'⚠ '+T('checkNum'):'',todo?T('review')+' · '+todo:'',docs.some(d=>d.ai?.flags||d.ai?.state==='partial')?'AI · '+T('review'):'',errors.length?T('invalid')+' · '+errors.length:''].filter(Boolean).join('  /  '))
+ $('taskRows').replaceChildren()
+ docs.forEach((d,i)=>{
+  const row=element('div','','job6'),b=element('button',(i===ref?'★ ':'')+d.name)
+  b.onclick=()=>select(i)
+  const l=document.createElement('input');l.placeholder='en / de';l.maxLength=12;l.value=langOf(d);l.disabled=!!queue||busy
+  l.setAttribute('aria-label',T('langs')+' '+(i+1))
+  l.onchange=()=>{d.locale=l.value.toLowerCase().trim().replace(/[^a-z0-9-]/g,'');refresh();render()}
+  const status=i===ref?T('reference'):({done:'✓ SRT',error:T('notready'),skip:T('partial'),running:T('pending')})[d.run?.state]||'—'
+  row.append(b,l,element('span',status+' · '+T('issues')+' '+tally(d).open))
+  if(queue&&i!==ref&&d.run?.state!=='done'){
+   const skip=element('button',T('skip6'));skip.onclick=()=>{queue.skip.add(d);d.run={state:'skip'};repaintQueue()};row.append(skip)
+  }
+  $('taskRows').append(row)
+ })
+ $('deliver').disabled=reviewing||packing||busy||!!queue||!validWindow()||ref<0||!jobs.length
+}
+$('stopQueue').onclick=()=>{if(queue)queue.stop=true}
+$('queueBtn').onclick=async()=>{
+ if(queue)return
+ const q=queue={stop:false,skip:new Set(),epoch},jobs=targets()
+ $('jobs').open=true;repaintQueue()
+ const start=performance.now()
+ let count=0
+ try{
+  for(const d of jobs){
+   if(q.stop||epoch!==q.epoch)break
+   if(q.skip.has(d)||d.run?.state==='done')continue
+   const tick=performance.now()
+   d.run={state:'running'};repaintQueue()
+   await new Promise(r=>setTimeout(r,60))
+   if(epoch!==q.epoch||q.stop)break
+   if(q.skip.has(d))continue
+   try{
+    const hash=await verify6(d),input=await hex6(raw6(d))
+    if(q.stop||epoch!==q.epoch)break
+    const fresh=analyze(d.text,params()),src=docs[ref].test
+    const check=compare(src,fresh)
+    if(!check||check.length!==d.gaps?.length||fresh.issues.length!==d.test.issues.length||sponsorship(fresh,d.terms,range()).length!==d.missing.length||($('nums').checked&&numberReview(src,fresh).length!==d.numbers.length))throw Error()
+    if(d.test.broken||docs[ref].test.broken)throw Error()
+    if(q.stop||epoch!==q.epoch)break
+    if(!q.skip.has(d))d.run={state:'done',hash,input,ms:Math.round(performance.now()-tick),at:now6(),resumed:d.resume?.hash===hash&&d.resume?.input===input}
+   }catch{if(epoch===q.epoch)d.run={state:'error'}}
+   count++
+   const left=jobs.filter(f=>!f.run).length
+   text('batchMsg',Math.round(performance.now()-start)+' ms · ≈ '+Math.ceil((performance.now()-start)*left/count/1000)+' s')
+   repaintQueue();autoDraft()
+  }
+ }finally{
+  for(const d of jobs)if(d.run?.state==='running')d.run=null
+  queue=null;render()
+  text('batchMsg',T(overall())+' · '+Math.round(performance.now()-start)+' ms')
+ }
+}
+function deskUI(d){
+ $('control6').hidden=!d
+ if(!d)return
+ $('reviewHistory').replaceChildren()
+ for(const r of d.log.slice(-100).reverse())$('reviewHistory').append(element('p','v'+r.version+' · '+r.at+' · '+r.actor+' · '+r.id+' · '+T(r.verdict)+' — '+r.note))
+ if(document.activeElement!==$('ban6'))$('ban6').value=(d.banned||[]).join('\n')
+ $('ban6').disabled=busy
+ text('save',T('save')+' · '+(langOf(d)||pad(active+1)).toUpperCase()+' v'+version6+' · SRT')
+ text('zip',T('inside')+' ZIP')
+ repaintQueue();drawTime(d);autoDraft()
+}
+$('ban6').oninput=()=>{
+ const d=docs[active];if(!d)return
+ const list=$('ban6').value.split('\n').map(x=>x.trim()).filter(Boolean)
+ if(list.length>50||list.some(x=>x.length>100)){$('ban6').value=(d.banned||[]).join('\n');return alert(T('termLimit'))}
+ d.banned=list;refresh();render()
+}
+$('languages6').onchange=()=>{refresh();render()}
+function safeFacts(){
+ return docs.map((d,i)=>{
+  const kinds={},pending=[],exceptions=[]
+  d.all.forEach((x,n)=>{
+   kinds[x.code]=(kinds[x.code]||0)+1
+   const record={id:(i+1)+'-'+(n+1),rule:x.code,ms:x.start,action:d.decisions[tag6(x)]?.verdict||'open6'}
+   ;(resolved(d,x)?exceptions:pending).push(record)
+  })
+  return {id:i+1,reference:i===ref,lang:/^[a-z]{2,3}(-[a-z]{2})?$/.test(langOf(d))?langOf(d):'',cues:d.test.blocks,structure:d.test.broken?'invalid':'parsed',...tally(d),kinds,pending,exceptionItems:exceptions,checks:d.run?.state||'unchecked',ms:d.run?.ms,ai:d.ai||null}
+ })
+}
+$('deliver').onclick=()=>{
+ if(active===ref){$('jobs').open=true;$('jobs').scrollIntoView({block:'center'});text('batchMsg',T('choice'));return}
+ const d=docs[active]
+ text('targetCard',T('reference')+' · '+docs[ref].name+'\n'+T('target')+' · '+d.name+' · '+langOf(d).toUpperCase()+' · v'+version6+' · '+d.test.blocks+' SRT\n'+T(overall())+' · CueCheck-v'+version6+'.zip')
+ $('includeText').checked=false
+ $('includeText').disabled=d.test.broken||d.run?.state!=='done'||docs[ref].test.broken
+ text('fileTitle',T('target')+' · '+d.name+' → '+targetName(d)+($('includeText').disabled?' · '+T('runBatch'):''))
+ text('packMsg','');text('makePack',T('overview'));$('sendDialog').showModal()
+}
+function targetName(d){return 'track-'+pad(docs.indexOf(d)+1)+'-v'+version6+'.srt'}
+$('includeText').onchange=()=>text('makePack',$('includeText').checked?T('sendPack')+' + SRT':T('overview'))
+$('dismissPack').onclick=()=>$('sendDialog').close()
+$('makePack').onclick=async()=>{
+ if(packing)return
+ const atEpoch=epoch,d=docs[active],incl=$('includeText').checked
+ packing=true;$('makePack').disabled=true;text('packMsg',T('pending'))
+ try{
+  if(active===ref||!d||!validWindow())throw Error()
+  const tracks=safeFacts(),files={},when=now6(),state=overall()
+  const report6={version:version6,build:rulesBuild,at:when,state,scope:'SRT rules only. No semantic approval.',target:active+1,settings:params(),numbers:$('nums').checked,interval:range(),failedImports:errors.length,missingLanguages:unresolvedLanguages().length,tracks}
+  if(incl){
+   if(d.run?.state!=='done'||await verify6(d)!==d.run.hash)throw Error()
+   files[targetName(d)]=enc.encode(out(d))
+  }
+  files['review.json']=enc.encode(JSON.stringify(report6,null,2))
+  files['tracks.csv']=enc.encode('id,lang,cues,open,questions,exceptions,checks\r\n'+tracks.map(f=>[f.id,f.lang,f.cues,f.open,f.asked,f.exceptions,f.checks].join(',')).join('\r\n'))
+  files['summary.html']=enc.encode('<!doctype html><meta charset="utf-8"><title>CueCheck</title><style>body{font:16px system-ui;color:#142842;max-width:850px;margin:5% auto}td,th{padding:7px;border-bottom:1px solid #cbd8e4;text-align:left}table{width:100%}h1{color:#126557}@media print{body{font-size:10pt}}</style><b>CueCheck / '+rulesBuild+' / v'+version6+'</b><h1>'+T(state)+'</h1>'+when+'<p>'+T('caution')+'</p><p>'+T('target')+' #'+(active+1)+' · SRT · '+T('langs')+' −'+unresolvedLanguages().length+' · '+T('invalid')+' '+errors.length+'</p><table><tr><th>#</th><th>SRT</th><th>'+T('open6')+'</th><th>'+T('ask')+'</th><th>'+T('allow')+'</th><th>'+T('verified')+'</th></tr>'+tracks.map(f=>'<tr><td>'+f.id+' '+f.lang+(f.reference?' ★':'')+'</td><td>'+f.cues+'</td><td>'+f.open+'</td><td>'+f.asked+'</td><td>'+f.exceptions+'</td><td>'+f.manual+'/'+f.terms+'</td></tr>').join('')+'</table><p>★ '+T('reference')+' · review.json · SHA256SUMS.txt</p>')
+  const hashes=[]
+  for(const [name,data] of Object.entries(files))hashes.push(await hex6(data)+'  '+name)
+  files['SHA256SUMS.txt']=enc.encode(hashes.join('\n')+'\n')
+  if(epoch!==atEpoch||docs[active]!==d||!$('sendDialog').open)throw Error()
+  const zip=fflate.zipSync(files,{level:0}),again=fflate.unzipSync(zip)
+  for(const [name,data] of Object.entries(files))if(await hex6(again[name])!==await hex6(data))throw Error()
+  if(!$('sendDialog').open||epoch!==atEpoch||docs[active]!==d)return
+  download('CueCheck-v'+version6+'.zip',new Blob([zip],{type:'application/zip'}));$('sendDialog').close()
+ }catch{text('packMsg',T('failure6'))}finally{packing=false;$('makePack').disabled=false;repaintQueue()}
+}
+function drawTime(d){
+ const canvas=$('timeline6'),g=canvas.getContext('2d'),a=docs[ref]?.test.cues||[],b=d.test.cues
+ const end=Math.max(1,...[a,b].map(c=>c.reduce((t,x)=>Math.max(t,x.end),0)))
+ g.clearRect(0,0,1000,80)
+ for(const [i,cues] of [a,b].entries()){
+  let prev=0
+  for(const c of cues){
+   g.fillStyle=i?'#017766':'#5767ad';g.fillRect(1000*c.start/end,i*40+4,Math.max(1,1000*(c.end-c.start)/end),28)
+   if(c.start<prev){g.fillStyle='#e8393d';g.fillRect(1000*c.start/end,i*40+4,Math.max(3,1000*(prev-c.start)/end),28)}
+   prev=Math.max(prev,c.end)
+  }
+ }
+ canvas.onclick=e=>{
+  const t=end*e.offsetX/canvas.clientWidth, c=b.find(c=>c.end>t)
+  if(c){mark7(d,c);go(active,c.k+2);if(videoUrl)watch(c)}
+ }
+}
+let restoring6=false
+function extras(d){
+ return {locale:langOf(d),banned:d.banned||[],log:d.log||[],ai:d.ai||null,run:d.run||null}
+}
+function autoDraft(){
+ if(!$('auto6').checked||!docs.length||busy||!validWindow())return
+ clearTimeout(draftTimer)
+ draftTimer=setTimeout(()=>{
+  if(!$('auto6').checked||!docs.length||busy||!validWindow()||pendingDoc)return
+  const raw=JSON.stringify(snapshot())
+  writing=writing.then(()=>localCall('draft',raw)).then(()=>text('draftInfo','✓ '+new Date().toLocaleTimeString())).catch(()=>text('draftInfo',T('failure6')))
+ },450)
+}
+$('auto6').onchange=()=>{if($('auto6').checked&&!confirm(T('local6')))$('auto6').checked=false;autoDraft()}
+$('forget6').onclick=async()=>{
+ if(!confirm(T('forget6')+'?'))return
+ $('auto6').checked=false;clearTimeout(draftTimer)
+ try{await writing;await localCall('forget');text('draftInfo','—');text('draftNotice','✓')}catch{text('draftNotice',T('failure6'))}
+}
+$('restore6').onclick=async()=>{
+ try{
+  await writing
+  const raw=await localCall('recover')
+  const dt=new DataTransfer();dt.items.add(new File([raw],'draft.json'))
+  $('projectInput').files=dt.files;$('projectInput').dispatchEvent(new Event('change'))
+ }catch{text('draftNotice',T('failure6'))}
+}
+if(location.protocol!=='http:'){$('recoverBox').hidden=true;$('draftBox').hidden=true}
+
+let focus7=null,lib7={},page7=0,prevEpoch=-1,cap7=false
+const desktop7=location.protocol==='http:'
+function mark7(d,c){
+ if(!c)return
+ const src=docs[ref]?.test.cues||[]
+ const a=src.reduce((best,q)=>!best||Math.abs(q.start-c.start)<Math.abs(best.start-c.start)?q:best,null)
+ focus7={d,c,a,epoch};$('offset7').value=0;text('level7','');preview7()
+}
+function preview7(){
+ const f=focus7
+ for(const k of ['replay7','sound7','move7','export7'])$(k).disabled=!f
+ if(!f){text('delta7','');text('compare7','');return}
+ const {d,c,a}=f,ms=$('offset7').valueAsNumber
+ const from=c.start+ms,to=c.end+ms
+ $('move7').disabled=busy||!!queue||!ms||d===docs[ref]||d.test.broken||!$('offset7').checkValidity()||d.test.cues.some(q=>q.start+ms<0||q.end+ms>=3600000000000)
+ $('replay7').disabled=!videoUrl;$('sound7').disabled=!movie
+ const prev=d.test.cues[c.num-2]
+ text('delta7',(a?T('reference')+' · '+clock(a.start)+' → '+clock(a.end)+' · '+a.visible+'\n':'')+T('target')+' · '+clock(c.start)+' → '+clock(c.end)+' · '+c.visible+'\n'+(a?'Δ '+(c.start-a.start)+' ms · ':'')+T('pause7')+' '+(c.start-(prev?.end||0))+' ms')
+ text('compare7',ms?($('move7').disabled?T('badTime'):d.name+' · '+d.test.cues.length+' × '+ms+' ms → '+clock(from)+' – '+clock(to)):'')
+}
+$('offset7').oninput=preview7
+function gotoPoint7(pause){
+ const d=docs[active],cues=d.test.cues
+ if(!cues.length)return
+ const cand=cues.filter((c,i)=>!pause||c.start-(cues[i-1]?.end||0)>=800)
+ if(!cand.length){text('compare7',T('pause7')+' ≥ 800 ms · 0');return}
+ const c=cand.find(x=>x.start>(focus7?.c.start??-1))||cand[0]
+ mark7(d,c)
+}
+$('anchor7').onclick=()=>gotoPoint7(true);$('next7').onclick=()=>gotoPoint7(false)
+$('move7').onclick=()=>{
+ if(!focus7||focus7.epoch!==epoch||$('move7').disabled||!confirm($('compare7').textContent+'?'))return
+ const d=docs[active],ms=$('offset7').valueAsNumber,lines=d.text.split('\n')
+ for(const c of d.test.cues)lines[c.k]=clock(c.start+ms)+' --> '+clock(c.end+ms)
+ const next=lines.join('\n')
+ if(enc.encode(next).length>2e6||docs.reduce((n,f)=>n+enc.encode(f===d?next:f.text).length,0)>1e7)return alert(T('limit'))
+ backup={old:docs.map(f=>f.text),history:history.slice()}
+ history.push({file:active+1,line:1,before:'0 ms',after:ms+' ms',code:'shift7'})
+ d.text=next;editor.value=next;backup.fixed=docs.map(f=>f.text);update()
+}
+$('replay7').onclick=()=>watch(focus7.c)
+$('export7').onclick=()=>{if(focus7&&confirm(T('proof7')+' · SRT + '+T('reference')+'?'))download('CueCheck-evidence.txt',new Blob([$('delta7').textContent]))}
+$('sound7').onclick=async()=>{
+ const f=focus7,m=movie;if(!m||!f)return
+ const w=range()||[Math.max(0,f.c.start-450),f.c.end+450]
+ if(w[1]-w[0]>600000||w[1]<=w[0])return text('level7','0 < t ≤ 600 s')
+ $('sound7').disabled=true;text('level7',T('pending'))
+ try{
+  const r=await fetch('levels',{method:'POST',headers:{'X-Cue':'2','X-Start':String(w[0]),'X-End':String(w[1])},body:m})
+  if(!r.ok)throw Error()
+  const data=await r.json()
+  if(f===focus7&&m===movie)text('level7',clock(w[0])+' — '+clock(w[1])+' · RMS '+data.RMS+' dBFS · Peak '+data.Peak+' dBFS · < −40 dBFS ≥ 400 ms · '+(data.Pauses||[]).map(s=>s.join('–')+' ms').join(', '))
+ }catch{if(f===focus7)text('level7','FFmpeg · '+T('failure6'))}finally{preview7()}
+}
+function template7(){
+ const d=docs[active];return {schema:'brief1',terms:d.terms,interval:range(),banned:d.banned||[],languages:$('languages6').value,limits:params(),version:version6}
+}
+async function loadLib7(){
+ if(!desktop7)return
+ try{
+  lib7=JSON.parse(await localCall('templates')||'{}')
+  $('templates7').replaceChildren(...Object.keys(lib7).sort().map(n=>new Option(n,n)))
+  info7()
+ }catch{text('profile7',T('failure6'))}
+}
+function info7(){
+ const v=lib7[$('templates7').value]
+ $('del7').disabled=$('use7').disabled=!v
+ text('profile7',v?'v'+v.version+' · '+v.at+' · '+v.lang+' · '+v.terms.length+' / '+v.banned.length:'—')
+}
+$('templates7').onchange=info7
+async function writeLib7(drop){
+ const name=drop?$('templates7').value:$('customer7').value.trim()
+ if(!name||!validWindow()||name==='__proto__')return text('profile7',T('invalid'))
+ if(!confirm((drop?T('erase7'):T('store7'))+' · '+name+' · '+T('local6')))return
+ try{
+  const data=drop?null:{...template7(),lang:langOf(docs[active]),at:now6()}
+  await localCall('template',JSON.stringify({name,data}));await loadLib7()
+  if(!drop)$('templates7').value=name;info7()
+ }catch{text('profile7',T('failure6'))}
+}
+$('add7').onclick=()=>writeLib7(false);$('del7').onclick=()=>writeLib7(true)
+$('use7').onclick=()=>{
+ const files=new DataTransfer()
+ files.items.add(new File([JSON.stringify(lib7[$('templates7').value])],'brief.json'));$('briefFile').files=files.files;$('briefFile').dispatchEvent(new Event('change'))
+}
+function rows7(){
+ const rows=[],stats=[]
+ docs.forEach((d,i)=>{
+  const counts={}
+  for(const x of d.all){
+   counts[x.code]=(counts[x.code]||0)+1
+   const action=d.decisions[tag6(x)]?.verdict,mode=$('filter7').value
+   if(mode==='pending'&&resolved(d,x)||mode==='ask'&&action!=='ask')continue
+   rows.push({d,i,x,action})
+  }
+  stats.push((langOf(d)||pad(i+1))+' · '+Object.entries(counts).filter(x=>x[1]>1).map(([k,n])=>T(k)+' × '+n).join(' / '))
+ })
+ return {rows,stats}
+}
+function showQueue7(){
+ const {rows,stats}=rows7(),size=20
+ page7=Math.min(page7,Math.max(0,Math.ceil(rows.length/size)-1))
+ $('back7').disabled=!page7;$('ahead7').disabled=(page7+1)*size>=rows.length
+ text('total7',rows.length?(page7*size+1)+'–'+Math.min(rows.length,(page7+1)*size)+' / '+rows.length:'0')
+ $('items7').replaceChildren()
+ for(const {d,i,x,action} of rows.slice(page7*size,(page7+1)*size)){
+  const b=element('button',(langOf(d)||pad(i+1))+' · '+label(x)+' · '+(x.start==null?'—':clock(x.start))+' · '+T(action||'decision'),'item')
+  b.onclick=()=>{select(i);opinion(d,x,true)}
+  $('items7').append(b)
+ }
+ text('stats7',stats.join('\n'))
+}
+$('filter7').onchange=()=>{page7=0;showQueue7()}
+$('back7').onclick=()=>{page7--;showQueue7()};$('ahead7').onclick=()=>{page7++;showQueue7()}
+$('studio7').ontoggle=()=>{if($('studio7').open)showQueue7()}
+$('history7').onclick=()=>download('CueCheck-decisions.json',new Blob([JSON.stringify(docs.map((d,i)=>({track:i+1,log:d.log})),null,2)]))
+function public7(){
+ const issues=[]
+ let total=0,open=0
+ for(const f of safeFacts()){
+  total+=f.open+f.exceptions;open+=f.open
+  for(const r of f.pending){if(issues.length>=500)break;issues.push({ID:r.id,Code:r.rule,Millis:r.ms??-1})}
+ }
+ return {Version:version6,Total:total,Open:open,Exceptions:total-open,Issues:issues}
+}
+async function room7(action){
+ const r=await fetch('room',{method:'POST',headers:{'X-Cue':'2','X-Action':action},body:action==='create'?JSON.stringify(public7()):''})
+ if(!r.ok)throw Error()
+ return action==='revoke'?null:r.json()
+}
+async function revoke7(){
+ cap7=false;$('links7').replaceChildren();text('replies7','')
+ try{await room7('revoke');text('feedback7','✓ '+T('stop7'))}catch{text('feedback7',T('failure6'))}
+}
+$('revoke7').onclick=revoke7
+$('share7').onclick=async()=>{
+ if(!confirm(T('pc7')))return
+ const before=epoch
+ try{
+  const keys=await room7('create')
+  if(before!==epoch)return revoke7()
+  cap7=true;$('links7').replaceChildren();text('replies7','');text('feedback7','')
+  for(const [role,label] of [['read',T('overview')],['comment',T('note')],['review',T('decision')]]){
+   const l=element('label',label),i=element('input','');i.readOnly=true;i.value=location.origin+'/review#'+keys[role];i.onclick=()=>i.select();l.append(i);$('links7').append(l)
+  }
+ }catch{text('feedback7',T('failure6'))}
+}
+$('get7').onclick=async()=>{
+ try{const r=await room7('read')
+ text('replies7',(r.replies||[]).map(x=>x.At+' · '+x.ID+' · '+x.Role+' · '+x.Action+' · '+x.Note).join('\n')||'0')
+ }catch{text('feedback7',T('failure6'))}
+}
+function encode7(bytes){
+ let s=''
+ for(let i=0;i<bytes.length;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,i+16384))
+ return btoa(s)
+}
+$('lock7').onclick=async()=>{
+ try{
+  const raw=crypto.getRandomValues(new Uint8Array(32)),iv=crypto.getRandomValues(new Uint8Array(12))
+  const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt'])
+  const data=JSON.stringify({...public7(),Status:T(overall()),Date:now6()})
+  const sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(data))
+  const html=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';form-action 'none';base-uri 'none'"><title>CueCheck | Summary</title><style>body{font:18px system-ui;margin:8% auto;max-width:760px;padding:18px;color:#16344a}button,input{font:inherit;padding:9px;max-width:90%}pre{white-space:pre-wrap}</style><h1>CueCheck · Summary</h1><input type="password" placeholder="Key / Ключ" id="secret" autocomplete="off"><button id="unlock">Open / Открыть</button><pre id="result"></pre><script>
+ const bytes=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)),el=k=>document.getElementById(k)
+ el('unlock').onclick=async()=>{try{
+ const k=await crypto.subtle.importKey('raw',bytes(el('secret').value.trim()),'AES-GCM',false,['decrypt'])
+ const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes('${encode7(iv)}')},k,bytes('${encode7(new Uint8Array(sealed))}'))
+ const s=JSON.parse(new TextDecoder().decode(data))
+ el('result').textContent=['v'+s.Version+' · '+s.Date,s.Status,'Open / Открыто '+s.Open,'Exceptions / Исключения '+s.Exceptions,'First 500 / Первые 500',...s.Issues.map(i=>i.ID+' · '+i.Code+' · '+i.Millis+' ms')].join('\\n')
+ }catch{el('result').textContent='Cannot open / Не удалось открыть'}finally{el('secret').value=''}}
+ <\/script></html>`
+  download('CueCheck-protected.html',new Blob([html],{type:'text/html'}))
+  $('pass7').hidden=false;$('unlock7').value=encode7(raw);$('unlock7').select()
+ }catch{text('feedback7',T('failure6'))}
+}
+function refresh7(d){
+ if(epoch!==prevEpoch){
+  if(cap7)revoke7()
+  prevEpoch=epoch;$('pass7').hidden=true;$('unlock7').value='';focus7=null
+ }
+ $('shelf7').hidden=!desktop7||!d;$('access7').hidden=!desktop7;$('studio7').hidden=$('sync7').hidden=!d
+ if(!d)return
+ if(focus7?.d!==d){focus7=null;mark7(d,d.test.cues[0])}
+ preview7()
+ $('add7').disabled=!validWindow()||busy;info7()
+ if($('studio7').open)showQueue7()
+}
+if(desktop7)loadLib7()
+
+const preferred=navigator.language.split('-')[0];localize(Object.hasOwn(dict,preferred)?preferred:'en')
+</script></html>
