@@ -1,0 +1,42 @@
+name: Windows Studio smoke test
+on:
+  push:
+    branches: [main]
+    paths: ['CueCheck-2.0-beta.6-Windows.zip']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: windows-2022
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check SHA-256 and run the packaged Windows executable
+        shell: pwsh
+        run: |
+          $zip = 'CueCheck-2.0-beta.6-Windows.zip'
+          $sum = (Get-Content SHA256SUMS-beta.6.txt | Where-Object { $_.EndsWith($zip) }).Split(' ')[0]
+          if ((Get-FileHash $zip).Hash -ne $sum) { throw 'Invalid ZIP checksum' }
+          $dir = Join-Path $env:RUNNER_TEMP 'Тест CueCheck'
+          Expand-Archive $zip -DestinationPath $dir
+          $env:CUECHECK_TEST = '1'
+          $env:APPDATA = Join-Path $dir 'profile'
+          $log = Join-Path $dir 'server.log'
+          $app = Start-Process -FilePath (Join-Path $dir 'CueCheck.exe') -RedirectStandardOutput $log -PassThru
+          try {
+            for ($i=0; $i -lt 30; $i++) {
+              Start-Sleep -Milliseconds 300
+              $url = Get-Content $log -First 1
+              if ($url) { break }
+            }
+            if ($url -notmatch '^http://127[.]0[.]0[.]1:[0-9]+/[A-Za-z0-9]+/$') { throw 'Local service unavailable' }
+            $r = Invoke-WebRequest -Uri $url -TimeoutSec 8
+            if (-not $r.Content.Contains('CueCheck Studio 2.0 beta.6')) { throw 'Version mismatch' }
+            $origin = ([uri]$url).GetLeftPart([System.UriPartial]::Authority)
+            $info = Invoke-RestMethod -Uri ($url + 'info') -Headers @{Origin=$origin; 'X-Cue'='2'} -Method Post
+            if ($info.Count -ne 3 -or $info[2]) { throw 'Unexpected preview config' }
+            Write-Host 'PASS Windows x64 startup, page, local API and closed checkout'
+          } finally { if (-not $app.HasExited) { Stop-Process -Id $app.Id } }
