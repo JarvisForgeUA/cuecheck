@@ -1,8 +1,8 @@
-# CueCheck Studio 2.0 · Beta 7
+# CueCheck Studio 2.0 · Beta 8
 
 **The ticket costs $15. Why do the subtitles say $50?** Compare the original SRT and its translations on your computer. Review differences in prices, signs and timing, then save corrected copies.
 
-[**Download for Windows x64**](./CueCheck-2.0-beta.7-Windows.zip?raw=true) · [Download the SRT-only HTML](./CueCheck-Offline-beta.7.html?raw=true) · [16-second demo](./CueCheck.mp4?raw=true)
+[**Download for Windows x64**](./CueCheck-2.0-beta.8-Windows.zip?raw=true) · [Download the SRT-only HTML](./CueCheck-Offline-beta.8.html?raw=true) · [16-second demo](./CueCheck.mp4?raw=true)
 
 1. Extract the ZIP and run `CueCheck.exe`, or open the downloaded HTML locally for SRT-only work. Studio requires no Python.
 2. Select **Try demo**. At 00:02 change the German price from $50 to $15. Check the discount separately.
@@ -11,11 +11,12 @@
 4. Set required terms, forbidden phrases and expected languages. Run the review queue. Open an issue to record a decision, then recheck after changes.
 5. **Client pack** defaults to a text-free report. Add only the selected translation if needed. Private ZIP and project files contain full text. Optional local autosave stores one unencrypted draft.
 
-6. Check timing after gaps, preview a shift, save client presets and review repeated warnings. Local review links work on this PC for one hour. Send encrypted summary keys separately. Experimental AI missed negation and deadlines in testing. Always check manually.
+6. Check timing after gaps, preview a shift, save client presets and review repeated warnings. Local review links work on this PC for one hour. Send encrypted summary keys separately. 
+7. Check **before vs. after**, negation, prices, travel direction and selected colors with optional local review. The model alone missed 5 of 23 changes in a 44-pair regression suite. Rules covered those examples after tuning. Always verify new translations manually.
 
-[Quick start in 7 languages](./GUIDE-2.0-beta.7.md) · [Source and tests](./CueCheck-2.0-beta.7-source.zip?raw=true) · [SHA-256](./SHA256SUMS-beta.7.txt)
+[Quick start in 7 languages](./GUIDE-2.0-beta.8.md) · [Source and tests](./CueCheck-2.0-beta.8-source.zip?raw=true) · [SHA-256](./SHA256SUMS-beta.8.txt)
 
-Free preview. One distinct video per day, no daily quota on SRT checks. Sales are closed. The Windows build is unsigned. [Windows Server 2022 and 2025 startup and Edge checks](https://github.com/JarvisForgeUA/cuecheck/actions/runs/51426219894) passed. UI tested in Chromium on Linux. Windows 10/11 desktop testing pending. Optional local AI requires separate tools and models. Automated checks can miss mistakes.
+Free preview. One distinct video per day, no daily quota on SRT checks. Sales are closed. The Windows build is unsigned. [Windows Server 2022 and 2025 startup and Edge checks](https://github.com/JarvisForgeUA/cuecheck/actions/runs/51603506870) passed. UI tested in Chromium on Linux. Windows 10/11 desktop testing pending. Optional local AI requires separate tools and models. Automated checks can miss mistakes.
 
 ---
 
